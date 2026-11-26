@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-11-25T21:44:40.576Z",
+  "lastChecked": "2026-11-26T02:11:50.354Z",
   "source": "Amazon public listings",
   "books": [
     {
@@ -18,12 +18,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-11-25T21:44:40.576Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/Life-Story-Grandma-brandon-coleman/dp/B0HL794K8Z",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-26T02:11:50.357Z",
+        "url": "https://www.amazon.com/dp/B0HL794K8Z",
+        "httpStatus": 200,
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       },
       "editions": {
         "kindle": {
@@ -60,12 +59,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-11-25T21:44:40.576Z",
-        "httpStatus": 404,
-        "finalUrl": "https://www.amazon.com/dp/B0HKT3GKM",
-        "title": "Page Not Found",
-        "price": null,
-        "availability": "unknown"
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-26T02:11:50.555Z",
+        "url": "https://www.amazon.com/dp/B0HKT3GKM",
+        "httpStatus": 200,
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -84,12 +82,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-11-25T21:44:40.576Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HLB7P2ZS",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-26T02:11:50.725Z",
+        "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
+        "httpStatus": 200,
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -108,12 +105,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-11-25T21:44:40.576Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HM5DTQ3K",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-26T02:11:50.815Z",
+        "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
+        "httpStatus": 200,
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -132,12 +128,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-11-25T21:44:40.576Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HM6LY91G",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-26T02:11:50.930Z",
+        "url": "https://www.amazon.com/dp/B0HM6LY91G",
+        "httpStatus": 200,
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -156,7 +151,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-11-25T19:13:15.917Z",
+        "checkedAt": "2026-11-26T02:11:51.021Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -176,7 +171,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-11-25T19:13:15.917Z",
+        "checkedAt": "2026-11-26T02:11:51.021Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     }
