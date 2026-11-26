@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-11-26T10:50:35.416Z",
+  "lastChecked": "2026-11-26T20:09:41.089Z",
   "source": "Amazon public listings",
   "books": [
     {
@@ -19,7 +19,7 @@
       "status": "published",
       "amazonCheck": {
         "availability": "available",
-        "checkedAt": "2026-11-26T10:50:35.418Z",
+        "checkedAt": "2026-11-26T20:09:41.091Z",
         "url": "https://www.amazon.com/dp/B0HL794K8Z",
         "httpStatus": 200,
         "title": "My Life Story with Grandma",
@@ -63,15 +63,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "not detected",
-        "checkedAt": "2026-11-26T10:50:37.043Z",
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-26T20:09:42.019Z",
         "url": "https://www.amazon.com/dp/B0HKT3GKM",
-        "httpStatus": 404,
-        "title": null,
-        "price": null,
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing was not confidently detected yet."
+        "httpStatus": 200,
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -81,7 +77,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
         "asin": "B0HLB7P2ZS",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -90,15 +86,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "available",
-        "checkedAt": "2026-11-26T10:50:37.180Z",
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-26T20:09:42.109Z",
         "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
         "httpStatus": 200,
-        "title": "My life story with Grandma : Book 3: The Journey Continues — Growing, Building, Remembering, and Looking Ahead",
-        "price": "5 .",
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing detected automatically."
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -108,7 +100,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
         "asin": "B0HM5DTQ3K",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -117,15 +109,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "available",
-        "checkedAt": "2026-11-26T10:50:38.648Z",
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-26T20:09:42.190Z",
         "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
         "httpStatus": 200,
-        "title": "MY LIFE STORY WITH GRANDMA: Part 4: The Memories We Carry Forward",
-        "price": "5 .",
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing detected automatically."
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -135,7 +123,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HM6LY91G",
         "asin": "B0HM6LY91G",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -144,15 +132,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "available",
-        "checkedAt": "2026-11-26T10:50:40.121Z",
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-26T20:09:42.288Z",
         "url": "https://www.amazon.com/dp/B0HM6LY91G",
         "httpStatus": 200,
-        "title": "MY LIFE STORY WITH GRANDMA: PART 5: THE JOURNEY CONTINUES — More Memories, More Lessons, and the Story Still Being Written",
-        "price": "5 .",
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing detected automatically."
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -171,7 +155,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-11-26T10:50:41.595Z",
+        "checkedAt": "2026-11-26T20:09:42.367Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -191,7 +175,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-11-26T10:50:41.595Z",
+        "checkedAt": "2026-11-26T20:09:42.367Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     }
