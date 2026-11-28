@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-11-28T07:53:30.913Z",
+  "lastChecked": "2026-11-28T12:21:56.163Z",
   "source": "Amazon public listings",
   "books": [
     {
@@ -9,7 +9,7 @@
       "amazon": {
         "asin": "B0HL794K8Z",
         "url": "https://www.amazon.com/dp/B0HL794K8Z",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -18,12 +18,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-11-28T07:53:30.913Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HL794K8Z",
-        "title": "503 - Service Unavailable Error",
+        "availability": "not detected",
+        "checkedAt": "2026-11-28T12:21:56.166Z",
+        "url": "https://www.amazon.com/dp/B0HL794K8Z",
+        "httpStatus": 503,
+        "title": null,
         "price": null,
-        "availability": "unknown"
+        "image": null,
+        "amazonAvailabilityText": null,
+        "note": "Amazon listing was not confidently detected yet."
       },
       "editions": {
         "kindle": {
@@ -60,12 +63,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-11-28T07:53:30.913Z",
+        "availability": "not detected",
+        "checkedAt": "2026-11-28T12:21:56.400Z",
+        "url": "https://www.amazon.com/dp/B0HKT3GKM",
         "httpStatus": 503,
-        "finalUrl": "https://www.amazon.com/dp/B0HKT3GKM",
-        "title": "Amazon.com",
+        "title": null,
         "price": null,
-        "availability": "unknown"
+        "image": null,
+        "amazonAvailabilityText": null,
+        "note": "Amazon listing was not confidently detected yet."
       }
     },
     {
@@ -75,7 +81,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
         "asin": "B0HLB7P2ZS",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -84,12 +90,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-11-28T07:53:30.913Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HLB7P2ZS",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-28T12:21:56.499Z",
+        "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
+        "httpStatus": 200,
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -99,7 +104,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
         "asin": "B0HM5DTQ3K",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -108,12 +113,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-11-28T07:53:30.913Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HM5DTQ3K",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-11-28T12:21:56.583Z",
+        "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
+        "httpStatus": 200,
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -123,7 +127,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HM6LY91G",
         "asin": "B0HM6LY91G",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -132,12 +136,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-11-28T07:53:30.913Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HM6LY91G",
-        "title": "503 - Service Unavailable Error",
+        "availability": "not detected",
+        "checkedAt": "2026-11-28T12:21:56.668Z",
+        "url": "https://www.amazon.com/dp/B0HM6LY91G",
+        "httpStatus": 503,
+        "title": null,
         "price": null,
-        "availability": "unknown"
+        "image": null,
+        "amazonAvailabilityText": null,
+        "note": "Amazon listing was not confidently detected yet."
       }
     },
     {
@@ -156,7 +163,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-11-28T03:18:40.862Z",
+        "checkedAt": "2026-11-28T12:21:56.758Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -176,7 +183,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-11-28T03:18:40.862Z",
+        "checkedAt": "2026-11-28T12:21:56.758Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     }
