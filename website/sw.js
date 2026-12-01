@@ -1,4 +1,4 @@
-const CACHE_NAME = "bbs-site-shell-v3";
+const CACHE_NAME = "bbs-site-shell-v4";
 const SHELL = [
   "/",
   "/index.html",
@@ -13,13 +13,20 @@ const SHELL = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(SHELL))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key === "bbs-site-shell-v1" || key === "bbs-site-shell-v2").map(key => caches.delete(key))))
+      .then(keys => Promise.all(
+        keys.filter(key => key.startsWith("bbs-site-shell-") && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -31,14 +38,14 @@ self.addEventListener("fetch", event => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).then(response => {
+      fetch(request, { cache: "no-store" }).then(response => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(() => {});
         }
         return response;
       }).catch(async () =>
-        (await caches.match(request, {ignoreSearch:true})) ||
+        (await caches.match(request, { ignoreSearch: true })) ||
         (await caches.match("/offline.html")) ||
         Response.error()
       )
@@ -48,7 +55,7 @@ self.addEventListener("fetch", event => {
 
   if (url.pathname === "/books.json") {
     event.respondWith(
-      fetch(request, {cache:"no-store"}).then(response => {
+      fetch(request, { cache: "no-store" }).then(response => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put("/books.json", copy)).catch(() => {});
