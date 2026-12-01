@@ -7,8 +7,8 @@
       "title": "MY LIFE STORY WITH GRANDMA",
       "subtitle": "Book 1: Foundations",
       "amazon": {
-        "asin": "B0HL794K8Z",
-        "url": "https://www.amazon.com/dp/B0HL794K8Z",
+        "asin": "B0HKTK3GKM",
+        "url": "https://www.amazon.com/dp/B0HKTK3GKM?tag=brandonstorie-20",
         "listingDetected": false
       },
       "formats": {
@@ -18,15 +18,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "not detected",
-        "checkedAt": "2026-11-28T12:21:56.166Z",
-        "url": "https://www.amazon.com/dp/B0HL794K8Z",
+        "availability": "not verified",
+        "checkedAt": null,
+        "url": "https://www.amazon.com/dp/B0HKTK3GKM?tag=brandonstorie-20",
         "httpStatus": 503,
         "title": null,
         "price": null,
         "image": null,
         "amazonAvailabilityText": null,
-        "note": "Amazon listing was not confidently detected yet."
+        "note": "ASIN and Amazon link supplied by the author; live listing availability has not been verified."
       },
       "editions": {
         "kindle": {
@@ -52,8 +52,8 @@
       "title": "MY LIFE STORY WITH GRANDMA",
       "subtitle": "Part 2: Continuing the Journey, Memories, and the Road Ahead",
       "amazon": {
-        "url": "https://www.amazon.com/dp/B0HKT3GKM",
-        "asin": "B0HKT3GKM",
+        "url": "https://www.amazon.com/dp/B0HJL27HKR?tag=brandonstorie-20",
+        "asin": "B0HJL27HKR",
         "listingDetected": false
       },
       "formats": {
@@ -63,15 +63,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "not detected",
-        "checkedAt": "2026-11-28T12:21:56.400Z",
-        "url": "https://www.amazon.com/dp/B0HKT3GKM",
+        "availability": "not verified",
+        "checkedAt": null,
+        "url": "https://www.amazon.com/dp/B0HJL27HKR?tag=brandonstorie-20",
         "httpStatus": 503,
         "title": null,
         "price": null,
         "image": null,
         "amazonAvailabilityText": null,
-        "note": "Amazon listing was not confidently detected yet."
+        "note": "ASIN and Amazon link supplied by the author; live listing availability has not been verified."
       }
     },
     {
@@ -157,14 +157,17 @@
         "hardcover": "to be announced"
       },
       "status": "published",
-      "note": "Published on Amazon. Direct listing and format-specific details are being updated; no ASIN has been configured in this catalog yet.",
+      "note": "Amazon ASIN and tagged product link supplied by the author. Format-specific edition details still need confirmation.",
       "amazon": {
-        "listingDetected": false
+        "listingDetected": false,
+        "asin": "B0HP58N7QX",
+        "url": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20"
       },
       "amazonCheck": {
-        "availability": "not configured",
-        "checkedAt": "2026-11-28T12:21:56.758Z",
-        "note": "No Amazon ASIN has been configured yet."
+        "availability": "not verified",
+        "checkedAt": null,
+        "note": "ASIN and Amazon link supplied by the author; live listing availability has not been verified.",
+        "url": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20"
       }
     },
     {
@@ -177,14 +180,17 @@
         "hardcover": "to be announced"
       },
       "status": "published",
-      "note": "Published on Amazon. Direct listing and format-specific details are being updated; no ASIN has been configured in this catalog yet.",
+      "note": "Amazon ASIN and tagged product link supplied by the author. Format-specific edition details still need confirmation.",
       "amazon": {
-        "listingDetected": false
+        "listingDetected": false,
+        "asin": "B0HP5QTMMT",
+        "url": "https://www.amazon.com/dp/B0HP5QTMMT?tag=brandonstorie-20"
       },
       "amazonCheck": {
-        "availability": "not configured",
-        "checkedAt": "2026-11-28T12:21:56.758Z",
-        "note": "No Amazon ASIN has been configured yet."
+        "availability": "not verified",
+        "checkedAt": null,
+        "note": "ASIN and Amazon link supplied by the author; live listing availability has not been verified.",
+        "url": "https://www.amazon.com/dp/B0HP5QTMMT?tag=brandonstorie-20"
       }
     }
   ],
@@ -194,5 +200,5 @@
     "source": "Amazon public product pages",
     "behavior": "When an Amazon listing is detected, the website can automatically surface its direct Amazon link."
   },
-  "lastUpdated": "2026-11-02T17:57:03.119Z"
+  "lastUpdated": "2026-11-30T00:00:00.000Z"
 }
