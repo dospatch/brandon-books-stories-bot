@@ -5,7 +5,8 @@
   "description": "Discord bot for Brandon D. Coleman Jr. — Books & Stories.",
   "main": "src/index.js",
   "scripts": {
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "check": "node --check src/index.js && node --check src/setup.js && node --check src/staff.js && node --check src/applications.js && node --check src/reviews.js && node --check src/socialFeed.js && node --check src/amazonReviews.js && node --check src/metricoolBridge.js"
   },
   "engines": {
     "node": ">=20"
