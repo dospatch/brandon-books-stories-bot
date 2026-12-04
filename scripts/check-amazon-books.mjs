@@ -40,6 +40,20 @@ function detectAvailability(html) {
 
 const changes = [];
 
+function stableState(check = {}) {
+  return {
+    title: clean(check.title || ""),
+    price: clean(check.price || ""),
+    availability: clean(check.availability || ""),
+    finalUrl: clean(check.finalUrl || check.url || "")
+  };
+}
+
+function hasMeaningfulChange(previous, next) {
+  if (!previous || previous.result === "check_failed" || next.result === "check_failed") return false;
+  return JSON.stringify(stableState(previous)) !== JSON.stringify(stableState(next));
+}
+
 for (const book of data.books) {
   if (!book.amazon?.url && !book.amazon?.asin) {
     continue;
@@ -58,21 +72,18 @@ for (const book of data.books) {
       availability: detectAvailability(result.text)
     };
 
-    const before = JSON.stringify(book.amazonCheck || {});
-    if (before !== JSON.stringify(next)) {
-      book.amazonCheck = next;
-      changes.push({ title: book.title, subtitle: book.subtitle, next });
+    const previous = book.amazonCheck;
+    if (hasMeaningfulChange(previous, next)) {
+      changes.push({ id: book.id, title: book.title, subtitle: book.subtitle, previous: stableState(previous), next });
     }
+    book.amazonCheck = next;
   } catch (error) {
     const next = {
       checkedAt: now,
       result: "check_failed",
       error: String(error?.message || error)
     };
-    if (JSON.stringify(book.amazonCheck || {}) !== JSON.stringify(next)) {
-      book.amazonCheck = next;
-      changes.push({ title: book.title, subtitle: book.subtitle, next });
-    }
+    book.amazonCheck = next;
   }
 }
 
@@ -84,11 +95,12 @@ if (changes.length && process.env.BOOK_UPDATES_WEBHOOK_URL && process.env.SOCIAL
     const n = change.next;
     const payload = {
       source: "book",
-      id: `${change.title}-${change.subtitle}-${n.checkedAt || now}`,
+      id: `amazon-status-${change.id}-${Buffer.from(JSON.stringify(stableState(n))).toString("base64url")}`,
       title: `${change.title} — ${change.subtitle}`,
       description:
-        `Amazon listing check changed.\\n\\nStatus: ${n.availability || n.result || "updated"}` +
-        (n.price ? `\\nPrice: ${n.price}` : ""),
+        `Amazon listing information changed.\\n\\n**Availability:** ${n.availability || "unknown"}` +
+        (n.price ? `\\n**Price:** ${n.price}` : "") +
+        (n.title ? `\\n**Listing:** ${n.title}` : ""),
       url: n.finalUrl || "https://www.amazon.com/",
       author: "Amazon Book Monitor"
     };
