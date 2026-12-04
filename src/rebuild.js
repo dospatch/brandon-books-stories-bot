@@ -189,6 +189,16 @@ async function executeRebuild(guild) {
       await member.roles.add(ownerRole, "Restore owner role after full rebuild");
     }
   } catch (e) { report.errors.push("Assign owner role: " + e.message); }
+  try {
+    const memberRole = createdRoles.get("👤 Member");
+    const botsRole = createdRoles.get("🤖 Bots");
+    const members = await guild.members.fetch();
+    for (const member of members.values()) {
+      if (member.id === guild.ownerId) continue;
+      const defaultRole = member.user.bot ? botsRole : memberRole;
+      if (defaultRole) await member.roles.add(defaultRole, "Restore default role after full server rebuild").catch(e => report.errors.push("Assign default role to " + member.user.tag + ": " + e.message));
+    }
+  } catch (e) { report.errors.push("Restore existing member roles: " + e.message); }
 
   for (const spec of CATEGORIES) {
     try {
