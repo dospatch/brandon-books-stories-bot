@@ -66,7 +66,7 @@ The `/setup` command (and legacy `/setup-author-server` alias) first displays a 
 
 New members receive the `👤 Member` role and a welcome message. Enable the **Server Members Intent** in the Discord Developer Portal for automatic join handling. Members can use `/readerroles` for the Book Lover role; staff can use `/vipgrant` to recognize VIP readers. `/giveaway` posts a giveaway with 🎉 reaction entries and manual winner selection; `/event` publishes community event announcements.
 
-Support tickets are private to the opener, the bot, and configured staff roles. Closing a ticket saves a text transcript in `🎫・ticket-transcripts` before the ticket channel is removed.
+Support tickets are private to the opener, the bot, and configured staff roles. Closing a ticket saves a text transcript in `🔐・ticket-transcripts-private` before the ticket channel is removed.
 
 ## Reader Reviews
 
