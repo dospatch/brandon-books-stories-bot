@@ -19,7 +19,7 @@ const CATEGORIES=[
 {name:"🎊 EVENTS & GIVEAWAYS",channels:[["🎊・events-and-giveaways","Reader events and giveaways."],["🏆・reader-spotlight","Celebrate community readers."]]},
 {name:"🤖 BOT CENTER",channels:[["🤖・bot-commands","Bot commands and help."],["📊・bot-status","Bot status."],["📋・bot-updates","Bot and website updates."],["📱・social-media","Social and website updates."],["📸・instagram","Instagram updates."],["📘・facebook","Facebook updates."],["▶️・youtube","YouTube updates."],["⭐・amazon-reviews","Amazon review alerts."],["🎵・music-projects","Music and creative projects."]]},
 {name:"🔒 STAFF HEADQUARTERS",private:true,channels:[["🔒・staff-chat","Private staff coordination."],["📢・staff-announcements","Staff notices."],["📋・applications","Community applications."],["🛡️・moderation-logs","Moderation records."],["🎫・ticket-transcripts","Closed ticket records."]]},
-{name:"📊 SERVER LOGS",private:true,channels:[["🛠️・staff-logs","Staff and community logs."],["📊・server-logs","Server and system events."]]}];
+{name:"📊 SERVER LOGS",private:true,channels:[["🔐・staff-activity-log","Private staff and community logs."],["🔐・server-activity-log","Private server and system events."]]}];
 const owner=i=>Boolean(i.guild&&(i.guild.ownerId===i.user.id||(process.env.OWNER_ID&&process.env.OWNER_ID===i.user.id)));
 const staff=i=>owner(i)||Boolean(i.member?.roles?.cache?.some(r=>STAFF.includes(r.name)));
 const role=(g,n)=>g.roles.cache.find(r=>r.name===n);
