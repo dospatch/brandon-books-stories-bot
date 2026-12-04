@@ -94,3 +94,21 @@
   .book-actions .button{width:100%}
   .detail-card .book-actions .button{width:100%}
 }
+
+/* Reading Room + illustrated book jacket gallery */
+.book-card .cover{padding:0;overflow:hidden;background:#171513;min-height:300px}
+.book-card .cover img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover;aspect-ratio:7/10}
+.reading-room-section{background:#f1e7d8;max-width:none;padding-left:max(24px,calc((100% - var(--max))/2));padding-right:max(24px,calc((100% - var(--max))/2))}
+.reading-room-section>.section-heading,.reading-room-grid,.reading-room-callout{max-width:var(--max);margin-left:auto;margin-right:auto}
+.reading-room-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.reading-room-card{background:#fff;border:1px solid #d9c9b5;padding:28px;border-radius:5px;display:flex;flex-direction:column;align-items:flex-start}
+.reading-room-card>span{font-size:32px}
+.reading-room-card h3{font-size:22px;margin:10px 0 4px}
+.reading-room-card p{font-size:14px;flex:1}
+.reading-room-card .button{margin-top:10px}
+.reading-room-callout{margin-top:24px;background:#211b16;color:#f5ead9;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:25px;border:1px solid #6f5438}
+.reading-room-callout h3{font-size:26px;margin:0 0 6px}
+.reading-room-callout p:not(.eyebrow){color:#d7c6b0;max-width:680px;margin:0}
+.reading-room-callout .eyebrow{color:#d5ad75}
+@media(max-width:900px){.reading-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.reading-room-grid{grid-template-columns:1fr}.reading-room-callout{display:block}.reading-room-callout .button{margin-top:20px}.book-card .cover img{min-height:260px}}
