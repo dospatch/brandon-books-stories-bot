@@ -7,6 +7,7 @@ const { handleAmazonReviewWebhook } = require("./amazonReviews");
 const { handleSocialWebhook } = require("./socialFeed");
 const { startMetricoolBridge } = require("./metricoolBridge");
 const { logStaffEvent, logServerEvent, upsertStaffDashboard } = require("./staff");
+const { handleSetupCommand, handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
 
 const TOKEN = process.env.DISCORD_TOKEN;
 const OWNER_ID = process.env.OWNER_ID || "";
@@ -36,7 +37,11 @@ const commandList = [
   new SlashCommandBuilder().setName("promotion").setDescription("Post a book promotion (owner only).").addStringOption(o => o.setName("details").setDescription("Promotion details").setRequired(true)),
   new SlashCommandBuilder().setName("publishingupdate").setDescription("Post a publishing update (owner only).").addStringOption(o => o.setName("message").setDescription("Update").setRequired(true)),
   new SlashCommandBuilder().setName("readerprompt").setDescription("Post a reader discussion prompt (staff only).").addStringOption(o => o.setName("question").setDescription("Question").setRequired(true)),
-  new SlashCommandBuilder().setName("setup-author-server").setDescription("Create missing standard server roles and channels (owner only)."),
+  new SlashCommandBuilder().setName("setup").setDescription("Preview and run the complete server setup (owner only)."),
+  new SlashCommandBuilder().setName("setup-author-server").setDescription("Legacy alias for the complete server setup (owner only)."),
+  new SlashCommandBuilder().setName("readerroles").setDescription("Choose your reader interests."),
+  new SlashCommandBuilder().setName("vipgrant").setDescription("Award VIP Reader status (staff only).").addUserOption(o => o.setName("member").setDescription("Member to recognize").setRequired(true)),
+  new SlashCommandBuilder().setName("event").setDescription("Announce a reader community event (owner only).").addStringOption(o => o.setName("title").setDescription("Event title").setRequired(true)).addStringOption(o => o.setName("details").setDescription("Event details").setRequired(true)).addStringOption(o => o.setName("date").setDescription("Optional date or time").setRequired(false)),
   new SlashCommandBuilder().setName("staff").setDescription("Refresh the private staff dashboard."),
   new SlashCommandBuilder().setName("apply").setDescription("Start a private community application."),
   new SlashCommandBuilder().setName("review").setDescription("Submit a reader review."),
@@ -99,12 +104,16 @@ client.once("ready", async () => {
 
 client.on("interactionCreate", async i => {
   try {
+    if (await handleSetupInteraction(i)) return;
+    if (await handleSetupCommand(i)) return;
+    if (await handleReaderRolesCommand(i)) return;
+    if (await handleVipGrantCommand(i)) return;
     if (await handleApplicationInteraction(i)) return;
     if (await handleReviewInteraction(i)) return;
     if (!i.isChatInputCommand()) return;
     const n = i.commandName;
     if (n === "ping") return i.reply({content:"🏓 Pong! Gateway latency: " + client.ws.ping + " ms.",flags:MessageFlags.Ephemeral});
-    if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\\n\\n**Staff:** /staff, /readerprompt\\n\\n**Owner:** /announce, /authorupdate, /giveaway, /promotion, /publishingupdate, /amazonreview, /setup-author-server")] ,flags:MessageFlags.Ephemeral});
+    if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\\n\\n**Staff:** /staff, /readerprompt, /vipgrant\\n\\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /setup, /setup-author-server")] ,flags:MessageFlags.Ephemeral});
     if (n === "books") return i.reply({embeds:[embed("📚 My Life Story With Grandma","**Book 1:** Foundations\\n**Book 2:** Part 2 — Continuing the Journey\\n**Book 3:** The Journey Continues\\n**Book 4:** The Memories We Carry Forward\\n**Book 5:** The Journey Continues\\n**Book 6:** The Pages Still Waiting\\n**Book 7:** The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade\\n**Book 8:** The Next Good Step — Keep Going… God’s Plan is Worth It\\n\\nBrowse the eight-book collection and official links: " + WEBSITE_URL)]});
     if (n === "recommend") {
       const t=i.options.getString("theme")||"family";
@@ -125,18 +134,28 @@ client.on("interactionCreate", async i => {
     }
     if (n === "giveaway" || n === "promotion") {
       if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
-      const body=n==="giveaway" ? "🎁 Prize: "+i.options.getString("prize",true)+"\\n\\n"+i.options.getString("details",true)+"\\n\\nWinner selection is manual." : i.options.getString("details",true)+"\\n\\n"+WEBSITE_URL;
-      return postInCurrentChannel(i,n==="giveaway"?"🎉 Giveaway":"📣 Book Promotion",body);
+      const body=n==="giveaway" ? "🎁 Prize: "+i.options.getString("prize",true)+"\\n\\n"+i.options.getString("details",true)+"\\n\\nReact with 🎉 to enter. Winner selection is manual." : i.options.getString("details",true)+"\\n\\n"+WEBSITE_URL;
+      if(n==="giveaway") {
+        const target=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name==="🎊・events-and-giveaways")||i.channel;
+        const message=await target.send({embeds:[embed("🎉 Brandon Books & Stories Giveaway",body).setTimestamp()]});
+        await message.react("🎉");
+        await logStaffEvent(i.guild,"🎉 Giveaway Announced","Posted by <@"+i.user.id+"> in <#"+target.id+">.");
+        return i.reply({content:"✅ Giveaway posted in "+target.toString()+". Entries are collected by the 🎉 reaction; winner selection is manual.",flags:MessageFlags.Ephemeral});
+      }
+      return postInCurrentChannel(i,"📣 Book Promotion",body);
+    }
+    if (n === "event") {
+      if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
+      const title=i.options.getString("title",true), details=i.options.getString("details",true), date=i.options.getString("date");
+      const ch=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name==="🎊・events-and-giveaways")||i.channel;
+      const e=embed("🎊 "+title,details+(date?"\\n\\n**When:** "+date:"")).setTimestamp();
+      await ch.send({embeds:[e]});
+      await logStaffEvent(i.guild,"🎊 Community Event Announced","**Event:** "+title+"\\n**Posted by:** <@"+i.user.id+">");
+      return i.reply({content:"✅ Event announcement posted in "+ch.toString()+".",flags:MessageFlags.Ephemeral});
     }
     if (n === "readerprompt") {
       if (!isStaff(i)) return i.reply({content:"🔒 Authorized staff only.",flags:MessageFlags.Ephemeral});
       return postInCurrentChannel(i,"💬 Reader Discussion Prompt",i.options.getString("question",true));
-    }
-    if (n === "setup-author-server") {
-      if (!isOwner(i)) return i.reply({content:"🔒 Server owner or configured bot owner only.",flags:MessageFlags.Ephemeral});
-      await i.deferReply({flags:MessageFlags.Ephemeral});
-      await setupServer(i.guild);
-      return i.editReply("✅ Server structure is ready. Existing channels were preserved; missing standard roles and channels were created.");
     }
     if (n === "staff") {
       if (!isStaff(i)) return i.reply({content:"🔒 Authorized staff only.",flags:MessageFlags.Ephemeral});
