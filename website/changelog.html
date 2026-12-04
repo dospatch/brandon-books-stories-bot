@@ -13,7 +13,8 @@
     <span class="brand-mark">📖</span>
     <span><strong>Brandon D. Coleman Jr.</strong><small>Books & Stories</small></span>
   </a>
-  <nav aria-label="Changelog navigation">
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="page-navigation">☰ <span>Menu</span></button>
+  <nav id="page-navigation" aria-label="Changelog navigation">
     <a href="index.html">Home</a>
     <a href="index.html#about">About</a>
     <a href="index.html#books">Books</a>
@@ -38,5 +39,8 @@
   <div class="footer-links"><a href="index.html">Website</a><a href="https://discord.gg/YN6AgpU9F5" target="_blank" rel="noopener">Discord</a></div>
 </footer>
 <script src="changelog.js"></script>
+<script>
+(function accessiblePageNavigation(){const toggle=document.querySelector(".nav-toggle"),nav=document.querySelector(".site-header nav");if(!toggle||!nav)return;toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));nav.classList.toggle("nav-open",open);});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{toggle.setAttribute("aria-expanded","false");nav.classList.remove("nav-open");}));})();
+</script>
 </body>
 </html>
