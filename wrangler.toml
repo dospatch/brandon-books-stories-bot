@@ -1,0 +1,7 @@
+name = "brandon-books-stories-relays"
+main = "worker.js"
+compatibility_date = "2026-12-04"
+workers_dev = true
+
+[vars]
+# Configure BBS_BOT_WEBHOOK_URL as a secret or variable with the Render social webhook endpoint.
