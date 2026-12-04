@@ -72,6 +72,16 @@ The bot accepts authenticated review-alert events at `POST /amazon-reviews/webho
 
 The production bot registers its slash commands directly to the Brandon Books & Stories guild on startup. The current command set includes `/staff`, and the website review bridge is configured for automatic delivery to Discord.
 
+## Official Website & Social Links
+
+- **Website:** https://brandon-books-stories-bot-website.vercel.app/
+- **TikTok — Brandon the Author:** https://www.tiktok.com/@brandontheauthor
+- **Discord Community:** https://discord.gg/mTjFkvpPe
+- **Facebook Page:** https://www.facebook.com/share/1CH65gBALt/
+- **Facebook Group:** https://www.facebook.com/share/g/1BsQpbvqai/
+- **YouTube — Brandon Books & Stories:** https://youtube.com/@brandonbooksstories
+- **Instagram:** https://www.instagram.com/brandonbooksandstories/
+
 ## Project
 
 **Brandon D. Coleman Jr. — Books & Stories**
@@ -102,9 +112,9 @@ The repository includes a Render Blueprint at `render.yaml`. Connect the reposit
 
 The free Render web-service plan may spin down when idle; continuous Discord availability is therefore not guaranteed on the free tier.
 
-## Seven-book catalog
+## Eight-book catalog
 
-The website catalog and Discord review selector include all seven titles. Books 6 and 7 are marked as published on Amazon based on the author's update; verified ASINs and direct listing links still need to be added before the catalog can link directly to those listings.
+The website catalog and Discord review selector include all eight official titles. Amazon listing links are shown where available; search links are used when a direct listing URL has not yet been verified.
 
 
 ### Website environment variables
