@@ -46,7 +46,7 @@ function staffCategory(guild){
   const me=guild.members.me;
   return guild.channels.cache.find(c=>
     c.type===ChannelType.GuildCategory &&
-    c.name==="🔒 STAFF" &&
+    (c.name==="🔒 STAFF HEADQUARTERS"||c.name==="🔒 STAFF") &&
     (!me||c.permissionsFor(me)?.has(PermissionFlagsBits.ViewChannel))
   );
 }
