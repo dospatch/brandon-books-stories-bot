@@ -36,7 +36,7 @@ brandon-books-stories-bot/
 
 - `/help` — View available bot commands.
 - `/ping` — Check bot response.
-- `/books` — Browse all seven books and official purchase information.
+- `/books` — Browse all eight books and official purchase information.
 - `/recommend` — Get a reading recommendation by theme.
 - `/about` — Learn about Brandon and the creative project.
 - `/aboutmedia` — Show official media links.
