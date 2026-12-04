@@ -72,14 +72,16 @@ The bot accepts authenticated review-alert events at `POST /amazon-reviews/webho
 
 The production bot registers its slash commands directly to the Brandon Books & Stories guild on startup. The current command set includes `/staff`, and the website review bridge is configured for automatic delivery to Discord.
 
-## Official Website & Social Links
+## Official Website, Social & Community Links
 
 - **Website:** https://brandon-books-stories-bot-website.vercel.app/
-- **TikTok — Brandon the Author:** https://www.tiktok.com/@brandontheauthor
+- **GitHub Project:** https://github.com/dospatch/brandon-books-stories-bot
+- **TikTok — Brandon the Author:** https://www.tiktok.com/@brandontheauthor?_r=1&_t=ZP-9Bx4STfBOwA
+- **TikTok Group Chat:** https://tiktok.me/group/ZPNqxGFtd/
 - **Discord Community:** https://discord.gg/mTjFkvpPe
 - **Facebook Page:** https://www.facebook.com/share/1CH65gBALt/
 - **Facebook Group:** https://www.facebook.com/share/g/1BsQpbvqai/
-- **YouTube — Brandon Books & Stories:** https://youtube.com/@brandonbooksstories
+- **YouTube — Brandon Books & Stories:** https://youtube.com/@brandonbooksstories?si=S0d0ZbeWaWZqoi-o
 - **Instagram:** https://www.instagram.com/brandonbooksandstories/
 
 ## Project
