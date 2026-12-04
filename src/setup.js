@@ -64,7 +64,7 @@ async function handleSetupInteraction(i){
   await i.deferReply({flags:MessageFlags.Ephemeral});
   const existing=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.topic==="bbs-ticket:"+i.user.id);
   if(existing){await i.editReply("You already have an open ticket: <#"+existing.id+">.");return true;}
-  const parent=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildCategory&&c.name==="🎫 SUPPORT CENTER");
+  const parent=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildCategory&&c.name==="[🎫 SUPPORT CENTER]");
   if(!parent){await i.editReply("Support is not configured. Ask the owner to run /setup.");return true;}
   const me=i.guild.members.me||await i.guild.members.fetchMe();const ow=[{id:i.guild.roles.everyone.id,deny:[PermissionFlagsBits.ViewChannel]},{id:i.user.id,allow:[PermissionFlagsBits.ViewChannel,PermissionFlagsBits.SendMessages,PermissionFlagsBits.ReadMessageHistory,PermissionFlagsBits.AttachFiles]},{id:i.client.user.id,allow:[PermissionFlagsBits.ViewChannel,PermissionFlagsBits.SendMessages,PermissionFlagsBits.ReadMessageHistory,PermissionFlagsBits.ManageChannels]}];
   for(const n of STAFF){const x=role(i.guild,n);if(x&&x.position<me.roles.highest.position)ow.push({id:x.id,allow:[PermissionFlagsBits.ViewChannel,PermissionFlagsBits.SendMessages,PermissionFlagsBits.ReadMessageHistory]});}
