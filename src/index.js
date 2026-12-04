@@ -137,14 +137,14 @@ client.on("interactionCreate", async i => {
     if (n === "books") {
       const books=["Foundations","Part 2 — Continuing the Journey","The Journey Continues","The Memories We Carry Forward","The Journey Continues","The Pages Still Waiting","The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade","The Next Good Step — Keep Going… God’s Plan is Worth It"];
       const files=await Promise.all(books.map(async(title,index)=>{
-        const url=WEBSITE_URL.replace(/\\/$/,"")+"/assets/book-covers/book-"+(index+1)+".svg";
+        const url=WEBSITE_URL.replace(/\/$/,"")+"/assets/book-covers/book-"+(index+1)+".svg";
         const response=await fetch(url);
         if(!response.ok)throw new Error("Cover art fetch failed for Book "+(index+1));
         const svg=Buffer.from(await response.arrayBuffer());
         const png=await sharp(svg).png().toBuffer();
         return {attachment:png,name:"book-cover-"+(index+1)+".png"};
       }));
-      const covers=books.map((title,index)=>embed("📚 Book "+(index+1)+" — "+title,"**My Life Story With Grandma**\\nBy Brandon D. Coleman Jr.\\n\\nOpen the full collection and reader community: "+WEBSITE_URL+"#books").setURL(WEBSITE_URL+"#books").setImage("attachment://book-cover-"+(index+1)+".png"));
+      const covers=books.map((title,index)=>embed("📚 Book "+(index+1)+" — "+title,"**My Life Story With Grandma**\nBy Brandon D. Coleman Jr.\n\nOpen the full collection and reader community: "+WEBSITE_URL+"#books").setURL(WEBSITE_URL+"#books").setImage("attachment://book-cover-"+(index+1)+".png"));
       return i.reply({embeds:covers,files});
     }
     if (n === "recommend") {
