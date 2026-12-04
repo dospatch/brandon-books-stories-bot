@@ -110,6 +110,14 @@ client.once("ready", async () => {
 client.on("guildMemberAdd", member => onMemberJoin(member));
 
 client.on("interactionCreate", async i => {
+  console.log("[INTERACTION RECEIVED]", { type: i.type, command: i.commandName || i.customId, userId: i.user?.id, guildId: i.guildId });
+  // Fast-path basic diagnostics before any feature handlers can delay the interaction.
+  if (i.isChatInputCommand() && i.commandName === "ping") {
+    return i.reply({ content: "🏓 Pong! Gateway latency: " + client.ws.ping + " ms.", flags: MessageFlags.Ephemeral }).catch(e => console.error("[PING REPLY FAILED]", e));
+  }
+  if (i.isChatInputCommand() && i.commandName === "help") {
+    return i.reply({ embeds: [embed("📖 Brandon Books & Stories — Help", "**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\\n\\n**Staff:** /staff, /readerprompt, /vipgrant\\n\\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /server-list, /rebuild-server")] , flags: MessageFlags.Ephemeral }).catch(e => console.error("[HELP REPLY FAILED]", e));
+  }
   try {
     if (await handleRebuildInteraction(i)) return;
     if (await handleSetupInteraction(i)) return;
@@ -186,7 +194,7 @@ client.on("interactionCreate", async i => {
       return i.reply({content:"✅ Review alert posted in "+ch.toString()+".",flags:MessageFlags.Ephemeral});
     }
   } catch (e) {
-    console.error("Interaction handler failed:",e);
+    console.error("[INTERACTION HANDLER FAILED]", { command: i.commandName || i.customId, userId: i.user?.id, error: e });
     if (i.isRepliable()&&!i.replied&&!i.deferred) await i.reply({content:"❌ Something went wrong. Please try again or contact the server owner.",flags:MessageFlags.Ephemeral}).catch(()=>{});
     else if (i.isRepliable()&&i.deferred) await i.editReply("❌ Something went wrong. Please contact the server owner.").catch(()=>{});
   }
