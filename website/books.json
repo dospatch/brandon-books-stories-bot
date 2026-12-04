@@ -172,19 +172,18 @@
     },
     {
       "id": "book-7",
-      "title": "SAME KID, BIGGER DREAMS",
-      "subtitle": "Book 7: Same Kid, Bigger Dreams: Growing Up, Growing Forward, and Building What Comes Next",
+      "title": "MY LIFE STORY WITH GRANDMA",
+      "subtitle": "Book 7: The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade",
       "formats": {
-        "kindle": "to be announced",
+        "kindle": "published",
         "paperback": "to be announced",
         "hardcover": "to be announced"
       },
       "status": "published",
-      "note": "Amazon ASIN and tagged product link supplied by the author. Format-specific edition details still need confirmation.",
+      "note": "The Kindle edition has been announced as available by the author. Direct ASIN and product listing details have not yet been verified.",
       "amazon": {
-        "listingDetected": false,
-        "asin": "B0HP5QTMMT",
-        "url": "https://www.amazon.com/dp/B0HP5QTMMT?tag=brandonstorie-20"
+        "url": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+7+The+Legacy+of+Her+Love+Brandon+D.+Coleman+Jr.",
+        "listingDetected": false
       },
       "amazonCheck": {
         "availability": "not verified",
@@ -192,6 +191,22 @@
         "note": "ASIN and Amazon link supplied by the author; live listing availability has not been verified.",
         "url": "https://www.amazon.com/dp/B0HP5QTMMT?tag=brandonstorie-20"
       }
+    },
+    {
+      "id": "book-8",
+      "title": "MY LIFE STORY WITH GRANDMA",
+      "subtitle": "Book 8: The Next Good Step — Keep Going… God’s Plan is Worth It",
+      "amazon": {
+        "url": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+8+The+Next+Good+Step+Brandon+D.+Coleman+Jr.",
+        "listingDetected": false
+      },
+      "formats": {
+        "kindle": "uploaded/listing to be confirmed",
+        "paperback": "to be announced",
+        "hardcover": "to be announced"
+      },
+      "status": "in progress",
+      "note": "Book 8 has been uploaded to publishing platforms according to the author; public retailer listing and format availability have not been verified."
     }
   ],
   "monitor": {
@@ -200,5 +215,5 @@
     "source": "Amazon public product pages",
     "behavior": "When an Amazon listing is detected, the website can automatically surface its direct Amazon link."
   },
-  "lastUpdated": "2026-11-30T00:00:00.000Z"
+  "lastUpdated": "2026-12-04T16:35:30.188Z"
 }
