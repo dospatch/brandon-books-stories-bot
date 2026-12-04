@@ -891,17 +891,18 @@ client.on("interactionCreate",async i=>{
     const website=(process.env.WEBSITE_URL||"https://brandon-books-stories-bot-website.vercel.app").replace(/\/$/,"");
     const purchase=(key)=>process.env[key]||website;
     const embed=new EmbedBuilder()
-     .setTitle("📚 Brandon D. Coleman Jr. — My Life Story With Grandma (Books 1–7)")
-     .setDescription("Explore the growing seven-book journey in reading order. Books 1–5 have current publishing updates; Books 6–7 are upcoming, with release dates and retail links to be announced.")
+     .setTitle("📚 Brandon D. Coleman Jr. — My Life Story With Grandma (Books 1–8)")
+     .setDescription("Browse the complete eight-book collection in reading order. Visit the official website for current editions, purchase information, and links.")
      .addFields(
-      {name:"📖 Book 1 — Foundations",value:"**My Life Story With Grandma**\n🟢 Kindle eBook: https://www.amazon.com/dp/B0HJL27HKR\n🟢 Paperback: https://www.amazon.com/dp/B0HL794K8Z\n🌐 Hardcover / other editions: "+website},
-      {name:"📕 Part 2 — Continuing the Journey",value:"**Continuing the Journey, Memories, and the Road Ahead**\n🛒 Purchase / edition links: "+purchase("PART_2_URL")},
-      {name:"📘 Book 3 — The Journey Continues",value:"**Growing, Building, Remembering, and Looking Ahead**\n🛒 Purchase / edition links: "+purchase("BOOK_3_URL")},
-      {name:"📙 Part 4 — The Memories We Carry Forward",value:"**A Continuing Journey of Love, Family, Memories, and the Road Ahead**\n🛒 Purchase / edition links: "+purchase("BOOK_4_URL")},
-      {name:"📔 Part 5 — The Journey Continues",value:"**More Memories, More Lessons, and the Story Still Being Written**\n🛒 Purchase / edition links: "+purchase("BOOK_5_URL")},
-      {name:"📓 Book 6 — The Pages Still Waiting",value:"**Picking Up Where the Memories Left Off**\n📚 Kindle eBook: To be announced\n📚 Paperback: To be announced\n📚 Hardcover: To be announced"},
-      {name:"📚 Book 7 — Same Kid, Bigger Dreams",value:"**Growing Up, Growing Forward, and Building What Comes Next**\n📚 Kindle eBook: To be announced\n📚 Paperback: To be announced\n📚 Hardcover: To be announced"},
-      {name:"❤️ Reading the Series",value:"For the best reading order, start with Book 1 and continue through Parts 2, 3, 4, and 5. Books 6 and 7 are upcoming; release dates and retailer links will be announced when confirmed. Set the existing book URL environment variables to show verified retailer listings for Books 2–5; otherwise the official website is shown."}
+      {name:"📖 Book 1 — Foundations",value:"**My Life Story With Grandma**\n🟢 Kindle eBook: https://www.amazon.com/dp/B0HJL27HKR\n🟢 Paperback: https://www.amazon.com/dp/B0HL794K8Z\n🌐 Other editions: "+website},
+      {name:"📕 Book 2 — Part 2: Continuing the Journey",value:"**Part 2 — Continuing the Journey**\n🛒 Official edition links: "+purchase("PART_2_URL")},
+      {name:"📘 Book 3 — The Journey Continues",value:"**The Journey Continues**\n🛒 Official edition links: "+purchase("BOOK_3_URL")},
+      {name:"📙 Book 4 — The Memories We Carry Forward",value:"**The Memories We Carry Forward**\n🛒 Official edition links: "+purchase("BOOK_4_URL")},
+      {name:"📔 Book 5 — The Journey Continues",value:"**The Journey Continues**\n🛒 Official edition links: "+purchase("BOOK_5_URL")},
+      {name:"📓 Book 6 — The Pages Still Waiting",value:"**The Pages Still Waiting**\n🌐 Current availability and links: "+website},
+      {name:"📚 Book 7 — The Legacy of Her Love",value:"**The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade**\n🌐 Current availability and links: "+website},
+      {name:"🌅 Book 8 — The Next Good Step",value:"**The Next Good Step — Keep Going… God’s Plan is Worth It**\n*A Journey of Faith, Growth, and New Beginnings*\n🌐 Current availability and links: "+website},
+      {name:"🔗 Official Collection & Links",value:"Browse the eight-book collection and official links: "+website}
      )
      .setFooter({text:"📖 Real Stories • Bigger Purpose"});
     return i.reply({embeds:[embed]});
