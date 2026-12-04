@@ -14,7 +14,8 @@
             <span class="brand-mark" aria-hidden="true">📖</span>
             <span><strong>Brandon D. Coleman Jr.</strong><small>Books &amp; Stories</small></span>
         </a>
-        <nav aria-label="Main navigation">
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="page-navigation">☰ <span>Menu</span></button>
+        <nav id="page-navigation" aria-label="Main navigation">
             <a href="index.html#books">Books</a>
             <a href="index.html#about">About</a>
             <a href="index.html#updates">Updates</a>
@@ -72,5 +73,8 @@
         <div><strong>Brandon D. Coleman Jr. — Books &amp; Stories</strong><span>📖 Real Stories • Bigger Purpose</span></div>
         <p>&copy; 2026 Brandon D. Coleman Jr. All rights reserved.</p>
     </footer>
+<script>
+(function accessiblePageNavigation(){const toggle=document.querySelector(".nav-toggle"),nav=document.querySelector(".site-header nav");if(!toggle||!nav)return;toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));nav.classList.toggle("nav-open",open);});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{toggle.setAttribute("aria-expanded","false");nav.classList.remove("nav-open");}));})();
+</script>
 </body>
 </html>
