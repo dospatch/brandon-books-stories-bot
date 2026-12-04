@@ -28,8 +28,9 @@
                 <small>Books &amp; Stories</small>
             </span>
         </a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="page-navigation">☰ <span>Menu</span></button>
 
-        <nav aria-label="Main navigation">
+        <nav id="page-navigation" aria-label="Main navigation">
             <a href="index.html#books">Books</a>
             <a href="index.html#about">About</a>
             <a href="index.html#updates">Updates</a>
@@ -202,5 +203,8 @@
         </p>
     </footer>
 
+<script>
+(function accessiblePageNavigation(){const toggle=document.querySelector(".nav-toggle"),nav=document.querySelector(".site-header nav");if(!toggle||!nav)return;toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));nav.classList.toggle("nav-open",open);});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{toggle.setAttribute("aria-expanded","false");nav.classList.remove("nav-open");}));})();
+</script>
 </body>
 </html>
