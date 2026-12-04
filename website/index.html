@@ -216,14 +216,14 @@
       <label>Book
         <select name="book" required>
           <option value="">Choose a book</option>
-          <option>My Life Story With Grandma — Book 1: Foundations</option>
-          <option>My Life Story With Grandma — Part 2: Continuing the Journey</option>
-          <option>My Life Story With Grandma — Book 3: The Journey Continues</option>
-          <option>My Life Story With Grandma — Part 4: The Memories We Carry Forward</option>
-          <option>My Life Story With Grandma — Part 5: The Journey Continues</option>
-          <option>Book 6 — The Pages Still Waiting</option>
-          <option>My Life Story With Grandma — Book 7: The Legacy of Her Love</option>
-          <option>My Life Story With Grandma — Book 8: The Next Good Step</option>
+          <option>Book 1: Foundations</option>
+          <option>Book 2: Part 2 — Continuing the Journey</option>
+          <option>Book 3: The Journey Continues</option>
+          <option>Book 4: The Memories We Carry Forward</option>
+          <option>Book 5: The Journey Continues</option>
+          <option>Book 6: The Pages Still Waiting</option>
+          <option>Book 7: The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade</option>
+          <option>Book 8: The Next Good Step — Keep Going… God’s Plan is Worth It</option>
         </select>
       </label>
       <label>Rating
@@ -353,17 +353,36 @@
 })();;
 </script>
 <script>
-(function addBookDetailLinks(){
-  const ids={"book-1":"book-1.html","book-2":"book-2.html","book-3":"book-3.html","book-4":"book-4.html","book-5":"book-5.html"};
-  for(const [id,url] of Object.entries(ids)){
+(async function synchronizeOfficialBookTitles(){
+  const titles={
+    "book-1":"Foundations",
+    "book-2":"Part 2 — Continuing the Journey",
+    "book-3":"The Journey Continues",
+    "book-4":"The Memories We Carry Forward",
+    "book-5":"The Journey Continues",
+    "book-6":"The Pages Still Waiting",
+    "book-7":"The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade",
+    "book-8":"The Next Good Step — Keep Going… God’s Plan is Worth It"
+  };
+  const pages={"book-1":"book-1.html","book-2":"book-2.html","book-3":"book-3.html","book-4":"book-4.html","book-5":"book-5.html","book-6":"book-6.html","book-7":"book-7.html","book-8":"book-8.html"};
+  for(const [id,title] of Object.entries(titles)){
     const card=document.querySelector('[data-book-id="'+id+'"]');
     if(!card) continue;
+    const heading=card.querySelector('.book-info h3');
+    if(heading) heading.textContent=title;
+    const tag=card.querySelector('.book-info .tag');
+    if(tag) tag.textContent="MY LIFE STORY WITH GRANDMA • "+title;
     const info=card.querySelector('.book-info');
-    if(!info || info.querySelector('.detail-link')) continue;
-    const wrap=document.createElement('div');
-    wrap.className='book-actions';
-    wrap.innerHTML="<a class='button secondary detail-link' href='"+url+"'>📖 Book Details</a>";
-    info.appendChild(wrap);
+    if(info && !info.querySelector('.detail-link')){
+      const wrap=document.createElement('div');
+      wrap.className='book-actions';
+      const link=document.createElement('a');
+      link.className='button secondary detail-link';
+      link.href=pages[id];
+      link.textContent="📖 Book Details";
+      wrap.appendChild(link);
+      info.appendChild(wrap);
+    }
   }
 })();
 </script>
