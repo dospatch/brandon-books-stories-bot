@@ -69,3 +69,28 @@
 .cover-seven{background:linear-gradient(145deg,#8a6a36,#2c2418)}
 
 .cover-eight{background:linear-gradient(145deg,#a58a54,#253a2f)}
+
+/* Site-wide consistency and responsive accessibility fixes */
+.book-card{min-width:0;overflow:hidden}
+.book-info{min-width:0}
+.book-info h3,.book-info p,.book-info .tag{overflow-wrap:anywhere}
+.book-info .tag{display:inline-block;line-height:1.5}
+.book-actions{display:flex;flex-wrap:wrap;gap:10px}
+.book-actions .button{max-width:100%;text-align:center}
+.detail-card{min-width:0}
+.book-detail-page h1{overflow-wrap:anywhere}
+.site-header nav.nav-open{display:flex}
+.nav-toggle[aria-expanded="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media(max-width:800px){
+  .site-header{padding:12px 18px}
+  .site-header nav.nav-open{display:flex}
+  .detail-card{gap:24px;padding:18px}
+  .book-info{padding:22px}
+}
+@media(max-width:520px){
+  .book-card{grid-template-columns:minmax(0,1fr)}
+  .book-card .cover{min-height:280px}
+  .book-info{padding:20px}
+  .book-actions .button{width:100%}
+  .detail-card .book-actions .button{width:100%}
+}
