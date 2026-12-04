@@ -12,6 +12,7 @@ const { handleServerGuideCommand } = require("./serverGuide");
 const { handleServerListCommand } = require("./serverList");
 const { handleRebuildInteraction } = require("./rebuild");
 const { commands: readerCommunityCommands, handleReaderCommunity } = require("./readerCommunity");
+const sharp = require("sharp");
 
 const TOKEN = process.env.DISCORD_TOKEN;
 const OWNER_ID = process.env.OWNER_ID || "";
@@ -133,7 +134,19 @@ client.on("interactionCreate", async i => {
     const n = i.commandName;
     if (n === "ping") return i.reply({content:"🏓 Pong! Gateway latency: " + client.ws.ping + " ms.",flags:MessageFlags.Ephemeral});
     if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant\n\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /server-list, /rebuild-server")] ,flags:MessageFlags.Ephemeral});
-    if (n === "books") {\n      const books=["Foundations","Part 2 — Continuing the Journey","The Journey Continues","The Memories We Carry Forward","The Journey Continues","The Pages Still Waiting","The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade","The Next Good Step — Keep Going… God’s Plan is Worth It"];\n      const covers=books.map((title,index)=>embed("📚 Book "+(index+1)+" — "+title,"**My Life Story With Grandma**\\nBy Brandon D. Coleman Jr.\\n\\nOpen the full collection and reader community: "+WEBSITE_URL+"#books").setURL(WEBSITE_URL+"#books").setImage(WEBSITE_URL.replace(/\\/$/,"")+"/assets/book-covers/book-"+(index+1)+".svg"));\n      return i.reply({embeds:covers});\n    }
+    if (n === "books") {
+      const books=["Foundations","Part 2 — Continuing the Journey","The Journey Continues","The Memories We Carry Forward","The Journey Continues","The Pages Still Waiting","The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade","The Next Good Step — Keep Going… God’s Plan is Worth It"];
+      const files=await Promise.all(books.map(async(title,index)=>{
+        const url=WEBSITE_URL.replace(/\\/$/,"")+"/assets/book-covers/book-"+(index+1)+".svg";
+        const response=await fetch(url);
+        if(!response.ok)throw new Error("Cover art fetch failed for Book "+(index+1));
+        const svg=Buffer.from(await response.arrayBuffer());
+        const png=await sharp(svg).png().toBuffer();
+        return {attachment:png,name:"book-cover-"+(index+1)+".png"};
+      }));
+      const covers=books.map((title,index)=>embed("📚 Book "+(index+1)+" — "+title,"**My Life Story With Grandma**\\nBy Brandon D. Coleman Jr.\\n\\nOpen the full collection and reader community: "+WEBSITE_URL+"#books").setURL(WEBSITE_URL+"#books").setImage("attachment://book-cover-"+(index+1)+".png"));
+      return i.reply({embeds:covers,files});
+    }
     if (n === "recommend") {
       const t=i.options.getString("theme")||"family";
       const m={family:"Start with **Book 1: Foundations**, the beginning of the family story and memories.",growth:"Try **Book 3: The Journey Continues**, about growing, building, remembering, and looking ahead.",future:"Try **Part 4: The Memories We Carry Forward**, about carrying love and memories into the road ahead."};
