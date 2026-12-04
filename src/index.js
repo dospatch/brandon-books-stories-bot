@@ -8,6 +8,7 @@ const { handleSocialWebhook } = require("./socialFeed");
 const { startMetricoolBridge } = require("./metricoolBridge");
 const { logStaffEvent, logServerEvent, upsertStaffDashboard } = require("./staff");
 const { handleSetupCommand, handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
+const { handleServerGuideCommand } = require("./serverGuide");
 
 const TOKEN = process.env.DISCORD_TOKEN;
 const OWNER_ID = process.env.OWNER_ID || "";
@@ -30,6 +31,8 @@ const commandList = [
   new SlashCommandBuilder().setName("aboutmedia").setDescription("Official website and media information."),
   new SlashCommandBuilder().setName("community").setDescription("How to participate in the community."),
   new SlashCommandBuilder().setName("website").setDescription("Get the official website."),
+  new SlashCommandBuilder().setName("server-guide").setDescription("Publish the complete Brandon Books & Stories reader guide (owner only)."),
+  new SlashCommandBuilder().setName("server-guide-update").setDescription("Update the existing reader guide without posting a duplicate (owner only)."),
   new SlashCommandBuilder().setName("serverinfo").setDescription("Information about this server."),
   new SlashCommandBuilder().setName("announce").setDescription("Post an announcement (owner only).").addStringOption(o => o.setName("message").setDescription("Announcement").setRequired(true)),
   new SlashCommandBuilder().setName("authorupdate").setDescription("Post an author update (owner only).").addStringOption(o => o.setName("message").setDescription("Update").setRequired(true)),
@@ -110,12 +113,13 @@ client.on("interactionCreate", async i => {
     if (await handleSetupCommand(i)) return;
     if (await handleReaderRolesCommand(i)) return;
     if (await handleVipGrantCommand(i)) return;
+    if (await handleServerGuideCommand(i)) return;
     if (await handleApplicationInteraction(i)) return;
     if (await handleReviewInteraction(i)) return;
     if (!i.isChatInputCommand()) return;
     const n = i.commandName;
     if (n === "ping") return i.reply({content:"🏓 Pong! Gateway latency: " + client.ws.ping + " ms.",flags:MessageFlags.Ephemeral});
-    if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant\n\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /setup, /setup-author-server")] ,flags:MessageFlags.Ephemeral});
+    if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant\n\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /setup, /setup-author-server")] ,flags:MessageFlags.Ephemeral});
     if (n === "books") return i.reply({embeds:[embed("📚 My Life Story With Grandma","**Book 1:** Foundations\n**Book 2:** Part 2 — Continuing the Journey\n**Book 3:** The Journey Continues\n**Book 4:** The Memories We Carry Forward\n**Book 5:** The Journey Continues\n**Book 6:** The Pages Still Waiting\n**Book 7:** The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade\n**Book 8:** The Next Good Step — Keep Going… God’s Plan is Worth It\n\nBrowse the eight-book collection and official links: " + WEBSITE_URL)]});
     if (n === "recommend") {
       const t=i.options.getString("theme")||"family";
