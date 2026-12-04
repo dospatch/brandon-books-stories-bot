@@ -44,11 +44,7 @@ function applicationControlRow(guildId,type){
 
 function staffCategory(guild){
   const me=guild.members.me;
-  return guild.channels.cache.find(c=>
-    c.type===ChannelType.GuildCategory &&
-    c.name==="🔒 STAFF" &&
-    (!me||c.permissionsFor(me)?.has(PermissionFlagsBits.ViewChannel))
-  );
+  return guild.channels.cache.find(c=>c.type===ChannelType.GuildCategory && c.name==="🔒 STAFF HEADQUARTERS" && (!me||c.permissionsFor(me)?.has(PermissionFlagsBits.ViewChannel)));
 }
 
 function isStaffReviewer(i){
