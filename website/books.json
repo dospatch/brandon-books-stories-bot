@@ -5,7 +5,7 @@
     {
       "id": "book-1",
       "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Book 1: Foundations",
+      "subtitle": "Foundations",
       "amazon": {
         "asin": "B0HKTK3GKM",
         "url": "https://www.amazon.com/dp/B0HKTK3GKM?tag=brandonstorie-20",
@@ -50,7 +50,7 @@
     {
       "id": "book-2",
       "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Part 2: Continuing the Journey, Memories, and the Road Ahead",
+      "subtitle": "Part 2 — Continuing the Journey",
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HJL27HKR?tag=brandonstorie-20",
         "asin": "B0HJL27HKR",
@@ -77,7 +77,7 @@
     {
       "id": "book-3",
       "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Book 3: The Journey Continues",
+      "subtitle": "The Journey Continues",
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
         "asin": "B0HLB7P2ZS",
@@ -100,7 +100,7 @@
     {
       "id": "book-4",
       "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Part 4: The Memories We Carry Forward",
+      "subtitle": "The Memories We Carry Forward",
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
         "asin": "B0HM5DTQ3K",
@@ -123,7 +123,7 @@
     {
       "id": "book-5",
       "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Part 5: THE JOURNEY CONTINUES — More Memories, More Lessons, and the Story Still Being Written",
+      "subtitle": "The Journey Continues",
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HM6LY91G",
         "asin": "B0HM6LY91G",
@@ -150,7 +150,7 @@
     {
       "id": "book-6",
       "title": "THE PAGES STILL WAITING",
-      "subtitle": "Book 6: The Pages Still Waiting: Picking Up Where the Memories Left Off",
+      "subtitle": "The Pages Still Waiting",
       "formats": {
         "kindle": "to be announced",
         "paperback": "to be announced",
@@ -173,7 +173,7 @@
     {
       "id": "book-7",
       "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Book 7: The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade",
+      "subtitle": "The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade",
       "formats": {
         "kindle": "published",
         "paperback": "to be announced",
@@ -195,7 +195,7 @@
     {
       "id": "book-8",
       "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Book 8: The Next Good Step — Keep Going… God’s Plan is Worth It",
+      "subtitle": "The Next Good Step — Keep Going… God’s Plan is Worth It",
       "amazon": {
         "url": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+8+The+Next+Good+Step+Brandon+D.+Coleman+Jr.",
         "listingDetected": false
