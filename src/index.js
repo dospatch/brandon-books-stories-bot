@@ -7,7 +7,7 @@ const { handleAmazonReviewWebhook } = require("./amazonReviews");
 const { handleSocialWebhook } = require("./socialFeed");
 const { startMetricoolBridge } = require("./metricoolBridge");
 const { logStaffEvent, logServerEvent, upsertStaffDashboard } = require("./staff");
-const { handleSetupCommand, handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
+const { handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
 const { handleServerGuideCommand } = require("./serverGuide");
 const { handleServerListCommand } = require("./serverList");
 const { handleRebuildInteraction } = require("./rebuild");
@@ -44,8 +44,6 @@ const commandList = [
   new SlashCommandBuilder().setName("promotion").setDescription("Post a book promotion (owner only).").addStringOption(o => o.setName("details").setDescription("Promotion details").setRequired(true)),
   new SlashCommandBuilder().setName("publishingupdate").setDescription("Post a publishing update (owner only).").addStringOption(o => o.setName("message").setDescription("Update").setRequired(true)),
   new SlashCommandBuilder().setName("readerprompt").setDescription("Post a reader discussion prompt (staff only).").addStringOption(o => o.setName("question").setDescription("Question").setRequired(true)),
-  new SlashCommandBuilder().setName("setup").setDescription("Preview and run the complete server setup (owner only)."),
-  new SlashCommandBuilder().setName("setup-author-server").setDescription("Legacy alias for the complete server setup (owner only)."),
   new SlashCommandBuilder().setName("readerroles").setDescription("Choose your reader interests."),
   new SlashCommandBuilder().setName("vipgrant").setDescription("Award VIP Reader status (staff only).").addUserOption(o => o.setName("member").setDescription("Member to recognize").setRequired(true)),
   new SlashCommandBuilder().setName("event").setDescription("Announce a reader community event (owner only).").addStringOption(o => o.setName("title").setDescription("Event title").setRequired(true)).addStringOption(o => o.setName("details").setDescription("Event details").setRequired(true)).addStringOption(o => o.setName("date").setDescription("Optional date or time").setRequired(false)),
@@ -115,7 +113,6 @@ client.on("interactionCreate", async i => {
   try {
     if (await handleRebuildInteraction(i)) return;
     if (await handleSetupInteraction(i)) return;
-    if (await handleSetupCommand(i)) return;
     if (await handleReaderRolesCommand(i)) return;
     if (await handleVipGrantCommand(i)) return;
     if (await handleServerGuideCommand(i)) return;
@@ -125,7 +122,7 @@ client.on("interactionCreate", async i => {
     if (!i.isChatInputCommand()) return;
     const n = i.commandName;
     if (n === "ping") return i.reply({content:"🏓 Pong! Gateway latency: " + client.ws.ping + " ms.",flags:MessageFlags.Ephemeral});
-    if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant\n\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /server-list, /rebuild-server, /setup, /setup-author-server")] ,flags:MessageFlags.Ephemeral});
+    if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant\n\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /server-list, /rebuild-server")] ,flags:MessageFlags.Ephemeral});
     if (n === "books") return i.reply({embeds:[embed("📚 My Life Story With Grandma","**Book 1:** Foundations\n**Book 2:** Part 2 — Continuing the Journey\n**Book 3:** The Journey Continues\n**Book 4:** The Memories We Carry Forward\n**Book 5:** The Journey Continues\n**Book 6:** The Pages Still Waiting\n**Book 7:** The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade\n**Book 8:** The Next Good Step — Keep Going… God’s Plan is Worth It\n\nBrowse the eight-book collection and official links: " + WEBSITE_URL)]});
     if (n === "recommend") {
       const t=i.options.getString("theme")||"family";
@@ -182,7 +179,7 @@ client.on("interactionCreate", async i => {
       const book=i.options.getString("book",true), rating=i.options.getInteger("rating",true), url=i.options.getString("url",true);
       if (!isHttpsUrl(url)) return i.reply({content:"Please provide a public HTTPS URL.",flags:MessageFlags.Ephemeral});
       const ch=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name==="⭐・amazon-reviews");
-      if (!ch) return i.reply({content:"Channel ⭐・amazon-reviews not found. Run /setup-author-server first.",flags:MessageFlags.Ephemeral});
+      if (!ch) return i.reply({content:"Channel ⭐・amazon-reviews not found. Run /rebuild-server to restore the clean server layout.",flags:MessageFlags.Ephemeral});
       const details=i.options.getString("details")||"No additional details provided.";
       const e=embed("⭐ Amazon Review Alert",details).addFields({name:"📚 Book",value:book.slice(0,1024)},{name:"⭐ Rating",value:"⭐".repeat(rating)+"☆".repeat(5-rating)+" ("+rating+"/5)",inline:true},{name:"🔗 Public Link",value:url.slice(0,1024)}).setTimestamp();
       await ch.send({embeds:[e]});
