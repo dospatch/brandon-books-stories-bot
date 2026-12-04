@@ -102,6 +102,8 @@ client.once("ready", async () => {
   startMetricoolBridge(client);
 });
 
+client.on("guildMemberAdd", member => onMemberJoin(member));
+
 client.on("interactionCreate", async i => {
   try {
     if (await handleSetupInteraction(i)) return;
@@ -113,18 +115,18 @@ client.on("interactionCreate", async i => {
     if (!i.isChatInputCommand()) return;
     const n = i.commandName;
     if (n === "ping") return i.reply({content:"🏓 Pong! Gateway latency: " + client.ws.ping + " ms.",flags:MessageFlags.Ephemeral});
-    if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\\n\\n**Staff:** /staff, /readerprompt, /vipgrant\\n\\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /setup, /setup-author-server")] ,flags:MessageFlags.Ephemeral});
-    if (n === "books") return i.reply({embeds:[embed("📚 My Life Story With Grandma","**Book 1:** Foundations\\n**Book 2:** Part 2 — Continuing the Journey\\n**Book 3:** The Journey Continues\\n**Book 4:** The Memories We Carry Forward\\n**Book 5:** The Journey Continues\\n**Book 6:** The Pages Still Waiting\\n**Book 7:** The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade\\n**Book 8:** The Next Good Step — Keep Going… God’s Plan is Worth It\\n\\nBrowse the eight-book collection and official links: " + WEBSITE_URL)]});
+    if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant\n\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /setup, /setup-author-server")] ,flags:MessageFlags.Ephemeral});
+    if (n === "books") return i.reply({embeds:[embed("📚 My Life Story With Grandma","**Book 1:** Foundations\n**Book 2:** Part 2 — Continuing the Journey\n**Book 3:** The Journey Continues\n**Book 4:** The Memories We Carry Forward\n**Book 5:** The Journey Continues\n**Book 6:** The Pages Still Waiting\n**Book 7:** The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade\n**Book 8:** The Next Good Step — Keep Going… God’s Plan is Worth It\n\nBrowse the eight-book collection and official links: " + WEBSITE_URL)]});
     if (n === "recommend") {
       const t=i.options.getString("theme")||"family";
       const m={family:"Start with **Book 1: Foundations**, the beginning of the family story and memories.",growth:"Try **Book 3: The Journey Continues**, about growing, building, remembering, and looking ahead.",future:"Try **Part 4: The Memories We Carry Forward**, about carrying love and memories into the road ahead."};
       return i.reply({embeds:[embed("📖 Reading Recommendation",m[t]||m.family)]});
     }
-    if (n === "about") return i.reply({embeds:[embed("✍️ About Brandon Books & Stories","Brandon D. Coleman Jr. shares personal storytelling, family memories, life lessons, and creative projects through the My Life Story With Grandma series.\\n\\n"+WEBSITE_URL)]});
-    if (n === "aboutmedia") return i.reply({embeds:[embed("🌐 Official Media","Website: "+WEBSITE_URL+"\\nUse the official website and server announcements for current links and updates.")]});
+    if (n === "about") return i.reply({embeds:[embed("✍️ About Brandon Books & Stories","Brandon D. Coleman Jr. shares personal storytelling, family memories, life lessons, and creative projects through the My Life Story With Grandma series.\n\n"+WEBSITE_URL)]});
+    if (n === "aboutmedia") return i.reply({embeds:[embed("🌐 Official Media","Website: "+WEBSITE_URL+"\nUse the official website and server announcements for current links and updates.")]});
     if (n === "community") return i.reply({embeds:[embed("🤝 Join the Community","Discuss books, submit a review with /review, send private feedback with /feedback, or apply to help with /apply. Please be respectful and protect private information.")]});
     if (n === "website") return i.reply({content:"📖 Brandon Books & Stories: "+WEBSITE_URL});
-    if (n === "serverinfo") return i.reply({embeds:[embed("ℹ️ Server Information","**Server:** "+i.guild.name+"\\n**Members:** "+i.guild.memberCount+"\\n**Created:** <t:"+Math.floor(i.guild.createdTimestamp/1000)+":D>")]});
+    if (n === "serverinfo") return i.reply({embeds:[embed("ℹ️ Server Information","**Server:** "+i.guild.name+"\n**Members:** "+i.guild.memberCount+"\n**Created:** <t:"+Math.floor(i.guild.createdTimestamp/1000)+":D>")]});
     if (["announce","authorupdate","publishingupdate"].includes(n)) {
       if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
       const titles={announce:"📢 Official Announcement",authorupdate:"✍️ Author Update",publishingupdate:"📚 Publishing Update"};
@@ -134,7 +136,7 @@ client.on("interactionCreate", async i => {
     }
     if (n === "giveaway" || n === "promotion") {
       if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
-      const body=n==="giveaway" ? "🎁 Prize: "+i.options.getString("prize",true)+"\\n\\n"+i.options.getString("details",true)+"\\n\\nReact with 🎉 to enter. Winner selection is manual." : i.options.getString("details",true)+"\\n\\n"+WEBSITE_URL;
+      const body=n==="giveaway" ? "🎁 Prize: "+i.options.getString("prize",true)+"\n\n"+i.options.getString("details",true)+"\n\nReact with 🎉 to enter. Winner selection is manual." : i.options.getString("details",true)+"\n\n"+WEBSITE_URL;
       if(n==="giveaway") {
         const target=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name==="🎊・events-and-giveaways")||i.channel;
         const message=await target.send({embeds:[embed("🎉 Brandon Books & Stories Giveaway",body).setTimestamp()]});
@@ -148,9 +150,9 @@ client.on("interactionCreate", async i => {
       if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
       const title=i.options.getString("title",true), details=i.options.getString("details",true), date=i.options.getString("date");
       const ch=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name==="🎊・events-and-giveaways")||i.channel;
-      const e=embed("🎊 "+title,details+(date?"\\n\\n**When:** "+date:"")).setTimestamp();
+      const e=embed("🎊 "+title,details+(date?"\n\n**When:** "+date:"")).setTimestamp();
       await ch.send({embeds:[e]});
-      await logStaffEvent(i.guild,"🎊 Community Event Announced","**Event:** "+title+"\\n**Posted by:** <@"+i.user.id+">");
+      await logStaffEvent(i.guild,"🎊 Community Event Announced","**Event:** "+title+"\n**Posted by:** <@"+i.user.id+">");
       return i.reply({content:"✅ Event announcement posted in "+ch.toString()+".",flags:MessageFlags.Ephemeral});
     }
     if (n === "readerprompt") {
