@@ -49,14 +49,14 @@ brandon-books-stories-bot/
 - `/promotion` — Post the current Book 1 promotion (owner only).
 - `/publishingupdate` — Post the latest publishing update (owner only).
 - `/readerprompt` — Post a discussion starter (staff only).
-- `/setup-author-server` — Set up the intended community structure (owner only).
+- `/setup` — Preview and confirm the complete Brandon Books & Stories server setup (owner only).\n- `/setup-author-server` — Backward-compatible alias for `/setup`.\n- `/readerroles` — Let members choose the Book Lover interest role.\n- `/vipgrant` — Award VIP Reader status (staff only).\n- `/event` — Publish a reader community event (owner only).
 - `/staff` — Open the private staff dashboard.
 - `/apply` — Start a private community application.
 - `/review` — Submit a reader review for a book.
 - `/feedback` — Send private feedback to staff.
 - `/ping` and `/help` — Check bot response and list commands.
 
-## Reader Reviews
+## Complete Discord Server Setup\n\nThe `/setup` command (and legacy `/setup-author-server` alias) first displays a preview and requires owner confirmation. It creates missing roles, categories, and channels for onboarding, the eight-book reading club, the author corner, community, shop, support, events, bot updates, staff headquarters, and logs. It adds an idempotent welcome panel and support ticket panel. Existing channels are preserved: the setup does not delete, move, or overwrite existing channel customizations. Existing roles are not re-permissioned. New Administrator and Moderator roles receive scoped permissions rather than Discord Administrator permission; assign staff roles manually and keep the bot role above roles it must manage.\n\nNew members receive the `👤 Member` role and a welcome message. Enable the **Server Members Intent** in the Discord Developer Portal for automatic join handling. Members can use `/readerroles` for the Book Lover role; staff can use `/vipgrant` to recognize VIP readers. `/giveaway` posts a giveaway with 🎉 reaction entries and manual winner selection; `/event` publishes community event announcements.\n\nSupport tickets are private to the opener, the bot, and configured staff roles. Closing a ticket saves a text transcript in `🎫・ticket-transcripts` before the ticket channel is removed.\n\n## Reader Reviews
 
 The `/review` system lets readers select a book and submit a 1–5 rating, written review, and optional favorite part. Approved submissions are published to `⭐・reader-reviews`.
 
