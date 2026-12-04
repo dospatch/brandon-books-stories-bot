@@ -36,7 +36,7 @@ brandon-books-stories-bot/
 
 - `/help` — View available bot commands.
 - `/ping` — Check bot response.
-- `/books` — Browse all eight books and official purchase information.
+- `/books` — Browse all eight books with illustrated cover previews and official links.\n- `/reading-room` — Open the Reading Room community guide.\n- `/reading-challenge` — Launch a staff-managed reader challenge.\n- `/reading-checkin` — Share reading progress with the community.\n- `/vip-spotlight` — Recognize a VIP Reader (staff only).
 - `/recommend` — Get a reading recommendation by theme.
 - `/about` — Learn about Brandon and the creative project.
 - `/aboutmedia` — Show official media links.
@@ -64,7 +64,7 @@ brandon-books-stories-bot/
 
 The `/setup` command (and legacy `/setup-author-server` alias) first displays a preview and requires owner confirmation. It creates missing roles, categories, and channels for onboarding, the eight-book reading club, the author corner, community, shop, support, events, bot updates, staff headquarters, and logs. It adds an idempotent welcome panel and support ticket panel. Existing channels are preserved: the setup does not delete, move, or overwrite existing channel customizations. Existing roles are not re-permissioned. New Administrator and Moderator roles receive scoped permissions rather than Discord Administrator permission; assign staff roles manually and keep the bot role above roles it must manage.
 
-New members receive the `👤 Member` role and a welcome message. Enable the **Server Members Intent** in the Discord Developer Portal for automatic join handling. Members can use `/readerroles` for the Book Lover role; staff can use `/vipgrant` to recognize VIP readers. `/giveaway` posts a giveaway with 🎉 reaction entries and manual winner selection; `/event` publishes community event announcements.
+New members receive the `👤 Member` role and a welcome message. Enable the **Server Members Intent** in the Discord Developer Portal for automatic join handling. Members can use `/readerroles` for the Book Lover role; staff can use `/vipgrant` to award VIP Reader status and `/vip-spotlight` to celebrate a reader. Members use `/reading-checkin` to share progress. Staff launch challenges with `/reading-challenge`; `/reading-room` points readers to community spaces. `/giveaway` posts a giveaway with 🎉 reaction entries and manual winner selection; `/event` publishes community event announcements.
 
 Support tickets are private to the opener, the bot, and configured staff roles. Closing a ticket saves a text transcript in `🔐・ticket-transcripts-private` before the ticket channel is removed.
 
@@ -82,7 +82,7 @@ The bot accepts authenticated review-alert events at `POST /amazon-reviews/webho
 
 ## Deployment Verification
 
-The production bot registers its slash commands directly to the Brandon Books & Stories guild on startup. The current command set includes `/staff`, and the website review bridge is configured for automatic delivery to Discord.
+The production bot registers its slash commands directly to the Brandon Books & Stories guild on startup. The command set includes the Reading Room, reading challenge/check-in, VIP spotlight, and staff dashboard tools.
 
 ## Official Website, Social & Community Links
 
@@ -139,6 +139,6 @@ In the Vercel project settings, configure:
 
 In GitHub repository Actions secrets, configure:
 - `BOOK_UPDATES_WEBHOOK_URL`: the Render service URL followed by `/social/webhook`.
-- `SOCIAL_WEBHOOK_SECRET`: the same private value configured in Render.
+- `SOCIAL_WEBHOOK_SECRET`: the same private value configured in Render.\n- `BBS_AUTHOR_UPDATE_SECRET` (or reuse `SOCIAL_WEBHOOK_SECRET`): shared author-dashboard key. The Author Command Center at `/author-dashboard.html` asks the owner for this key and forwards updates to Discord.\n- `BBS_BOT_SOCIAL_WEBHOOK_URL` (optional): Render bot `/social/webhook` URL; defaults to the existing Brandon Books & Stories Render service endpoint.
 
 These values are intentionally not committed to the repository. Add them after Render provides the deployed service URL.
