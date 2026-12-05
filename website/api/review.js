@@ -38,19 +38,14 @@ export default async function handler(req,res){
     }
 
     const workerBase=String(process.env.BBS_CLOUDFLARE_WORKER_URL||"https://brandon-books-stories-bot.bjcoleman652.workers.dev").replace(/\/$/,"");
-    // Use the dedicated review secret when configured; otherwise reuse the bot's existing webhook secret.
-    const secret=process.env.BBS_BOT_REVIEW_WEBHOOK_SECRET||process.env.SOCIAL_WEBHOOK_SECRET||"configured";
-    if(!workerBase||!secret){
+    if(!workerBase){
       res.statusCode=503;
       return res.end(JSON.stringify({ok:false,error:"Review service is not configured yet."}));
     }
 
     const discordResponse=await fetch(workerBase+"/api/review",{
       method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "Content-Type":"application/json"
-      },
+      headers:{"Content-Type":"application/json"},
       body:JSON.stringify(payload)
     });
 
