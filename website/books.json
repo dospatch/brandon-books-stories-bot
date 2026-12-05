@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-05T00:56:37.319Z",
+  "lastChecked": "2026-12-05T01:08:42.999Z",
   "source": "Amazon public listings",
   "books": [
     {
@@ -18,15 +18,12 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "available",
-        "checkedAt": "2026-12-05T00:56:37.321Z",
-        "url": "https://www.amazon.com/dp/B0HKTK3GKM",
-        "httpStatus": 200,
-        "title": "My Life Story with Grandma part 2",
-        "price": "5 .",
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing detected automatically."
+        "checkedAt": "2026-12-05T01:08:42.999Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/My-Life-Story-Grandma-part-ebook/dp/B0HKTK3GKM",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       },
       "editions": {
         "kindle": {
@@ -63,15 +60,12 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "available",
-        "checkedAt": "2026-12-05T00:56:38.944Z",
-        "url": "https://www.amazon.com/dp/B0HJL27HKR",
-        "httpStatus": 200,
-        "title": "My Life Story with Grandma",
-        "price": "5 .",
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing detected automatically."
+        "checkedAt": "2026-12-05T01:08:42.999Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/dp/B0HJL27HKR",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -90,15 +84,12 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "available",
-        "checkedAt": "2026-12-05T00:56:40.380Z",
-        "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
-        "httpStatus": 200,
-        "title": "My life story with Grandma : Book 3: The Journey Continues — Growing, Building, Remembering, and Looking Ahead",
-        "price": "5 .",
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing detected automatically."
+        "checkedAt": "2026-12-05T01:08:42.999Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/dp/B0HLB7P2ZS",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -117,15 +108,12 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "available",
-        "checkedAt": "2026-12-05T00:56:41.810Z",
-        "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
-        "httpStatus": 200,
-        "title": "MY LIFE STORY WITH GRANDMA: Part 4: The Memories We Carry Forward",
-        "price": "5 .",
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing detected automatically."
+        "checkedAt": "2026-12-05T01:08:42.999Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/dp/B0HM5DTQ3K",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -144,15 +132,12 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "available",
-        "checkedAt": "2026-12-05T00:56:43.291Z",
-        "url": "https://www.amazon.com/dp/B0HM6LY91G",
-        "httpStatus": 200,
-        "title": "MY LIFE STORY WITH GRANDMA: PART 5: THE JOURNEY CONTINUES — More Memories, More Lessons, and the Story Still Being Written",
-        "price": "5 .",
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing detected automatically."
+        "checkedAt": "2026-12-05T01:08:42.999Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/dp/B0HM6LY91G",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -172,15 +157,12 @@
         "url": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20"
       },
       "amazonCheck": {
-        "availability": "not detected",
-        "checkedAt": "2026-12-05T00:56:44.731Z",
-        "url": "https://www.amazon.com/dp/B0HP58N7QX",
-        "httpStatus": 200,
-        "title": "The Pages Still Waiting: Picking Up Where the Memories Left Off (Life Story with Grandma Book 6)",
-        "price": "10 .",
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing was not confidently detected yet."
+        "checkedAt": "2026-12-05T01:08:42.999Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -199,9 +181,12 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "availability": "not configured",
-        "checkedAt": "2026-12-05T00:56:46.182Z",
-        "note": "No Amazon ASIN has been configured yet."
+        "checkedAt": "2026-12-05T01:08:42.999Z",
+        "httpStatus": 503,
+        "finalUrl": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+7+The+Legacy+of+Her+Love+Brandon+D.+Coleman+Jr.",
+        "title": "Sorry! Something went wrong!",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -220,9 +205,12 @@
       "status": "in progress",
       "note": "Book 8 has been uploaded to publishing platforms according to the author; public retailer listing and format availability have not been verified.",
       "amazonCheck": {
-        "availability": "not configured",
-        "checkedAt": "2026-12-05T00:56:46.182Z",
-        "note": "No Amazon ASIN has been configured yet."
+        "checkedAt": "2026-12-05T01:08:42.999Z",
+        "httpStatus": 503,
+        "finalUrl": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+8+The+Next+Good+Step+Brandon+D.+Coleman+Jr.",
+        "title": "Sorry! Something went wrong!",
+        "price": null,
+        "availability": "unknown"
       }
     }
   ],
