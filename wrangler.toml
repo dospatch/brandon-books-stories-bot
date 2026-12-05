@@ -1,7 +1,20 @@
-name = "brandon-books-stories-relays"
+name = "brandon-books-stories-bot"
 main = "worker.js"
 compatibility_date = "2026-12-04"
 workers_dev = true
 
-[vars]
-# Configure BBS_BOT_WEBHOOK_URL as a secret or variable with the Render social webhook endpoint.
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+persist = true
+head_sampling_rate = 1
+
+# Configure these as Worker secrets (never commit values):
+# BBS_BOT_WEBHOOK_URL = Render /social/webhook endpoint
+# SOCIAL_WEBHOOK_SECRET = matching Render secret
+# BBS_AUTHOR_UPDATE_SECRET = private author dashboard key
+# BBS_BOT_REVIEW_WEBHOOK_SECRET = optional dedicated review secret
