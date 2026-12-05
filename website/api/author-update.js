@@ -27,8 +27,8 @@ export default async function handler(req,res){
     }
     const allowed=["website","book","music","youtube","instagram","facebook","tiktok"];
     const source=allowed.includes(category)?category:"website";
-    const botUrl=process.env.BBS_BOT_SOCIAL_WEBHOOK_URL||"https://brandon-books-stories-bot-z58n.onrender.com/social/webhook";
-    const response=await fetch(botUrl,{method:"POST",headers:{"Content-Type":"application/json","X-Social-Webhook-Secret":expected},body:JSON.stringify({source,id:"author-"+Date.now(),title,description,url,image,author:"Brandon D. Coleman Jr."})});
+    const workerBase=String(process.env.BBS_CLOUDFLARE_WORKER_URL||"https://brandon-books-stories-bot.bjcoleman652.workers.dev").replace(/\/$/,"");
+    const response=await fetch(workerBase+"/api/author-update",{method:"POST",headers:{"Content-Type":"application/json","X-Author-Update-Secret":provided},body:JSON.stringify({source,id:"author-"+Date.now(),title,description,url,image,author:"Brandon D. Coleman Jr."})});
     const result=await response.json().catch(()=>({}));
     if(!response.ok||!result.ok){console.error("AUTHOR UPDATE BRIDGE FAILED",response.status);res.statusCode=502;return res.end(JSON.stringify({ok:false,error:"The update could not be delivered to Discord."}));}
     res.statusCode=200;return res.end(JSON.stringify({ok:true,posted:true}));
