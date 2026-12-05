@@ -142,3 +142,23 @@ In GitHub repository Actions secrets, configure:
 - `SOCIAL_WEBHOOK_SECRET`: the same private value configured in Render.\n- `BBS_AUTHOR_UPDATE_SECRET` (or reuse `SOCIAL_WEBHOOK_SECRET`): shared author-dashboard key. The Author Command Center at `/author-dashboard.html` asks the owner for this key and forwards updates to Discord.\n- `BBS_BOT_SOCIAL_WEBHOOK_URL` (optional): Render bot `/social/webhook` URL; defaults to the existing Brandon Books & Stories Render service endpoint.
 
 These values are intentionally not committed to the repository. Add them after Render provides the deployed service URL.
+
+## Cloudflare Worker relay configuration
+
+The Worker named `brandon-books-stories-bot` provides `/api/review` and `/api/author-update` relays. The website API routes forward through `BBS_CLOUDFLARE_WORKER_URL` (defaulting to the configured workers.dev hostname).
+
+Set the following in Cloudflare Worker Production **Runtime variables and secrets**; do not commit secret values:
+- `BBS_BOT_WEBHOOK_URL`: `https://brandon-books-stories-bot-z58n.onrender.com/social/webhook`
+- `SOCIAL_WEBHOOK_SECRET`: exactly the same secret value configured on Render for the bot’s social webhook
+- `BBS_AUTHOR_UPDATE_SECRET`: the private author dashboard key; must match the key in Vercel and is used to authorize the `/api/author-update` request
+- `BBS_BOT_REVIEW_WEBHOOK_SECRET`: optional dedicated relay secret; Worker can use `SOCIAL_WEBHOOK_SECRET` if omitted
+
+Set Vercel project environment variable `BBS_CLOUDFLARE_WORKER_URL` to the Worker’s HTTPS workers.dev URL (no trailing slash). Vercel must retain `BBS_AUTHOR_UPDATE_SECRET` for its author dashboard. Render retains `SOCIAL_WEBHOOK_SECRET`. Rotate any secret that was shared in an exposed context.
+
+## Discord bot availability
+
+Render Free web services may spin down after periods without inbound HTTP traffic. A persistent Discord Gateway connection alone does not count as inbound HTTP requests, so free compute cannot guarantee continuous online presence. A scheduled keep-alive can consume the workspace’s shared free instance-hours and risk other services. A paid Render instance is the reliable option for uninterrupted bot availability. The Worker should handle HTTP relays, not the Discord Gateway client.
+
+## Reader community roadmap
+
+See `COMMUNITY-IDEAS.md` for website, Discord onboarding, weekly reader prompts, book-club conversations, opt-in interest roles, and bot command ideas.
