@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-07T08:43:14.424Z",
+  "lastChecked": "2026-12-08T01:57:16.664Z",
   "source": "Amazon public listings",
   "books": [
     {
@@ -9,7 +9,7 @@
       "amazon": {
         "asin": "B0HKTK3GKM",
         "url": "https://www.amazon.com/dp/B0HKTK3GKM",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -18,12 +18,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-12-07T08:43:14.424Z",
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-12-08T01:57:16.667Z",
+        "url": "https://www.amazon.com/dp/B0HKTK3GKM",
         "httpStatus": 200,
-        "finalUrl": "https://www.amazon.com/My-Life-Story-Grandma-part-ebook/dp/B0HKTK3GKM",
-        "title": "Amazon.com: My Life Story with Grandma part 2 eBook : Coleman, Brandon: Kindle Store",
-        "price": null,
-        "availability": "available"
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       },
       "editions": {
         "kindle": {
@@ -51,7 +50,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HJL27HKR",
         "asin": "B0HJL27HKR",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -60,12 +59,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-12-07T08:43:14.424Z",
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-12-08T01:57:16.815Z",
+        "url": "https://www.amazon.com/dp/B0HJL27HKR",
         "httpStatus": 200,
-        "finalUrl": "https://www.amazon.com/Life-Story-Grandma-brandon-coleman-ebook/dp/B0HJL27HKR",
-        "title": "Amazon.com: My Life Story with Grandma eBook : coleman, brandon: Books",
-        "price": null,
-        "availability": "available"
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -75,7 +73,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
         "asin": "B0HLB7P2ZS",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -84,12 +82,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-12-07T08:43:14.424Z",
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-12-08T01:57:16.967Z",
+        "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
         "httpStatus": 200,
-        "finalUrl": "https://www.amazon.com/life-story-Grandma-Continues-Remembering-ebook/dp/B0HLB7P2ZS",
-        "title": "Amazon.com: My life story with Grandma : Book 3: The Journey Continues — Growing, Building, Remembering, and Looking Ahead eBook : Coleman, Brandon: Books",
-        "price": null,
-        "availability": "available"
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -99,7 +96,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
         "asin": "B0HM5DTQ3K",
-        "listingDetected": true
+        "listingDetected": false
       },
       "formats": {
         "kindle": "published",
@@ -108,12 +105,11 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-12-07T08:43:14.424Z",
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-12-08T01:57:17.013Z",
+        "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
         "httpStatus": 200,
-        "finalUrl": "https://www.amazon.com/MY-LIFE-STORY-GRANDMA-Memories-ebook/dp/B0HM5DTQ3K",
-        "title": "Amazon.com: MY LIFE STORY WITH GRANDMA: Part 4: The Memories We Carry Forward eBook : Coleman JR, Brandon D.: Kindle Store",
-        "price": null,
-        "availability": "available"
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -132,12 +128,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-12-07T08:43:14.424Z",
+        "availability": "available",
+        "checkedAt": "2026-12-08T01:57:17.297Z",
+        "url": "https://www.amazon.com/dp/B0HM6LY91G",
         "httpStatus": 200,
-        "finalUrl": "https://www.amazon.com/MY-LIFE-STORY-GRANDMA-CONTINUES-ebook/dp/B0HM6LY91G",
-        "title": "Amazon.com: MY LIFE STORY WITH GRANDMA: PART 5: THE JOURNEY CONTINUES — More Memories, More Lessons, and the Story Still Being Written eBook : Coleman Jr , Brandon D.: Books",
-        "price": null,
-        "availability": "available"
+        "title": "MY LIFE STORY WITH GRANDMA: PART 5: THE JOURNEY CONTINUES — More Memories, More Lessons, and the Story Still Being Written",
+        "price": "5 .",
+        "image": null,
+        "amazonAvailabilityText": null,
+        "note": "Amazon listing detected automatically."
       }
     },
     {
@@ -157,12 +156,11 @@
         "url": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20"
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-07T08:43:14.424Z",
+        "availability": "temporarily blocked",
+        "checkedAt": "2026-12-08T01:57:17.959Z",
+        "url": "https://www.amazon.com/dp/B0HP58N7QX",
         "httpStatus": 200,
-        "finalUrl": "https://www.amazon.com/Pages-Still-Waiting-Picking-Memories-ebook/dp/B0HP58N7QX",
-        "title": "Amazon.com: The Pages Still Waiting: Picking Up Where the Memories Left Off (Life Story with Grandma Book 6) eBook : coleman, brandon: Kindle Store",
-        "price": null,
-        "availability": "available"
+        "note": "Amazon requested a verification page. The next scheduled check will try again."
       }
     },
     {
@@ -181,12 +179,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-07T08:43:14.424Z",
-        "httpStatus": 200,
-        "finalUrl": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+7+The+Legacy+of+Her+Love+Brandon+D.+Coleman+Jr.",
-        "title": "Amazon.com: My Life Story With Grandma Book 7 The Legacy Of Her Love Brandon D. Coleman Jr.",
-        "price": null,
-        "availability": "available"
+        "availability": "not configured",
+        "checkedAt": "2026-12-08T01:57:18.004Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -205,12 +200,9 @@
       "status": "in progress",
       "note": "Book 8 has been uploaded to publishing platforms according to the author; public retailer listing and format availability have not been verified.",
       "amazonCheck": {
-        "checkedAt": "2026-12-07T08:43:14.424Z",
-        "httpStatus": 200,
-        "finalUrl": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+8+The+Next+Good+Step+Brandon+D.+Coleman+Jr.",
-        "title": "Amazon.com: My Life Story With Grandma Book 8 The Next Good Step Brandon D. Coleman Jr.",
-        "price": null,
-        "availability": "available"
+        "availability": "not configured",
+        "checkedAt": "2026-12-08T01:57:18.004Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     }
   ],
