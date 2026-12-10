@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-10T22:37:16.430Z",
+  "lastChecked": "2026-12-10T23:16:38.457Z",
   "source": "Amazon public listings",
   "books": [
     {
@@ -18,11 +18,12 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "temporarily blocked",
-        "checkedAt": "2026-12-10T22:37:16.433Z",
-        "url": "https://www.amazon.com/dp/B0HKTK3GKM",
-        "httpStatus": 200,
-        "note": "Amazon requested a verification page. The next scheduled check will try again."
+        "checkedAt": "2026-12-10T23:16:38.457Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/dp/B0HKTK3GKM",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       },
       "editions": {
         "kindle": {
@@ -59,11 +60,12 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "temporarily blocked",
-        "checkedAt": "2026-12-10T22:37:16.628Z",
-        "url": "https://www.amazon.com/dp/B0HJL27HKR",
-        "httpStatus": 200,
-        "note": "Amazon requested a verification page. The next scheduled check will try again."
+        "checkedAt": "2026-12-10T23:16:38.457Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/dp/B0HJL27HKR",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -82,15 +84,12 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "available",
-        "checkedAt": "2026-12-10T22:37:16.718Z",
-        "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
-        "httpStatus": 200,
-        "title": "My life story with Grandma : Book 3: The Journey Continues — Growing, Building, Remembering, and Looking Ahead",
-        "price": "5 .",
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing detected automatically."
+        "checkedAt": "2026-12-10T23:16:38.457Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/dp/B0HLB7P2ZS",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -109,11 +108,12 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "temporarily blocked",
-        "checkedAt": "2026-12-10T22:37:17.410Z",
-        "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
-        "httpStatus": 200,
-        "note": "Amazon requested a verification page. The next scheduled check will try again."
+        "checkedAt": "2026-12-10T23:16:38.457Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/dp/B0HM5DTQ3K",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -132,11 +132,12 @@
       },
       "status": "published",
       "amazonCheck": {
-        "availability": "temporarily blocked",
-        "checkedAt": "2026-12-10T22:37:17.465Z",
-        "url": "https://www.amazon.com/dp/B0HM6LY91G",
-        "httpStatus": 200,
-        "note": "Amazon requested a verification page. The next scheduled check will try again."
+        "checkedAt": "2026-12-10T23:16:38.457Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/dp/B0HM6LY91G",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -156,11 +157,12 @@
         "url": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20"
       },
       "amazonCheck": {
-        "availability": "temporarily blocked",
-        "checkedAt": "2026-12-10T22:37:17.522Z",
-        "url": "https://www.amazon.com/dp/B0HP58N7QX",
-        "httpStatus": 200,
-        "note": "Amazon requested a verification page. The next scheduled check will try again."
+        "checkedAt": "2026-12-10T23:16:38.457Z",
+        "httpStatus": 500,
+        "finalUrl": "https://www.amazon.com/Pages-Still-Waiting-Picking-Memories-ebook/dp/B0HP58N7QX",
+        "title": "503 - Service Unavailable Error",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -179,9 +181,12 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "availability": "not configured",
-        "checkedAt": "2026-12-10T22:37:17.582Z",
-        "note": "No Amazon ASIN has been configured yet."
+        "checkedAt": "2026-12-10T23:16:38.457Z",
+        "httpStatus": 200,
+        "finalUrl": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+7+The+Legacy+of+Her+Love+Brandon+D.+Coleman+Jr.",
+        "title": "&nbsp;",
+        "price": null,
+        "availability": "unknown"
       }
     },
     {
@@ -200,9 +205,12 @@
       "status": "in progress",
       "note": "Book 8 has been uploaded to publishing platforms according to the author; public retailer listing and format availability have not been verified.",
       "amazonCheck": {
-        "availability": "not configured",
-        "checkedAt": "2026-12-10T22:37:17.582Z",
-        "note": "No Amazon ASIN has been configured yet."
+        "checkedAt": "2026-12-10T23:16:38.457Z",
+        "httpStatus": 200,
+        "finalUrl": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+8+The+Next+Good+Step+Brandon+D.+Coleman+Jr.",
+        "title": "&nbsp;",
+        "price": null,
+        "availability": "unknown"
       }
     }
   ],
