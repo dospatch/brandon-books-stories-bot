@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-11T15:31:27.617Z",
+  "lastChecked": "2026-12-12T09:31:27.036Z",
   "source": "Amazon public listings",
   "books": [
     {
@@ -9,7 +9,7 @@
       "amazon": {
         "asin": "B0HKTK3GKM",
         "url": "https://www.amazon.com/dp/B0HKTK3GKM",
-        "listingDetected": false
+        "listingDetected": true
       },
       "formats": {
         "kindle": "published",
@@ -18,12 +18,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-12-11T15:31:27.617Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HKTK3GKM",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "available",
+        "checkedAt": "2026-12-12T09:31:27.040Z",
+        "url": "https://www.amazon.com/dp/B0HKTK3GKM",
+        "httpStatus": 200,
+        "title": "My Life Story with Grandma part 2",
+        "price": "5 .",
+        "image": null,
+        "amazonAvailabilityText": null,
+        "note": "Amazon listing detected automatically."
       },
       "editions": {
         "kindle": {
@@ -51,7 +54,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HJL27HKR",
         "asin": "B0HJL27HKR",
-        "listingDetected": false
+        "listingDetected": true
       },
       "formats": {
         "kindle": "published",
@@ -60,12 +63,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-12-11T15:31:27.617Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HJL27HKR",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "available",
+        "checkedAt": "2026-12-12T09:31:28.796Z",
+        "url": "https://www.amazon.com/dp/B0HJL27HKR",
+        "httpStatus": 200,
+        "title": "My Life Story with Grandma",
+        "price": "5 .",
+        "image": null,
+        "amazonAvailabilityText": null,
+        "note": "Amazon listing detected automatically."
       }
     },
     {
@@ -75,7 +81,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
         "asin": "B0HLB7P2ZS",
-        "listingDetected": false
+        "listingDetected": true
       },
       "formats": {
         "kindle": "published",
@@ -84,12 +90,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-12-11T15:31:27.617Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HLB7P2ZS",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "available",
+        "checkedAt": "2026-12-12T09:31:30.406Z",
+        "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
+        "httpStatus": 200,
+        "title": "My life story with Grandma : Book 3: The Journey Continues — Growing, Building, Remembering, and Looking Ahead",
+        "price": "5 .",
+        "image": null,
+        "amazonAvailabilityText": null,
+        "note": "Amazon listing detected automatically."
       }
     },
     {
@@ -99,7 +108,7 @@
       "amazon": {
         "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
         "asin": "B0HM5DTQ3K",
-        "listingDetected": false
+        "listingDetected": true
       },
       "formats": {
         "kindle": "published",
@@ -108,12 +117,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-12-11T15:31:27.617Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/MY-LIFE-STORY-GRANDMA-Memories-ebook/dp/B0HM5DTQ3K",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "available",
+        "checkedAt": "2026-12-12T09:31:32.003Z",
+        "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
+        "httpStatus": 200,
+        "title": "MY LIFE STORY WITH GRANDMA: Part 4: The Memories We Carry Forward",
+        "price": "5 .",
+        "image": null,
+        "amazonAvailabilityText": null,
+        "note": "Amazon listing detected automatically."
       }
     },
     {
@@ -132,12 +144,15 @@
       },
       "status": "published",
       "amazonCheck": {
-        "checkedAt": "2026-12-11T15:31:27.617Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HM6LY91G",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "available",
+        "checkedAt": "2026-12-12T09:31:33.684Z",
+        "url": "https://www.amazon.com/dp/B0HM6LY91G",
+        "httpStatus": 200,
+        "title": "MY LIFE STORY WITH GRANDMA: PART 5: THE JOURNEY CONTINUES — More Memories, More Lessons, and the Story Still Being Written",
+        "price": "5 .",
+        "image": null,
+        "amazonAvailabilityText": null,
+        "note": "Amazon listing detected automatically."
       }
     },
     {
@@ -157,12 +172,15 @@
         "url": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20"
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-11T15:31:27.617Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not detected",
+        "checkedAt": "2026-12-12T09:31:35.294Z",
+        "url": "https://www.amazon.com/dp/B0HP58N7QX",
+        "httpStatus": 200,
+        "title": "The Pages Still Waiting: Picking Up Where the Memories Left Off (Life Story with Grandma Book 6)",
+        "price": "10 .",
+        "image": null,
+        "amazonAvailabilityText": null,
+        "note": "Amazon listing was not confidently detected yet."
       }
     },
     {
@@ -181,12 +199,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-11T15:31:27.617Z",
-        "httpStatus": 503,
-        "finalUrl": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+7+The+Legacy+of+Her+Love+Brandon+D.+Coleman+Jr.",
-        "title": "Sorry! Something went wrong!",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not configured",
+        "checkedAt": "2026-12-12T09:31:37.778Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -205,12 +220,9 @@
       "status": "in progress",
       "note": "Book 8 has been uploaded to publishing platforms according to the author; public retailer listing and format availability have not been verified.",
       "amazonCheck": {
-        "checkedAt": "2026-12-11T15:31:27.617Z",
-        "httpStatus": 503,
-        "finalUrl": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+8+The+Next+Good+Step+Brandon+D.+Coleman+Jr.",
-        "title": "Sorry! Something went wrong!",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not configured",
+        "checkedAt": "2026-12-12T09:31:37.778Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     }
   ],
