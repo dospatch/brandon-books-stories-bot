@@ -6,62 +6,124 @@
       "id": "book-1",
       "title": "My Life Story with Grandma",
       "amazon": {
-        "url": "https://www.amazon.com/dp/B0HKTK3GKM"
+        "url": "https://www.amazon.com/dp/B0HKTK3GKM",
+        "listingDetected": false
+      },
+      "amazonCheck": {
+        "availability": "not configured",
+        "checkedAt": "2026-12-14T13:59:07.509Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
       "id": "book-2",
       "title": "My Life Story with Grandma: Part 2 — Continuing the Journey",
       "amazon": {
-        "url": "https://www.amazon.com/dp/B0HJL27HKR"
+        "url": "https://www.amazon.com/dp/B0HJL27HKR",
+        "listingDetected": false
+      },
+      "amazonCheck": {
+        "availability": "not configured",
+        "checkedAt": "2026-12-14T13:59:07.509Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
       "id": "book-3",
       "title": "My Life Story with Grandma: Book 3 — The Journey Continues",
       "amazon": {
-        "url": "https://www.amazon.com/dp/B0HLB7P2ZS"
+        "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
+        "listingDetected": false
+      },
+      "amazonCheck": {
+        "availability": "not configured",
+        "checkedAt": "2026-12-14T13:59:07.509Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
       "id": "book-4",
       "title": "My Life Story with Grandma: Part 4 — The Memories We Carry Forward",
       "amazon": {
-        "url": "https://www.amazon.com/dp/B0HM5DTQ3K"
+        "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
+        "listingDetected": false
+      },
+      "amazonCheck": {
+        "availability": "not configured",
+        "checkedAt": "2026-12-14T13:59:07.509Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
       "id": "book-5",
       "title": "My Life Story with Grandma: Part 5 — The Journey Continues",
       "amazon": {
-        "url": "https://www.amazon.com/dp/B0HM6LY91G"
+        "url": "https://www.amazon.com/dp/B0HM6LY91G",
+        "listingDetected": false
+      },
+      "amazonCheck": {
+        "availability": "not configured",
+        "checkedAt": "2026-12-14T13:59:07.509Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
       "id": "book-6",
       "title": "The Pages Still Waiting: Picking Up Where the Memories Left Off",
       "amazon": {
-        "url": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20"
+        "url": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20",
+        "listingDetected": false
+      },
+      "amazonCheck": {
+        "availability": "not configured",
+        "checkedAt": "2026-12-14T13:59:07.509Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
       "id": "book-7",
       "title": "Life Story With Grandma: The Legacy of Her Love, Book 7: The Memories, Lessons, and Love That Never Fade",
       "amazon": {
-        "url": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+7+The+Legacy+of+Her+Love+Brandon+D.+Coleman+Jr."
+        "url": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+7+The+Legacy+of+Her+Love+Brandon+D.+Coleman+Jr.",
+        "listingDetected": false
+      },
+      "amazonCheck": {
+        "availability": "not configured",
+        "checkedAt": "2026-12-14T13:59:07.509Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
       "id": "book-8",
       "title": "The Next Good Step, Book 8: Carrying the Past, Chasing the Dream, and Writing What Comes Next",
       "amazon": {
-        "url": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+8+The+Next+Good+Step+Brandon+D.+Coleman+Jr."
+        "url": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+8+The+Next+Good+Step+Brandon+D.+Coleman+Jr.",
+        "listingDetected": false
+      },
+      "amazonCheck": {
+        "availability": "not configured",
+        "checkedAt": "2026-12-14T13:59:07.509Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
       "id": "book-9",
       "title": "Same Kid, Bigger Dreams: Growing Up, Growing Forward, and Building What Comes Next",
-      "amazon": null
+      "amazon": {
+        "listingDetected": false
+      },
+      "amazonCheck": {
+        "availability": "not configured",
+        "checkedAt": "2026-12-14T13:59:07.509Z",
+        "note": "No Amazon ASIN has been configured yet."
+      }
     }
-  ]
+  ],
+  "lastChecked": "2026-12-14T13:59:07.509Z",
+  "monitor": {
+    "enabled": true,
+    "interval": "Every 30 minutes",
+    "source": "Amazon public product pages",
+    "behavior": "When an Amazon listing is detected, the website can automatically surface its direct Amazon link."
+  }
 }
