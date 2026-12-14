@@ -1,219 +1,171 @@
 {
-  "lastChecked": "2026-11-28T12:21:56.163Z",
-  "source": "Amazon public listings",
+  "lastChecked": "2026-12-13",
+  "source": "Author-provided Amazon KDP Bookshelf status; formats marked live only",
   "books": [
     {
       "id": "book-1",
-      "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Book 1: Foundations",
-      "amazon": {
-        "asin": "B0HKTK3GKM",
-        "url": "https://www.amazon.com/dp/B0HKTK3GKM?tag=brandonstorie-20",
-        "listingDetected": false
-      },
+      "title": "My Life Story with Grandma",
+      "subtitle": "Foundations",
       "formats": {
-        "kindle": "published",
-        "paperback": "published",
-        "hardcover": "published"
+        "kindle": "live",
+        "paperback": "live",
+        "hardcover": "live"
       },
       "status": "published",
-      "amazonCheck": {
-        "availability": "not verified",
-        "checkedAt": null,
-        "url": "https://www.amazon.com/dp/B0HKTK3GKM?tag=brandonstorie-20",
-        "httpStatus": 503,
-        "title": null,
-        "price": null,
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "ASIN and Amazon link supplied by the author; live listing availability has not been verified."
+      "amazon": {
+        "url": "https://www.amazon.com/s?k=My+Life+Story+with+Grandma+Foundations+Brandon+D.+Coleman+Jr."
       },
-      "editions": {
-        "kindle": {
-          "asin": "B0HJL27HKR",
-          "status": "live",
-          "submitted": "2026-09-12",
-          "price": "$5.99 USD"
-        },
-        "paperback": {
-          "asin": "B0HL794K8Z",
-          "status": "live",
-          "submitted": "2026-09-27",
-          "price": "$20.00 USD"
-        },
-        "hardcover": {
-          "status": "live",
-          "submitted": "2026-10-06"
-        }
+      "tiktokShop": {
+        "status": "listing URL not yet supplied",
+        "url": null
       }
     },
     {
       "id": "book-2",
-      "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Part 2: Continuing the Journey, Memories, and the Road Ahead",
-      "amazon": {
-        "url": "https://www.amazon.com/dp/B0HJL27HKR?tag=brandonstorie-20",
-        "asin": "B0HJL27HKR",
-        "listingDetected": false
-      },
+      "title": "My Life Story with Grandma: Part 2",
+      "subtitle": "Continuing the Journey",
       "formats": {
-        "kindle": "published",
-        "paperback": "published",
-        "hardcover": "draft/setup"
+        "kindle": "live",
+        "paperback": "live",
+        "hardcover": "live"
       },
       "status": "published",
-      "amazonCheck": {
-        "availability": "not verified",
-        "checkedAt": null,
-        "url": "https://www.amazon.com/dp/B0HJL27HKR?tag=brandonstorie-20",
-        "httpStatus": 503,
-        "title": null,
-        "price": null,
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "ASIN and Amazon link supplied by the author; live listing availability has not been verified."
+      "amazon": {
+        "url": "https://www.amazon.com/dp/B0HJL27HKR"
+      },
+      "tiktokShop": {
+        "status": "listing URL not yet supplied",
+        "url": null
       }
     },
     {
       "id": "book-3",
-      "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Book 3: The Journey Continues",
-      "amazon": {
-        "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
-        "asin": "B0HLB7P2ZS",
-        "listingDetected": false
-      },
+      "title": "My Life Story with Grandma: Book 3 — The Journey Continues",
       "formats": {
-        "kindle": "published",
-        "paperback": "published",
-        "hardcover": "in review"
+        "kindle": "live",
+        "paperback": "live",
+        "hardcover": "live"
       },
       "status": "published",
-      "amazonCheck": {
-        "availability": "temporarily blocked",
-        "checkedAt": "2026-11-28T12:21:56.499Z",
-        "url": "https://www.amazon.com/dp/B0HLB7P2ZS",
-        "httpStatus": 200,
-        "note": "Amazon requested a verification page. The next scheduled check will try again."
+      "amazon": {
+        "url": "https://www.amazon.com/dp/B0HLB7P2ZS"
+      },
+      "tiktokShop": {
+        "status": "listing URL not yet supplied",
+        "url": null
       }
     },
     {
       "id": "book-4",
-      "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Part 4: The Memories We Carry Forward",
-      "amazon": {
-        "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
-        "asin": "B0HM5DTQ3K",
-        "listingDetected": false
-      },
+      "title": "My Life Story with Grandma: Part 4 — The Memories We Carry Forward",
       "formats": {
-        "kindle": "published",
-        "paperback": "in review",
-        "hardcover": "draft"
+        "kindle": "live",
+        "paperback": "live",
+        "hardcover": "live"
       },
       "status": "published",
-      "amazonCheck": {
-        "availability": "temporarily blocked",
-        "checkedAt": "2026-11-28T12:21:56.583Z",
-        "url": "https://www.amazon.com/dp/B0HM5DTQ3K",
-        "httpStatus": 200,
-        "note": "Amazon requested a verification page. The next scheduled check will try again."
+      "amazon": {
+        "url": "https://www.amazon.com/dp/B0HM5DTQ3K"
+      },
+      "tiktokShop": {
+        "status": "listing URL not yet supplied",
+        "url": null
       }
     },
     {
       "id": "book-5",
-      "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Part 5: THE JOURNEY CONTINUES — More Memories, More Lessons, and the Story Still Being Written",
-      "amazon": {
-        "url": "https://www.amazon.com/dp/B0HM6LY91G",
-        "asin": "B0HM6LY91G",
-        "listingDetected": false
-      },
+      "title": "My Life Story with Grandma: Part 5 — The Journey Continues",
       "formats": {
-        "kindle": "published",
-        "paperback": "published",
-        "hardcover": "coming soon"
+        "kindle": "live",
+        "paperback": "live",
+        "hardcover": "live"
       },
       "status": "published",
-      "amazonCheck": {
-        "availability": "not detected",
-        "checkedAt": "2026-11-28T12:21:56.668Z",
-        "url": "https://www.amazon.com/dp/B0HM6LY91G",
-        "httpStatus": 503,
-        "title": null,
-        "price": null,
-        "image": null,
-        "amazonAvailabilityText": null,
-        "note": "Amazon listing was not confidently detected yet."
+      "amazon": {
+        "url": "https://www.amazon.com/dp/B0HM6LY91G"
+      },
+      "tiktokShop": {
+        "status": "listing URL not yet supplied",
+        "url": null
       }
     },
     {
       "id": "book-6",
-      "title": "THE PAGES STILL WAITING",
-      "subtitle": "Book 6: The Pages Still Waiting: Picking Up Where the Memories Left Off",
+      "title": "The Pages Still Waiting: Picking Up Where the Memories Left Off",
       "formats": {
-        "kindle": "to be announced",
-        "paperback": "to be announced",
-        "hardcover": "to be announced"
+        "kindle": "live",
+        "paperback": "live",
+        "hardcover": "live"
       },
       "status": "published",
-      "note": "Amazon ASIN and tagged product link supplied by the author. Format-specific edition details still need confirmation.",
       "amazon": {
-        "listingDetected": false,
-        "asin": "B0HP58N7QX",
-        "url": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20"
+        "url": "https://www.amazon.com/dp/B0HP58N7QX"
       },
-      "amazonCheck": {
-        "availability": "not verified",
-        "checkedAt": null,
-        "note": "ASIN and Amazon link supplied by the author; live listing availability has not been verified.",
-        "url": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20"
+      "tiktokShop": {
+        "status": "listing URL not yet supplied",
+        "url": null
       }
     },
     {
       "id": "book-7",
-      "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Book 7: The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade",
+      "title": "Same Kid, Bigger Dreams: Growing Up, Growing Forward, and Building What Comes Next",
       "formats": {
-        "kindle": "published",
-        "paperback": "to be announced",
-        "hardcover": "to be announced"
+        "kindle": "live",
+        "paperback": "live",
+        "hardcover": "live"
       },
       "status": "published",
-      "note": "The Kindle edition has been announced as available by the author. Direct ASIN and product listing details have not yet been verified.",
       "amazon": {
-        "url": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+7+The+Legacy+of+Her+Love+Brandon+D.+Coleman+Jr.",
-        "listingDetected": false
+        "url": "https://www.amazon.com/s?k=Same+Kid+Bigger+Dreams+Brandon+D.+Coleman+Jr."
       },
-      "amazonCheck": {
-        "availability": "not verified",
-        "checkedAt": null,
-        "note": "ASIN and Amazon link supplied by the author; live listing availability has not been verified.",
-        "url": "https://www.amazon.com/dp/B0HP5QTMMT?tag=brandonstorie-20"
+      "tiktokShop": {
+        "status": "listing URL not yet supplied",
+        "url": null
       }
     },
     {
       "id": "book-8",
-      "title": "MY LIFE STORY WITH GRANDMA",
-      "subtitle": "Book 8: The Next Good Step — Keep Going… God’s Plan is Worth It",
-      "amazon": {
-        "url": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+8+The+Next+Good+Step+Brandon+D.+Coleman+Jr.",
-        "listingDetected": false
-      },
+      "title": "Life Story With Grandma: The Legacy of Her Love, Book 7: The Memories, Lessons, and Love That Never Fade",
       "formats": {
-        "kindle": "uploaded/listing to be confirmed",
-        "paperback": "to be announced",
-        "hardcover": "to be announced"
+        "kindle": "live",
+        "paperback": "draft",
+        "hardcover": "not listed"
       },
-      "status": "in progress",
-      "note": "Book 8 has been uploaded to publishing platforms according to the author; public retailer listing and format availability have not been verified."
+      "status": "published",
+      "amazon": {
+        "url": "https://www.amazon.com/s?k=Life+Story+With+Grandma+The+Legacy+of+Her+Love+Brandon+D.+Coleman+Jr."
+      },
+      "tiktokShop": {
+        "status": "listing URL not yet supplied",
+        "url": null
+      }
+    },
+    {
+      "id": "book-9",
+      "title": "The Next Good Step, Book 8: Carrying the Past, Chasing the Dream, and Writing What Comes Next",
+      "formats": {
+        "kindle": "live",
+        "paperback": "draft",
+        "hardcover": "not listed"
+      },
+      "status": "published",
+      "amazon": {
+        "url": "https://www.amazon.com/s?k=The+Next+Good+Step+Brandon+D.+Coleman+Jr."
+      },
+      "tiktokShop": {
+        "status": "listing URL not yet supplied",
+        "url": null
+      }
     }
   ],
-  "monitor": {
-    "enabled": true,
-    "interval": "Every 30 minutes",
-    "source": "Amazon public product pages",
-    "behavior": "When an Amazon listing is detected, the website can automatically surface its direct Amazon link."
+  "tiktokShop": {
+    "status": "Product lineup aligned to the nine-title catalog; storefront product URLs and seller-center fulfillment details still need confirmation. No listing is represented as live without a verified TikTok Shop URL."
   },
-  "lastUpdated": "2026-12-04T16:35:30.188Z"
+  "catalogSummary": {
+    "activeTitles": 9,
+    "liveKindle": 9,
+    "livePaperback": 7,
+    "liveHardcover": 7,
+    "totalLiveFormats": 23
+  }
 }
