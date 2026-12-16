@@ -57,7 +57,7 @@ async function postSocialUpdate(guild,data){
   if(data.image)embed.setImage(clean(data.image,2000));
   if(data.author)embed.addFields({name:"Posted by",value:clean(data.author,256),inline:true});
 
-  const targetNames=[CHANNEL_NAME,SOURCE_CHANNELS[source]||CHANNEL_NAME];
+  const targetNames=[CHANNEL_NAME,SOURCE_CHANNELS[source]||CHANNEL_NAME];\n  if(data.announcement)targetNames.unshift("📢・announcements");
   const uniqueNames=[...new Set(targetNames)];
   const results=[];
   for(const name of uniqueNames){
