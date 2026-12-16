@@ -151,7 +151,7 @@ Set the following in Cloudflare Worker Production **Runtime variables and secret
 - `BBS_BOT_WEBHOOK_URL`: `https://brandon-books-stories-bot-z58n.onrender.com/social/webhook`
 - `SOCIAL_WEBHOOK_SECRET`: exactly the same secret value configured on Render for the bot’s social webhook
 - `BBS_AUTHOR_UPDATE_SECRET`: the private author dashboard key; must match the key in Vercel and is used to authorize the `/api/author-update` request
-- `BBS_BOT_REVIEW_WEBHOOK_SECRET`: optional dedicated relay secret; Worker can use `SOCIAL_WEBHOOK_SECRET` if omitted
+- `BBS_BOT_REVIEW_WEBHOOK_URL`: optional explicit Render review webhook URL; otherwise the Worker derives `/reviews/webhook` from `BBS_BOT_WEBHOOK_URL`\n\nThe Worker uses `SOCIAL_WEBHOOK_SECRET` for its authenticated request to Render. Keep this value identical to Render's `SOCIAL_WEBHOOK_SECRET`. `BBS_AUTHOR_UPDATE_SECRET` is separate and authorizes the private author dashboard.
 
 Set Vercel project environment variable `BBS_CLOUDFLARE_WORKER_URL` to the Worker’s HTTPS workers.dev URL (no trailing slash). Vercel must retain `BBS_AUTHOR_UPDATE_SECRET` for its author dashboard. Render retains `SOCIAL_WEBHOOK_SECRET`. Rotate any secret that was shared in an exposed context.
 
