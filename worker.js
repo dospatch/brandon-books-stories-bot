@@ -4,8 +4,8 @@ async function readBody(request,max=15000){if(!request.headers.get("content-type
 function botEndpoint(base,path){
  const parsed=new URL(base);
  let pathname=parsed.pathname;while(pathname.endsWith("/"))pathname=pathname.slice(0,-1);
- if(pathname.endsWith("/social/webhook")||pathname.endsWith("/reviews/webhook"))parsed.pathname=pathname.slice(0,pathname.lastIndexOf("/"))+"/"+path;
- else parsed.pathname=pathname+"/"+path;
+ let root=pathname;for(const suffix of ["/social/webhook","/reviews/webhook"]){if(root.endsWith(suffix)){root=root.slice(0,-suffix.length);break;}}
+ parsed.pathname=root+"/"+path;
  return parsed.toString();
 }
 async function forward(env,path,payload){
