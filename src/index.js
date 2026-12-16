@@ -7,7 +7,7 @@ const { handleAmazonReviewWebhook } = require("./amazonReviews");
 const { handleSocialWebhook } = require("./socialFeed");
 const { startMetricoolBridge } = require("./metricoolBridge");
 const { logStaffEvent, logServerEvent, upsertStaffDashboard } = require("./staff");
-const { handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
+const { handleSetupCommand, handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
 const { handleServerGuideCommand } = require("./serverGuide");
 const { handleServerListCommand } = require("./serverList");
 const { handleRebuildInteraction } = require("./rebuild");
@@ -28,6 +28,7 @@ if (!TOKEN || TOKEN === "your_bot_token_here") {
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers] });
 const commandList = [
   new SlashCommandBuilder().setName("help").setDescription("Show bot commands."),
+  new SlashCommandBuilder().setName("setup").setDescription("Preview and safely configure the reader server (owner only)."),
   new SlashCommandBuilder().setName("ping").setDescription("Check bot response."),
   new SlashCommandBuilder().setName("books").setDescription("Browse the book series."),
   new SlashCommandBuilder().setName("recommend").setDescription("Get a reading recommendation.").addStringOption(o => o.setName("theme").setDescription("Reading theme").setRequired(false).addChoices({name:"Family and memories",value:"family"},{name:"Growth and life lessons",value:"growth"},{name:"Looking ahead",value:"future"})),
@@ -118,10 +119,11 @@ client.on("interactionCreate", async i => {
     return i.reply({ content: "🏓 Pong! Gateway latency: " + client.ws.ping + " ms.", flags: MessageFlags.Ephemeral }).catch(e => console.error("[PING REPLY FAILED]", e));
   }
   if (i.isChatInputCommand() && i.commandName === "help") {
-    return i.reply({ embeds: [embed("📖 Brandon Books & Stories — Help", "**Reader:** /books, /recommend, /reading-room, /reading-checkin, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\\n\\n**Staff:** /staff, /readerprompt, /vipgrant, /reading-challenge, /vip-spotlight\\n\\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /server-list, /rebuild-server")] , flags: MessageFlags.Ephemeral }).catch(e => console.error("[HELP REPLY FAILED]", e));
+    return i.reply({ embeds: [embed("📖 Brandon Books & Stories — Help", "**Reader:** /books, /recommend, /reading-room, /reading-checkin, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant, /reading-challenge, /vip-spotlight\n\n**Owner:** /setup, /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /server-list, /rebuild-server")] , flags: MessageFlags.Ephemeral }).catch(e => console.error("[HELP REPLY FAILED]", e));
   }
   try {
     if (await handleRebuildInteraction(i)) return;
+    if (await handleSetupCommand(i)) return;
     if (await handleSetupInteraction(i)) return;
     if (await handleReaderRolesCommand(i)) return;
     if (await handleReaderCommunity(i)) return;
