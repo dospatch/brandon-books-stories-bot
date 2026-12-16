@@ -4,7 +4,7 @@ const { Client, GatewayIntentBits, REST, Routes, SlashCommandBuilder, EmbedBuild
 const { applicationMenu, handleApplicationInteraction } = require("./applications");
 const { reviewMenu, feedbackModal, handleReviewInteraction, handleReviewWebhook } = require("./reviews");
 const { handleAmazonReviewWebhook } = require("./amazonReviews");
-const { handleSocialWebhook } = require("./socialFeed");
+const { handleSocialWebhook, postSocialUpdate } = require("./socialFeed");
 const { startMetricoolBridge } = require("./metricoolBridge");
 const { logStaffEvent, logServerEvent, upsertStaffDashboard } = require("./staff");
 const { handleSetupCommand, handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
@@ -163,9 +163,11 @@ client.on("interactionCreate", async i => {
     if (["announce","authorupdate","publishingupdate"].includes(n)) {
       if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
       const titles={announce:"📢 Official Announcement",authorupdate:"✍️ Author Update",publishingupdate:"📚 Publishing Update"};
-      await postInCurrentChannel(i,titles[n],i.options.getString("message",true));
-      await logStaffEvent(i.guild,titles[n],"Posted by <@"+i.user.id+">.");
-      return;
+      const source=n==="publishingupdate"?"book":"website";
+      const result=await postSocialUpdate(i.guild,{source,id:"slash-"+i.id,title:titles[n],description:i.options.getString("message",true),announcement:true,author:i.user.tag});
+      if(!result.ok)return i.reply({content:"❌ The announcement could not be delivered. Please check the announcements and social-media channel permissions.",flags:MessageFlags.Ephemeral});
+      await logStaffEvent(i.guild,titles[n],"Posted by <@"+i.user.id+"> to the announcements and social update feeds.");
+      return i.reply({content:"✅ "+titles[n]+" posted to the official announcements and social update feeds.",flags:MessageFlags.Ephemeral});
     }
     if (n === "giveaway" || n === "promotion") {
       if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
