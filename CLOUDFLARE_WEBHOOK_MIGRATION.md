@@ -10,8 +10,10 @@ It is intentionally a separate service. Render remains the persistent Discord Ga
 Add these in Cloudflare Worker Settings > Variables and Secrets:
 - `BBS_BOT_WEBHOOK_URL`: HTTPS Render bot webhook URL (currently the social webhook endpoint).
 - `SOCIAL_WEBHOOK_SECRET`: same secret configured for the Render bot's webhook validation.
-- `BBS_BOT_REVIEW_WEBHOOK_SECRET`: optional dedicated secret for website reviews (falls back to SOCIAL_WEBHOOK_SECRET).
-- `BBS_AUTHOR_UPDATE_SECRET`: author dashboard key accepted by the relay (fallback SOCIAL_WEBHOOK_SECRET).
+- `BBS_BOT_REVIEW_WEBHOOK_URL`: optional explicit HTTPS Render `/reviews/webhook` URL. If omitted, the Worker derives `/reviews/webhook` from `BBS_BOT_WEBHOOK_URL`.
+- `BBS_AUTHOR_UPDATE_SECRET`: private author dashboard key; use the same value in Vercel and Cloudflare Worker.
+
+The Worker always uses `SOCIAL_WEBHOOK_SECRET` when authenticating its relay request to Render. This must match Render's `SOCIAL_WEBHOOK_SECRET` exactly.
 
 Keep all secrets private. Do not commit secret values.
 
