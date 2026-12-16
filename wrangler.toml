@@ -17,4 +17,4 @@ head_sampling_rate = 1
 # BBS_BOT_WEBHOOK_URL = Render /social/webhook endpoint
 # SOCIAL_WEBHOOK_SECRET = matching Render secret
 # BBS_AUTHOR_UPDATE_SECRET = private author dashboard key
-# BBS_BOT_REVIEW_WEBHOOK_SECRET = optional dedicated review secret
+# BBS_BOT_REVIEW_WEBHOOK_URL = optional explicit Render /reviews/webhook endpoint\n# BBS_AUTHOR_UPDATE_SECRET = private author dashboard key (same as Vercel)
