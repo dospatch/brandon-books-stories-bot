@@ -152,7 +152,7 @@ client.on("interactionCreate", async i => {
     }
     if (n === "recommend") {
       const t=i.options.getString("theme")||"family";
-      const m={family:"Start with **Book 1: Foundations**, the beginning of the family story and memories.",growth:"Try **Book 3: The Journey Continues**, about growing, building, remembering, and looking ahead.",future:"Try **Part 4: The Memories We Carry Forward**, about carrying love and memories into the road ahead."};
+      const m={family:"Start with **Book 1: Foundations**, the beginning of the family story and memories.",growth:"Try **Book 3: The Journey Continues**, about growing, building, remembering, and looking ahead.",future:"Try **Book 4: The Memories We Carry Forward**, about carrying love and memories into the road ahead."};
       return i.reply({embeds:[embed("📖 Reading Recommendation",m[t]||m.family)]});
     }
     if (n === "about") return i.reply({embeds:[embed("✍️ About Brandon Books & Stories","Brandon D. Coleman Jr. shares personal storytelling, family memories, life lessons, and creative projects through the My Life Story With Grandma series.\n\n"+WEBSITE_URL)]});
