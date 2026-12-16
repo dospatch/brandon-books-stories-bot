@@ -26,6 +26,7 @@ function card(title,description){return new EmbedBuilder().setColor(0xC9A45C).se
 async function handleReaderCommunity(i){
  if(!i.isChatInputCommand()||!commands.some(c=>c.name===i.commandName))return false;
  const n=i.commandName;
+ if(!i.guild)return i.reply({content:"Please use this reader command inside the Brandon Books & Stories Discord server.",flags:MessageFlags.Ephemeral});
  if(n==="reading-room"){
   const rooms=[["📚 Book discussions",["💬・book-discussions","📚・book-discussion"]],["⭐ Reader reviews",["⭐・reader-reviews"]],["🗓️ Reading challenges",["🗓️・reading-challenges"]],["🏆 Reader spotlight",["🏆・reader-spotlight"]],["✍️ Author updates",["✍️・author-updates"]]];
   const links=rooms.map(([label,names])=>{const c=findText(i.guild,names);return label+(c?" — <#"+c.id+">":" — visit the server channel list");}).join("\n");
@@ -51,7 +52,7 @@ async function handleReaderCommunity(i){
   if(!isStaff(i))return i.reply({content:"🔒 This spotlight command is reserved for authorized staff.",flags:MessageFlags.Ephemeral});
   const member=i.options.getUser("member",true),recognition=i.options.getString("recognition")||"Thank you for being part of our reader community!";
   const target=findText(i.guild,["🏆・reader-spotlight","🎊・community-events","💬・general-chat"])||i.channel;
-  await target.send({content:"🌟 A big shout-out to <@"+member.id+" />".replace(" />",">"),embeds:[card("⭐ VIP Reader Spotlight",recognition+"\n\nWe appreciate your support of Brandon Books & Stories. Keep shining in the Reading Room!")]});
+  await target.send({content:"🌟 A big shout-out to <@"+member.id+">",embeds:[card("⭐ VIP Reader Spotlight",recognition+"\n\nWe appreciate your support of Brandon Books & Stories. Keep shining in the Reading Room!")],allowedMentions:{users:[member.id]}});
   return i.reply({content:"✅ VIP Reader Spotlight posted in <#"+target.id+">.",flags:MessageFlags.Ephemeral});
  }
  return false;
