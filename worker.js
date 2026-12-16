@@ -3,7 +3,7 @@ const secureEqual=(a,b)=>{if(!a||!b||a.length!==b.length)return false;let d=0;fo
 async function readBody(request,max=15000){if(!request.headers.get("content-type")?.includes("application/json"))throw Object.assign(new Error("Expected application/json"),{status:415});const text=await request.text();if(text.length>max)throw Object.assign(new Error("Request is too large"),{status:413});try{return JSON.parse(text||"{}")}catch{throw Object.assign(new Error("Invalid JSON"),{status:400})}}
 function botEndpoint(base,path){
  const parsed=new URL(base);
- const pathname=parsed.pathname.replace(/\\/+$/,"");
+ let pathname=parsed.pathname;while(pathname.endsWith("/"))pathname=pathname.slice(0,-1);
  if(pathname.endsWith("/social/webhook")||pathname.endsWith("/reviews/webhook"))parsed.pathname=pathname.slice(0,pathname.lastIndexOf("/"))+"/"+path;
  else parsed.pathname=pathname+"/"+path;
  return parsed.toString();
