@@ -1,0 +1,89 @@
+name: Book Catalog Discord Updates
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "BOOK-CATALOG.md"
+      - "website/books.json"
+      - "books/**"
+      - "manuscripts/**"
+      - "website/assets/book-covers/**"
+
+permissions:
+  contents: read
+
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build book update notice
+        id: notice
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
+          COMMIT_SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+          EVENT_PATH: ${{ github.event_path }}
+        run: |
+          FILES=$(jq -r '[
+            (.head_commit.added // [])[],
+            (.head_commit.modified // [])[],
+            (.head_commit.removed // [])[]
+          ] | unique | join(", ")' "$EVENT_PATH")
+          {
+            echo "files<<EOF"
+            echo "${FILES:-Book catalog or book assets}"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "message<<EOF"
+            echo "${COMMIT_MESSAGE:-A book catalog or publishing file was updated.}"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Send book update to Brandon Books & Stories Discord
+        env:
+          WEBHOOK_URL: ${{ secrets.BOOK_UPDATES_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.SOCIAL_WEBHOOK_SECRET }}
+          COMMIT_SHA: ${{ github.sha }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
+          ACTOR: ${{ github.actor }}
+          COMMIT_MESSAGE: ${{ steps.notice.outputs.message }}
+          CHANGED_FILES: ${{ steps.notice.outputs.files }}
+        run: |
+          if [ -z "$WEBHOOK_URL" ] || [ -z "$WEBHOOK_SECRET" ]; then
+            echo "Discord book-update secrets are not configured; notification skipped."
+            exit 0
+          fi
+
+          python - <<'PY'
+          import json, os, urllib.request
+          payload = {
+            "source": "book",
+            "id": "book-catalog-" + os.environ["COMMIT_SHA"],
+            "announcement": True,
+            "title": "Book Catalog / Publishing Update",
+            "description": (
+              "**A book project was added or updated.**\n\n"
+              "**Change:** " + os.environ.get("COMMIT_MESSAGE", "")[:900] + "\n"
+              "**Files:** " + os.environ.get("CHANGED_FILES", "")[:900] + "\n"
+              "**Updated by:** " + os.environ.get("ACTOR", "") + "\n\n"
+              "Review the current master catalog and format statuses."
+            ),
+            "url": os.environ.get("COMMIT_URL", ""),
+            "author": "Brandon D. Coleman Jr."
+          }
+          request = urllib.request.Request(
+            os.environ["WEBHOOK_URL"],
+            data=json.dumps(payload).encode(),
+            headers={
+              "Content-Type": "application/json",
+              "x-social-webhook-secret": os.environ["WEBHOOK_SECRET"]
+            },
+            method="POST"
+          )
+          with urllib.request.urlopen(request, timeout=20) as response:
+            print("Discord book update delivered:", response.status)
+          PY
