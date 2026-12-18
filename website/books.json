@@ -11,7 +11,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-18T07:46:24.865Z",
+        "checkedAt": "2026-12-18T12:41:16.083Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -24,7 +24,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-18T07:46:24.865Z",
+        "checkedAt": "2026-12-18T12:41:16.083Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -37,7 +37,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-18T07:46:24.865Z",
+        "checkedAt": "2026-12-18T12:41:16.083Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -50,7 +50,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-18T07:46:24.865Z",
+        "checkedAt": "2026-12-18T12:41:16.083Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -63,7 +63,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-18T07:46:24.865Z",
+        "checkedAt": "2026-12-18T12:41:16.083Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -76,7 +76,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-18T07:46:24.865Z",
+        "checkedAt": "2026-12-18T12:41:16.083Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -89,7 +89,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-18T07:46:24.865Z",
+        "checkedAt": "2026-12-18T12:41:16.083Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -102,7 +102,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-18T07:46:24.865Z",
+        "checkedAt": "2026-12-18T12:41:16.083Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -113,9 +113,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "availability": "not published",
-        "checkedAt": "2026-12-18T00:00:00.000Z",
-        "note": "Kindle draft was shown in KDP on 2026-12-18; paperback and hardcover were not created in the supplied KDP snapshot."
+        "availability": "not configured",
+        "checkedAt": "2026-12-18T12:41:16.083Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -125,13 +125,13 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "availability": "not published",
-        "checkedAt": "2026-12-18T00:00:00.000Z",
-        "note": "Manuscript in progress; no KDP formats created yet."
+        "availability": "not configured",
+        "checkedAt": "2026-12-18T12:41:16.083Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     }
   ],
-  "lastChecked": "2026-12-18T07:46:24.865Z",
+  "lastChecked": "2026-12-18T12:41:16.083Z",
   "monitor": {
     "enabled": true,
     "interval": "Every 30 minutes",
