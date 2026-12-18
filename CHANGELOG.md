@@ -1,3 +1,21 @@
+# Brandon Books & Stories — Changelog
+
+## December 18, 2026
+
+### Added
+- Added automatic weekly reader questions every Monday at 10:00 AM America/Chicago.
+- Weekly prompts reuse an existing book-discussion or general-chat channel and include duplicate protection, so no new Discord channels are created.
+- Added retry backoff for temporary Discord delivery or permission failures.
+- Added the community automation module to the project's syntax-check workflow.
+
+### Preserved
+- Existing server channels, categories, roles, reader tools, social update routes, and the permanent pinned Master Book Catalog.
+- GitHub-to-Discord publishing notifications and the separate Kindle, paperback, and hardcover status tracking in the master catalog.
+
+### Notes
+- KDP format status is announced only after the master catalog is updated from verified KDP information; the bot does not automatically access private KDP account status.
+- The weekly reader question scheduler uses America/Chicago by default. Set COMMUNITY_AUTOMATION_TIMEZONE only if a different IANA time zone is desired.
+
 ## October 10, 2026
 
 ### Added
