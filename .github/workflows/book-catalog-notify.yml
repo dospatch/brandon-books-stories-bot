@@ -2,6 +2,7 @@ name: Book Catalog Discord Updates
 # Automation test: verify Discord secrets and catalog sync after setup.
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
