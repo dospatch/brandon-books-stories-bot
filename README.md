@@ -162,3 +162,11 @@ Render Free web services may spin down after periods without inbound HTTP traffi
 ## Reader community roadmap
 
 See `COMMUNITY-IDEAS.md` for website, Discord onboarding, weekly reader prompts, book-club conversations, opt-in interest roles, and bot command ideas.
+
+## Automated Reader Engagement
+
+The bot now publishes one weekly reader question every Monday at 10:00 AM America/Chicago. It uses an existing book-discussion or general-chat channel, checks recent messages for a week-specific marker before posting, and does not create channels. Set `COMMUNITY_AUTOMATION_TIMEZONE` only if the server should use a different IANA time zone. The default is `America/Chicago`.
+
+The existing publishing automation remains the source for book changes: commits to `BOOK-CATALOG.md`, `website/books.json`, manuscript files, and cover assets trigger the GitHub Actions book-catalog workflow. It refreshes the permanent pinned catalog post and sends a publishing announcement through the authenticated Render webhook. KDP format status must be updated in the catalog from verified KDP information; the bot does not claim to read private KDP status automatically.
+
+No new Discord channels are required for the weekly reader question. Existing channels, roles, and the pinned Master Book Catalog are preserved.
