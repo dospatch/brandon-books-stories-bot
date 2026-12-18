@@ -170,3 +170,7 @@ The bot now publishes one weekly reader question every Monday at 10:00 AM Americ
 The existing publishing automation remains the source for book changes: commits to `BOOK-CATALOG.md`, `website/books.json`, manuscript files, and cover assets trigger the GitHub Actions book-catalog workflow. It refreshes the permanent pinned catalog post and sends a publishing announcement through the authenticated Render webhook. KDP format status must be updated in the catalog from verified KDP information; the bot does not claim to read private KDP status automatically.
 
 No new Discord channels are required for the weekly reader question. Existing channels, roles, and the pinned Master Book Catalog are preserved.
+
+### Reader Interest Roles
+
+Members can use `/readerroles` to opt into up to five interest roles: **Book Lover**, **New Releases**, **Behind the Pages**, **Events**, and **Creative Projects**. The bot creates a missing interest role when a member first selects it, provided it has Manage Roles permission and its highest role is above the interest roles. These are opt-in roles; announcements do not automatically mass-ping members.
