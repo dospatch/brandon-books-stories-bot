@@ -6,6 +6,7 @@ const { reviewMenu, feedbackModal, handleReviewInteraction, handleReviewWebhook 
 const { handleAmazonReviewWebhook } = require("./amazonReviews");
 const { handleSocialWebhook, postSocialUpdate } = require("./socialFeed");
 const { startMetricoolBridge } = require("./metricoolBridge");
+const { startCommunityAutomation } = require("./communityAutomation");
 const { logStaffEvent, logServerEvent, upsertStaffDashboard } = require("./staff");
 const { handleSetupCommand, handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
 const { handleServerGuideCommand } = require("./serverGuide");
@@ -110,6 +111,7 @@ client.once("ready", async () => {
   } catch (e) { console.error("Command registration failed:",e); }
   for (const g of client.guilds.cache.values()) await logServerEvent(g,"🤖 Bot Online","Brandon Books & Stories bot is online.",0x57F287);
   startMetricoolBridge(client);
+  startCommunityAutomation(client);
 });
 
 client.on("guildMemberAdd", member => onMemberJoin(member));
