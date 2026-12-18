@@ -10,6 +10,7 @@ const { logStaffEvent, logServerEvent, upsertStaffDashboard } = require("./staff
 const { handleSetupCommand, handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
 const { handleServerGuideCommand } = require("./serverGuide");
 const { handleServerListCommand } = require("./serverList");
+const { handleBooksSetupCommand } = require("./bookSetup");
 const { handleRebuildInteraction } = require("./rebuild");
 const { commands: readerCommunityCommands, handleReaderCommunity } = require("./readerCommunity");
 const sharp = require("sharp");
@@ -29,6 +30,7 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBit
 const commandList = [
   new SlashCommandBuilder().setName("help").setDescription("Show bot commands."),
   new SlashCommandBuilder().setName("setup").setDescription("Preview and safely configure the reader server (owner only)."),
+  new SlashCommandBuilder().setName("setup-books").setDescription("Set up the book catalog and update channels (owner only)."),
   new SlashCommandBuilder().setName("ping").setDescription("Check bot response."),
   new SlashCommandBuilder().setName("books").setDescription("Browse the book series."),
   new SlashCommandBuilder().setName("recommend").setDescription("Get a reading recommendation.").addStringOption(o => o.setName("theme").setDescription("Reading theme").setRequired(false).addChoices({name:"Family and memories",value:"family"},{name:"Growth and life lessons",value:"growth"},{name:"Looking ahead",value:"future"})),
@@ -124,6 +126,7 @@ client.on("interactionCreate", async i => {
   try {
     if (await handleRebuildInteraction(i)) return;
     if (await handleSetupCommand(i)) return;
+    if (await handleBooksSetupCommand(i)) return;
     if (await handleSetupInteraction(i)) return;
     if (await handleReaderRolesCommand(i)) return;
     if (await handleReaderCommunity(i)) return;
