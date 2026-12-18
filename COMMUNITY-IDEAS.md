@@ -1,7 +1,7 @@
 # Brandon Books & Stories — Community Growth Ideas
 
 ## Discord: create reasons for readers to return
-- Weekly Reader Question: a low-pressure prompt about books, memories, storytelling, or lessons.
+- ✅ Weekly Reader Question: automatically posts every Monday at 10:00 AM America/Chicago in an existing discussion channel, with a duplicate-check marker.
 - Monthly book-club chat: talk about a selected installment or theme; participation is optional.
 - Behind the Pages: short author updates about writing, editing, cover art, and publishing milestones.
 - Reader interest roles: Book Club, New Releases, Behind the Scenes, Creative Projects, and Events; opt-in role pings only.
@@ -31,8 +31,14 @@
 - /reader-roles — self-select reader interests
 - /suggestion — moderated feedback intake
 - /event — event posting/reminders
-- Welcome panel with Start Here, rules, reader role picker, book catalog and support links
+- Existing welcome flow, reader roles, book catalog, and support tools are preserved; do not create duplicate channels during upgrades.
 - Staff permission checks, no default mass pings, and private application/review content excluded from public logs
 
 ## Keep the community welcoming
 Share only what members feel comfortable sharing. Avoid pressure to disclose sensitive personal or family details. Set expectations, moderate respectfully, and add channels only when the community asks for them.
+
+## Implemented automation
+- Weekly reader question scheduler is active in the Discord bot; it uses an existing discussion channel and does not require new channels.
+- Book catalog and publishing asset changes trigger GitHub Actions and refresh the existing pinned catalog post.
+- Social and website update webhooks continue to route to the existing social channels with duplicate suppression.
+- KDP Kindle, paperback, and hardcover statuses remain separately tracked in `BOOK-CATALOG.md`; update them only from verified KDP information.
