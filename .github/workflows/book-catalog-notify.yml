@@ -10,6 +10,7 @@ on:
       - "books/**"
       - "manuscripts/**"
       - "website/assets/book-covers/**"
+      - ".github/workflows/book-catalog-notify.yml"
 
 permissions:
   contents: read
@@ -18,6 +19,9 @@ jobs:
   notify-discord:
     runs-on: ubuntu-latest
     steps:
+      - name: Check out book catalog
+        uses: actions/checkout@v4
+
       - name: Build book update notice
         id: notice
         env:
@@ -43,7 +47,7 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Send book update to Brandon Books & Stories Discord
+      - name: Send book update and refresh the permanent Discord catalog
         env:
           WEBHOOK_URL: ${{ secrets.BOOK_UPDATES_WEBHOOK_URL }}
           WEBHOOK_SECRET: ${{ secrets.SOCIAL_WEBHOOK_SECRET }}
@@ -60,6 +64,8 @@ jobs:
 
           python - <<'PY'
           import json, os, urllib.request
+          with open("BOOK-CATALOG.md", encoding="utf-8") as catalog_file:
+            catalog = catalog_file.read()
           payload = {
             "source": "book",
             "id": "book-catalog-" + os.environ["COMMIT_SHA"],
@@ -70,8 +76,10 @@ jobs:
               "**Change:** " + os.environ.get("COMMIT_MESSAGE", "")[:900] + "\n"
               "**Files:** " + os.environ.get("CHANGED_FILES", "")[:900] + "\n"
               "**Updated by:** " + os.environ.get("ACTOR", "") + "\n\n"
-              "Review the current master catalog and format statuses."
+              "The permanent Master Book Catalog has also been refreshed."
             ),
+            "catalog": catalog,
+            "catalogUrl": "https://github.com/dospatch/brandon-books-stories-bot/blob/main/BOOK-CATALOG.md",
             "url": os.environ.get("COMMIT_URL", ""),
             "author": "Brandon D. Coleman Jr."
           }
