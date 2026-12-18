@@ -7,6 +7,7 @@ const { handleAmazonReviewWebhook } = require("./amazonReviews");
 const { handleSocialWebhook, postSocialUpdate } = require("./socialFeed");
 const { startMetricoolBridge } = require("./metricoolBridge");
 const { startCommunityAutomation } = require("./communityAutomation");
+const { startBotStatus } = require("./botStatus");
 const { logStaffEvent, logServerEvent, upsertStaffDashboard } = require("./staff");
 const { handleSetupCommand, handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
 const { handleServerGuideCommand } = require("./serverGuide");
@@ -112,6 +113,7 @@ client.once("ready", async () => {
   for (const g of client.guilds.cache.values()) await logServerEvent(g,"🤖 Bot Online","Brandon Books & Stories bot is online.",0x57F287);
   startMetricoolBridge(client);
   startCommunityAutomation(client);
+  startBotStatus(client);
 });
 
 client.on("guildMemberAdd", member => onMemberJoin(member));
