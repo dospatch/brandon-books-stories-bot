@@ -54,6 +54,8 @@ async function publishWeeklyPrompt(guild,key){
 
 function startCommunityAutomation(client){
   let running=false;
+  const completed=new Set();
+  const lastAttempt=new Map();
   const tick=async()=>{
     if(running||!client.isReady())return;
     const parts=localParts();
@@ -62,9 +64,13 @@ function startCommunityAutomation(client){
     const key=mondayKey(parts);
     try{
       for(const guild of client.guilds.cache.values()){
+        const guildKey=guild.id+":"+key;
+        if(completed.has(guildKey)||(Date.now()-(lastAttempt.get(guildKey)||0)<15*60_000))continue;
+        lastAttempt.set(guildKey,Date.now());
         try{
           const result=await publishWeeklyPrompt(guild,key);
           console.log("[COMMUNITY AUTOMATION] weekly prompt",guild.id,result);
+          if(result.ok)completed.add(guildKey);
         }catch(error){
           console.error("[COMMUNITY AUTOMATION] weekly prompt failed",guild.id,error.message||error);
         }
