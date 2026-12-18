@@ -4,7 +4,7 @@
 - ✅ Weekly Reader Question: automatically posts every Monday at 10:00 AM America/Chicago in an existing discussion channel, with a duplicate-check marker.
 - Monthly book-club chat: talk about a selected installment or theme; participation is optional.
 - Behind the Pages: short author updates about writing, editing, cover art, and publishing milestones.
-- Reader interest roles: Book Club, New Releases, Behind the Scenes, Creative Projects, and Events; opt-in role pings only.
+- ✅ Reader interest roles: Book Lover, New Releases, Behind the Pages, Creative Projects, and Events; members opt in with `/readerroles`, and role pings remain optional.
 - Cover/title reveal polls when the author has concepts ready to share.
 - Author Q&A or community live chat, with questions gathered ahead of time.
 - Reader spotlight only with the member’s consent; never invent testimonials or engagement stats.
