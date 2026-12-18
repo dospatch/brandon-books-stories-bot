@@ -5,7 +5,7 @@
 ### Added
 - Added automatic weekly reader questions every Monday at 10:00 AM America/Chicago.
 - Weekly prompts reuse an existing book-discussion or general-chat channel and include duplicate protection, so no new Discord channels are created.
-- Added retry backoff for temporary Discord delivery or permission failures.
+- Added retry backoff for temporary Discord delivery or permission failures.\n- Expanded `/readerroles` to support Book Lover, New Releases, Behind the Pages, Events, and Creative Projects opt-in roles; missing roles are created only when a member selects them.
 - Added the community automation module to the project's syntax-check workflow.
 
 ### Preserved
