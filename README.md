@@ -174,3 +174,7 @@ No new Discord channels are required for the weekly reader question. Existing ch
 ### Reader Interest Roles
 
 Members can use `/readerroles` to opt into up to five interest roles: **Book Lover**, **New Releases**, **Behind the Pages**, **Events**, and **Creative Projects**. The bot creates a missing interest role when a member first selects it, provided it has Manage Roles permission and its highest role is above the interest roles. These are opt-in roles; announcements do not automatically mass-ping members.
+
+### Automatic Discord Bot Status Panel
+
+The bot maintains a single status embed in Discord channel ID `1554746378788282378`. It refreshes that panel every 60 seconds with connection state, gateway ping, server count, uptime, and help information. The bot presence is set to Online while connected. To use a different channel later, set the Render environment variable `BOT_STATUS_CHANNEL_ID` to that channel's ID. The bot needs View Channel, Send Messages, and Read Message History permissions in the status channel.
