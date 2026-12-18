@@ -4,7 +4,7 @@ const STAFF=["👑 Owner","🛠️ Administrator","🛡️ Moderator","✍️ Au
 const ROLES=[
 {name:"👑 Owner",color:0xF1C40F},{name:"🛠️ Administrator",color:0xE74C3C,permissions:[PermissionFlagsBits.ManageChannels,PermissionFlagsBits.ManageRoles,PermissionFlagsBits.ManageMessages,PermissionFlagsBits.ModerateMembers,PermissionFlagsBits.ViewAuditLog]},
 {name:"🛡️ Moderator",color:0x3498DB,permissions:[PermissionFlagsBits.ManageMessages,PermissionFlagsBits.ModerateMembers,PermissionFlagsBits.ViewAuditLog]},
-{name:"✍️ Author Team",color:0x9B59B6},{name:"💎 VIP Reader",color:0xE5B84B},{name:"📚 Book Lover",color:0x2ECC71},{name:"🛍️ Customer",color:0xE67E22},{name:"👤 Member",color:0x95A5A6},{name:"🤖 Bots",color:0x5865F2}];
+{name:"✍️ Author Team",color:0x9B59B6},{name:"💎 VIP Reader",color:0xE5B84B},{name:"📚 Book Lover",color:0x2ECC71},{name:"🆕 New Releases",color:0x3498DB},{name:"✍️ Behind the Pages",color:0x9B59B6},{name:"🎉 Events",color:0xE67E22},{name:"🎨 Creative Projects",color:0x1ABC9C},{name:"🛍️ Customer",color:0xE67E22},{name:"👤 Member",color:0x95A5A6},{name:"🤖 Bots",color:0x5865F2}];
 const BOOKS=[
 "Foundations","Part 2 — Continuing the Journey","The Journey Continues","The Memories We Carry Forward",
 "The Journey Continues","The Pages Still Waiting","The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade",
@@ -79,13 +79,23 @@ async function handleSetupInteraction(i){
   await i.reply({content:"🔒 Ticket closing in five seconds. I am saving a transcript for the support team."});const archive=channel(i.guild,"🔐・ticket-transcripts-private");if(!archive){await i.followUp({content:"⚠️ The private transcript archive is missing. This ticket will remain open so the conversation is not lost.",flags:MessageFlags.Ephemeral});return true;}const messages=await i.channel.messages.fetch({limit:100}).catch(()=>null);const transcript=messages?[...messages.values()].sort((a,b)=>a.createdTimestamp-b.createdTimestamp).map(m=>"["+new Date(m.createdTimestamp).toISOString()+"] "+m.author.tag+": "+(m.content||"[embed/attachment]")).join("\n"):"Transcript could not be retrieved.";await archive.send({embeds:[embed("🎫 Closed Support Ticket","**Opened by:** <@"+opener+">\n**Closed by:** <@"+i.user.id+">\n**Channel:** "+i.channel.name)],files:[{attachment:Buffer.from(transcript,"utf8"),name:"ticket-"+opener+".txt"}],allowedMentions:{parse:[]}});await logStaffEvent(i.guild,"🎫 Support Ticket Closed","Channel "+i.channel.name+" closed by <@"+i.user.id+">.");setTimeout(()=>i.channel.delete("Ticket closed").catch(()=>{}),5000);return true;
  }
  if(i.isStringSelectMenu()&&i.customId==="bbs-reader-roles"){
-  const member=await i.guild.members.fetch(i.user.id);const r=role(i.guild,"📚 Book Lover");if(r){if(i.values.includes("book-lover"))await member.roles.add(r);else await member.roles.remove(r);}await i.reply({content:"📚 Your reader interests have been updated.",flags:MessageFlags.Ephemeral});return true;
+  const choices=[["book-lover","📚 Book Lover",0x2ECC71],["new-releases","🆕 New Releases",0x3498DB],["behind-pages","✍️ Behind the Pages",0x9B59B6],["events","🎉 Events",0xE67E22],["creative-projects","🎨 Creative Projects",0x1ABC9C]];
+  const me=i.guild.members.me||await i.guild.members.fetchMe();
+  if(!me.permissions.has(PermissionFlagsBits.ManageRoles)){await i.reply({content:"The bot needs Manage Roles to update reader interests. Please contact staff.",flags:MessageFlags.Ephemeral});return true;}
+  const member=await i.guild.members.fetch(i.user.id);
+  for(const [value,name,color] of choices){
+   let r=role(i.guild,name);
+   if(!r)r=await i.guild.roles.create({name,color,reason:"Reader interest opt-in role"});
+   if(i.values.includes(value)){if(!member.roles.cache.has(r.id))await member.roles.add(r);}
+   else if(member.roles.cache.has(r.id))await member.roles.remove(r);
+  }
+  await i.reply({content:"📚 Your reader interests have been updated. You can change them any time with /readerroles.",flags:MessageFlags.Ephemeral});return true;
  }
  return false;
 }
 async function handleReaderRolesCommand(i){
  if(!i.isChatInputCommand()||i.commandName!=="readerroles")return false;
- const row=new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId("bbs-reader-roles").setPlaceholder("Choose your reader interests").setMinValues(0).setMaxValues(1).addOptions({label:"Book Lover",value:"book-lover",description:"I enjoy books and reader discussions.",emoji:"📚"}));
+ const row=new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId("bbs-reader-roles").setPlaceholder("Choose up to five reader interests").setMinValues(0).setMaxValues(5).addOptions({label:"Book Lover",value:"book-lover",description:"I enjoy books and reader discussions.",emoji:"📚"},{label:"New Releases",value:"new-releases",description:"Notify me about new book releases.",emoji:"🆕"},{label:"Behind the Pages",value:"behind-pages",description:"I want writing and publishing updates.",emoji:"✍️"},{label:"Events",value:"events",description:"I am interested in reader events and giveaways.",emoji:"🎉"},{label:"Creative Projects",value:"creative-projects",description:"I want updates about creative projects.",emoji:"🎨"}));
  await i.reply({content:"Choose your reader interest. VIP Reader and Customer roles are assigned by staff when appropriate.",components:[row],flags:MessageFlags.Ephemeral});return true;
 }
 async function handleVipGrantCommand(i){
