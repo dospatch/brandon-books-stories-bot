@@ -13,7 +13,7 @@ const CHANNELS = [
 
 function isManagement(i) {
   const ownerId = process.env.OWNER_ID || "";
-  if (Boolean(ownerId && i.user.id === ownerId) || i.guild?.ownerId === i.user.id) return true;
+  if (Boolean(ownerId && i.user.id === ownerId) || i.guild?.ownerId === i.user.id || i.memberPermissions?.has("Administrator")) return true;
   return Boolean(i.member?.roles?.cache?.some(r => ["👑 Owner", "📋 Management", "🛠️ Administrator"].includes(r.name)));
 }
 
