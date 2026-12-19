@@ -1,6 +1,6 @@
 const {EmbedBuilder,ChannelType}=require("discord.js");
 
-const STAFF_ROLES=["👑 Owner","🛠️ Administrator","🛡️ Moderator","✍️ Author Team"];
+const STAFF_ROLES=["👑 Owner","📋 Management","🛠️ Administrator","🛡️ Moderator","✍️ Author Team"];
 function staffChannel(guild,name="🔐・staff-activity-log"){return guild.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name===name);}
 async function logStaffEvent(guild,title,description,color=0x5865F2){try{const ch=staffChannel(guild);if(!ch||!ch.isTextBased())return;const embed=new EmbedBuilder().setTitle(title).setDescription(description).setColor(color).setTimestamp().setFooter({text:"Brandon Books & Stories • Staff Log"});await ch.send({embeds:[embed]});}catch(e){console.warn("STAFF LOG FAILED:",e.message||e);}}
 async function logServerEvent(guild,title,description,color=0x5865F2){try{const ch=staffChannel(guild,"🔐・server-activity-log");if(!ch||!ch.isTextBased())return;const embed=new EmbedBuilder().setTitle(title).setDescription(description).setColor(color).setTimestamp().setFooter({text:"Brandon Books & Stories • Server Log"});await ch.send({embeds:[embed]});}catch(e){console.warn("SERVER LOG FAILED:",e.message||e);}}
