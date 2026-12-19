@@ -147,10 +147,12 @@ async function onMemberJoin(m){
  if(r)await m.roles.add(r,"Automatic Brandon Books & Stories onboarding").catch(e=>console.warn("Automatic role:",e.message));
  if(m.user.bot)return;
  const c=channel(m.guild,"👋・welcome");
- if(c){
-  const rules=channel(m.guild,"📜・rules"),library=channel(m.guild,"📚・book-library");
-  const description="Welcome <@"+m.id+"> to **Brandon Books & Stories**! We are glad you are here.\n\nStart with "+(rules?"<#"+rules.id+">":"the rules")+", explore "+(library?"<#"+library.id+">":"the book library")+", and use **/readerroles** to choose your interests.\n\n**Real Stories. Bigger Purpose.**";
-  await c.send({embeds:[embed("👋 Welcome, "+m.user.username+"!",description)],allowedMentions:{users:[m.id]}}).catch(e=>console.warn("Welcome message:",e.message));
- }
+ if(!c)return;
+ const rules=channel(m.guild,"📜・rules");
+ const library=channel(m.guild,"📚・book-library");
+ const intros=channel(m.guild,"❤️・introductions");
+ const support=channel(m.guild,"🎫・open-a-ticket");
+ const description="👋 **Welcome <@"+m.id+"> to Brandon Books & Stories!**\n\nWelcome to **Brandon Books & Stories** — a community built around books, family memories, creativity, and meaningful conversations.\n\n**📌 START HERE**\n1. Read "+(rules?"<#"+rules.id+">":"the rules")+" and help keep the community respectful.\n2. Visit "+(library?"<#"+library.id+">":"the book library")+" to explore the *My Life Story With Grandma* collection.\n3. Run **/readerroles** to choose the updates and reader interests you want.\n4. Say hello in "+(intros?"<#"+intros.id+">":"introductions")+".\n5. Need assistance? Open a private ticket in "+(support?"<#"+support.id+">":"the support center")+".\n\n**❤️ COMMUNITY REMINDERS**\nPlease respect other readers, avoid spam, and never share passwords or private payment information.\n\nWe are glad you are here. Enjoy the books, meet fellow readers, and become part of the community!\n\n**Real Stories. Bigger Purpose.**";
+ await c.send({embeds:[embed("👋 Welcome, "+m.user.username+"!",description)],allowedMentions:{users:[m.id]}}).catch(e=>console.warn("Welcome message:",e.message));
 }
 module.exports={handleSetupCommand,handleSetupInteraction,handleReaderRolesCommand,handleVipGrantCommand,onMemberJoin,publishWelcomeGuide,BOOKS,runSetup:setup};
