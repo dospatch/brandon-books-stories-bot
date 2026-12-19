@@ -1,8 +1,8 @@
 const {ActionRowBuilder,ButtonBuilder,ButtonStyle,StringSelectMenuBuilder,EmbedBuilder,ChannelType,PermissionFlagsBits,MessageFlags}=require("discord.js");
 const {upsertStaffDashboard,logServerEvent,logStaffEvent}=require("./staff");
-const STAFF=["👑 Owner","🛠️ Administrator","🛡️ Moderator","✍️ Author Team"];
+const STAFF=["👑 Owner","📋 Management","🛠️ Administrator","🛡️ Moderator","✍️ Author Team"];
 const ROLES=[
-{name:"👑 Owner",color:0xF1C40F},{name:"🛠️ Administrator",color:0xE74C3C,permissions:[PermissionFlagsBits.ManageChannels,PermissionFlagsBits.ManageRoles,PermissionFlagsBits.ManageMessages,PermissionFlagsBits.ModerateMembers,PermissionFlagsBits.ViewAuditLog]},
+{name:"👑 Owner",color:0xF1C40F},{name:"📋 Management",color:0xD4AF37,permissions:[PermissionFlagsBits.ManageChannels,PermissionFlagsBits.ManageRoles,PermissionFlagsBits.ManageMessages,PermissionFlagsBits.ModerateMembers,PermissionFlagsBits.ViewAuditLog]},{name:"🛠️ Administrator",color:0xE74C3C,permissions:[PermissionFlagsBits.ManageChannels,PermissionFlagsBits.ManageRoles,PermissionFlagsBits.ManageMessages,PermissionFlagsBits.ModerateMembers,PermissionFlagsBits.ViewAuditLog]},
 {name:"🛡️ Moderator",color:0x3498DB,permissions:[PermissionFlagsBits.ManageMessages,PermissionFlagsBits.ModerateMembers,PermissionFlagsBits.ViewAuditLog]},
 {name:"✍️ Author Team",color:0x9B59B6},{name:"💎 VIP Reader",color:0xE5B84B},{name:"📚 Book Lover",color:0x2ECC71},{name:"🆕 New Releases",color:0x3498DB},{name:"✍️ Behind the Pages",color:0x9B59B6},{name:"🎉 Events",color:0xE67E22},{name:"🎨 Creative Projects",color:0x1ABC9C},{name:"🛍️ Customer",color:0xE67E22},{name:"👤 Member",color:0x95A5A6},{name:"🤖 Bots",color:0x5865F2}];
 const BOOKS=[
@@ -48,7 +48,7 @@ async function setup(g){
 function format(r){return "**Roles:** "+r.rolesCreated+" created · "+r.rolesSkipped+" existing\n**Categories:** "+r.categoriesCreated+" created · "+r.categoriesSkipped+" existing\n**Channels:** "+r.channelsCreated+" created · "+r.channelsSkipped+" preserved\n**Errors:** "+r.errors.length+(r.errors.length?"\n\n"+r.errors.slice(0,8).map(x=>"• "+x).join("\n"):"");}
 async function handleSetupCommand(i){
  if(!i.isChatInputCommand()||!["setup","setup-author-server"].includes(i.commandName))return false;
- if(!owner(i)){await i.reply({content:"🔒 Only the server owner or configured bot owner can run setup.",flags:MessageFlags.Ephemeral});return true;}
+ if(!isManagement(i)){await i.reply({content:"🔒 Management or Administrator access required to run setup.",flags:MessageFlags.Ephemeral});return true;}
  const total=CATEGORIES.reduce((n,c)=>n+c.channels.length,0);
  const e=embed("📚 Brandon Books & Stories — Setup Preview","NestMate will check/create **"+ROLES.length+" roles**, **"+CATEGORIES.length+" categories**, and **"+total+" channels**, including eight book discussion rooms, onboarding, a ticket panel, staff areas, and logs.\n\nExisting channels will not be deleted or moved. Existing permissions and customizations will not be overwritten. Missing items only will be created.\n\nSelect **Confirm Full Setup** to continue.");
  const row=new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId("bbs-setup:confirm").setLabel("Confirm Full Setup").setEmoji("✅").setStyle(ButtonStyle.Success),new ButtonBuilder().setCustomId("bbs-setup:cancel").setLabel("Cancel").setStyle(ButtonStyle.Secondary));
@@ -56,7 +56,7 @@ async function handleSetupCommand(i){
 }
 async function handleSetupInteraction(i){
  if(i.isButton()&&i.customId.startsWith("bbs-setup:")){
-  if(!owner(i)){await i.reply({content:"🔒 Only the server owner can confirm setup.",flags:MessageFlags.Ephemeral});return true;}
+  if(!isManagement(i)){await i.reply({content:"🔒 Management or Administrator access required to confirm setup.",flags:MessageFlags.Ephemeral});return true;}
   if(i.customId.endsWith("cancel")){await i.update({content:"Setup cancelled. No changes were made.",embeds:[],components:[]});return true;}
   await i.deferUpdate();try{const r=await setup(i.guild);await i.editReply({content:format(r),embeds:[embed(r.errors.length?"⚠️ Setup Finished — Review Needed":"✅ Brandon Books & Stories Setup Complete","Existing server content was preserved.",r.errors.length?0xF1C40F:0x57F287)],components:[]});}catch(e){await i.editReply({content:"❌ Setup failed: "+e.message,embeds:[],components:[]});}return true;
  }
