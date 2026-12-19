@@ -62,7 +62,7 @@ const commandList = [
 ].map(c => c.toJSON()).concat(readerCommunityCommands);
 
 function isManagement(i) {
-  if (Boolean(OWNER_ID && i.user.id === OWNER_ID) || Boolean(i.guild && i.guild.ownerId === i.user.id)) return true;
+  if (Boolean(OWNER_ID && i.user.id === OWNER_ID) || Boolean(i.guild && i.guild.ownerId === i.user.id) || i.memberPermissions?.has("Administrator")) return true;
   return Boolean(i.member?.roles?.cache?.some(r => ["👑 Owner", "📋 Management", "🛠️ Administrator"].includes(r.name)));
 }
 function isStaff(i) {
