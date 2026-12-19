@@ -127,5 +127,30 @@ async function handleVipGrantCommand(i){
  const m=await i.guild.members.fetch(user.id).catch(()=>null);if(!m){await i.reply({content:"That member is not in this server.",flags:MessageFlags.Ephemeral});return true;}
  await m.roles.add(r,"VIP Reader program award");await logStaffEvent(i.guild,"💎 VIP Reader Awarded","<@"+user.id+"> recognized by <@"+i.user.id+">.");await i.reply({content:"💎 VIP Reader status granted to <@"+user.id+">.",flags:MessageFlags.Ephemeral});return true;
 }
-async function onMemberJoin(m){const roleName=m.user.bot?"🤖 Bots":"👤 Member";const r=role(m.guild,roleName);if(r)await m.roles.add(r,"Automatic Brandon Books & Stories onboarding").catch(e=>console.warn("Automatic role:",e.message));if(m.user.bot)return;const c=channel(m.guild,"👋・welcome");if(c)await c.send({content:"👋 Welcome <@"+m.id+"> to **Brandon Books & Stories**! Read the rules and use /readerroles to choose your reader interests.",allowedMentions:{users:[m.id]}}).catch(()=>{});}
-module.exports={handleSetupCommand,handleSetupInteraction,handleReaderRolesCommand,handleVipGrantCommand,onMemberJoin,BOOKS,runSetup:setup};
+async function publishWelcomeGuide(g){
+ const c=channel(g,"👋・welcome");
+ if(!c)return {ok:false,reason:"Welcome channel not found."};
+ const marker="BBS:AUTO:WELCOME:GUIDE";
+ const messages=await c.messages.fetch({limit:50}).catch(()=>null);
+ if(!messages)return {ok:false,reason:"Could not inspect welcome channel; skipped to avoid duplicate posts."};
+ const existing=messages.find(m=>m.author?.id===g.client.user.id&&m.embeds?.some(e=>e.footer?.text===marker));
+ const rules=channel(g,"📜・rules"),library=channel(g,"📚・book-library"),intros=channel(g,"❤️・introductions"),support=channel(g,"🎫・open-a-ticket");
+ const lines=["Welcome to **Brandon Books & Stories** — a community built around books, family memories, creativity, and meaningful conversations.","","**Start here**","1. Read "+(rules?"<#"+rules.id+">":"#rules")+" and help keep the community respectful.","2. Visit "+(library?"<#"+library.id+">":"#book-library")+" to explore the *My Life Story With Grandma* collection.","3. Run **/readerroles** to choose the updates and reader interests you want.","4. Say hello in "+(intros?"<#"+intros.id+">":"#introductions")+".","5. Need assistance? Open a private ticket in "+(support?"<#"+support.id+">":"#open-a-ticket")+".","","Please respect other readers, avoid spam, and never share passwords or private payment information.","","**Real Stories. Bigger Purpose.**"];
+ const e=embed("👋 Welcome to Brandon Books & Stories",lines.join("\n"));
+ e.setFooter({text:marker});
+ if(existing){await existing.edit({embeds:[e]});return {ok:true,updated:true};}
+ await c.send({embeds:[e]});return {ok:true,created:true};
+}
+async function onMemberJoin(m){
+ const roleName=m.user.bot?"🤖 Bots":"👤 Member";
+ const r=role(m.guild,roleName);
+ if(r)await m.roles.add(r,"Automatic Brandon Books & Stories onboarding").catch(e=>console.warn("Automatic role:",e.message));
+ if(m.user.bot)return;
+ const c=channel(m.guild,"👋・welcome");
+ if(c){
+  const rules=channel(m.guild,"📜・rules"),library=channel(m.guild,"📚・book-library");
+  const description="Welcome <@"+m.id+"> to **Brandon Books & Stories**! We are glad you are here.\n\nStart with "+(rules?"<#"+rules.id+">":"the rules")+", explore "+(library?"<#"+library.id+">":"the book library")+", and use **/readerroles** to choose your interests.\n\n**Real Stories. Bigger Purpose.**";
+  await c.send({embeds:[embed("👋 Welcome, "+m.user.username+"!",description)],allowedMentions:{users:[m.id]}}).catch(e=>console.warn("Welcome message:",e.message));
+ }
+}
+module.exports={handleSetupCommand,handleSetupInteraction,handleReaderRolesCommand,handleVipGrantCommand,onMemberJoin,publishWelcomeGuide,BOOKS,runSetup:setup};
