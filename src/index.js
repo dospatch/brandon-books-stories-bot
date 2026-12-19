@@ -44,6 +44,7 @@ const commandList = [
   new SlashCommandBuilder().setName("server-guide-update").setDescription("Update the existing reader guide without posting a duplicate (Management/Administrator)."),
   new SlashCommandBuilder().setName("server-list").setDescription("Post a full inventory of server categories, channels, and roles (Management/Administrator)."),
   new SlashCommandBuilder().setName("rebuild-server").setDescription("Preview and safely confirm a destructive server rebuild (server owner only)."),
+  new SlashCommandBuilder().setName("repair-staff-access").setDescription("Create missing staff roles and verify private staff/log access (server owner only)."),
   new SlashCommandBuilder().setName("serverinfo").setDescription("Information about this server."),
   new SlashCommandBuilder().setName("announce").setDescription("Post an announcement (Management/Administrator).").addStringOption(o => o.setName("message").setDescription("Announcement").setRequired(true)),
   new SlashCommandBuilder().setName("authorupdate").setDescription("Post an author update (Management/Administrator).").addStringOption(o => o.setName("message").setDescription("Update").setRequired(true)),
