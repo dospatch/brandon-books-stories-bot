@@ -11,9 +11,10 @@ const CHANNELS = [
   { name: "📱・social-media", purpose: "Website and social updates" }
 ];
 
-function isOwner(i) {
+function isManagement(i) {
   const ownerId = process.env.OWNER_ID || "";
-  return Boolean(ownerId && i.user.id === ownerId) || i.guild?.ownerId === i.user.id;
+  if (Boolean(ownerId && i.user.id === ownerId) || i.guild?.ownerId === i.user.id) return true;
+  return Boolean(i.member?.roles?.cache?.some(r => ["👑 Owner", "📋 Management", "🛠️ Administrator"].includes(r.name)));
 }
 
 async function ensureTextChannel(guild, name, parentId) {
@@ -76,8 +77,8 @@ async function handleBooksSetupCommand(i) {
     await i.reply({ content: "Run this command inside your Brandon Books & Stories server.", flags: MessageFlags.Ephemeral });
     return true;
   }
-  if (!isOwner(i)) {
-    await i.reply({ content: "🔒 Only the server owner or configured bot owner can run /setup-books.", flags: MessageFlags.Ephemeral });
+  if (!isManagement(i)) {
+    await i.reply({ content: "🔒 Management or Administrator access required to run /setup-books.", flags: MessageFlags.Ephemeral });
     return true;
   }
 
