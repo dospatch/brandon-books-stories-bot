@@ -43,7 +43,7 @@ const commandList = [
   new SlashCommandBuilder().setName("server-guide").setDescription("Publish the complete Brandon Books & Stories reader guide (Management/Administrator)."),
   new SlashCommandBuilder().setName("server-guide-update").setDescription("Update the existing reader guide without posting a duplicate (Management/Administrator)."),
   new SlashCommandBuilder().setName("server-list").setDescription("Post a full inventory of server categories, channels, and roles (Management/Administrator)."),
-  new SlashCommandBuilder().setName("rebuild-server").setDescription("Preview and safely confirm a complete server rebuild (Management/Administrator)."),
+  new SlashCommandBuilder().setName("rebuild-server").setDescription("Preview and safely confirm a destructive server rebuild (server owner only)."),
   new SlashCommandBuilder().setName("serverinfo").setDescription("Information about this server."),
   new SlashCommandBuilder().setName("announce").setDescription("Post an announcement (Management/Administrator).").addStringOption(o => o.setName("message").setDescription("Announcement").setRequired(true)),
   new SlashCommandBuilder().setName("authorupdate").setDescription("Post an author update (Management/Administrator).").addStringOption(o => o.setName("message").setDescription("Update").setRequired(true)),
@@ -126,7 +126,7 @@ client.on("interactionCreate", async i => {
     return i.reply({ content: "🏓 Pong! Gateway latency: " + client.ws.ping + " ms.", flags: MessageFlags.Ephemeral }).catch(e => console.error("[PING REPLY FAILED]", e));
   }
   if (i.isChatInputCommand() && i.commandName === "help") {
-    return i.reply({ embeds: [embed("📖 Brandon Books & Stories — Help", "**Reader:** /books, /recommend, /reading-room, /reading-checkin, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant, /reading-challenge, /vip-spotlight\n\n**Owner:** /setup, /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /server-list, /rebuild-server")] , flags: MessageFlags.Ephemeral }).catch(e => console.error("[HELP REPLY FAILED]", e));
+    return i.reply({ embeds: [embed("📖 Brandon Books & Stories — Help", "**Reader:** /books, /recommend, /reading-room, /reading-checkin, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant, /reading-challenge, /vip-spotlight\n\n**Management / Administrators:** /setup, /setup-books, /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /server-list\n**Server Owner Only:** /rebuild-server")] , flags: MessageFlags.Ephemeral }).catch(e => console.error("[HELP REPLY FAILED]", e));
   }
   try {
     if (await handleRebuildInteraction(i)) return;
@@ -143,7 +143,7 @@ client.on("interactionCreate", async i => {
     if (!i.isChatInputCommand()) return;
     const n = i.commandName;
     if (n === "ping") return i.reply({content:"🏓 Pong! Gateway latency: " + client.ws.ping + " ms.",flags:MessageFlags.Ephemeral});
-    if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant\n\n**Owner:** /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /server-list, /rebuild-server")] ,flags:MessageFlags.Ephemeral});
+    if (n === "help") return i.reply({embeds:[embed("📖 Brandon Books & Stories — Help","**Reader:** /books, /recommend, /readerroles, /about, /aboutmedia, /community, /website, /serverinfo, /review, /feedback, /apply, /ping\n\n**Staff:** /staff, /readerprompt, /vipgrant\n\n**Management / Administrators:** /setup, /setup-books, /announce, /authorupdate, /giveaway, /event, /promotion, /publishingupdate, /amazonreview, /server-guide, /server-guide-update, /server-list\n**Server Owner Only:** /rebuild-server")] ,flags:MessageFlags.Ephemeral});
     if (n === "books") {
       const books=["Foundations","Part 2 — Continuing the Journey","The Journey Continues","The Memories We Carry Forward","The Journey Continues","The Pages Still Waiting","The Legacy of Her Love — The Memories, Lessons, and Love That Never Fade","The Next Good Step — Keep Going… God’s Plan is Worth It"];
       const files=await Promise.all(books.map(async(title,index)=>{
