@@ -31,8 +31,8 @@ if (!TOKEN || TOKEN === "your_bot_token_here") {
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers] });
 const commandList = [
   new SlashCommandBuilder().setName("help").setDescription("Show bot commands."),
-  new SlashCommandBuilder().setName("setup").setDescription("Preview and safely configure the reader server (owner only)."),
-  new SlashCommandBuilder().setName("setup-books").setDescription("Set up the book catalog and update channels (owner only)."),
+  new SlashCommandBuilder().setName("setup").setDescription("Preview and safely configure the reader server (Management/Administrator)."),
+  new SlashCommandBuilder().setName("setup-books").setDescription("Set up the book catalog and update channels (Management/Administrator)."),
   new SlashCommandBuilder().setName("ping").setDescription("Check bot response."),
   new SlashCommandBuilder().setName("books").setDescription("Browse the book series."),
   new SlashCommandBuilder().setName("recommend").setDescription("Get a reading recommendation.").addStringOption(o => o.setName("theme").setDescription("Reading theme").setRequired(false).addChoices({name:"Family and memories",value:"family"},{name:"Growth and life lessons",value:"growth"},{name:"Looking ahead",value:"future"})),
@@ -40,33 +40,34 @@ const commandList = [
   new SlashCommandBuilder().setName("aboutmedia").setDescription("Official website and media information."),
   new SlashCommandBuilder().setName("community").setDescription("How to participate in the community."),
   new SlashCommandBuilder().setName("website").setDescription("Get the official website."),
-  new SlashCommandBuilder().setName("server-guide").setDescription("Publish the complete Brandon Books & Stories reader guide (owner only)."),
-  new SlashCommandBuilder().setName("server-guide-update").setDescription("Update the existing reader guide without posting a duplicate (owner only)."),
-  new SlashCommandBuilder().setName("server-list").setDescription("Post a full inventory of server categories, channels, and roles (owner only)."),
-  new SlashCommandBuilder().setName("rebuild-server").setDescription("Preview and safely confirm a complete server rebuild (owner only)."),
+  new SlashCommandBuilder().setName("server-guide").setDescription("Publish the complete Brandon Books & Stories reader guide (Management/Administrator)."),
+  new SlashCommandBuilder().setName("server-guide-update").setDescription("Update the existing reader guide without posting a duplicate (Management/Administrator)."),
+  new SlashCommandBuilder().setName("server-list").setDescription("Post a full inventory of server categories, channels, and roles (Management/Administrator)."),
+  new SlashCommandBuilder().setName("rebuild-server").setDescription("Preview and safely confirm a complete server rebuild (Management/Administrator)."),
   new SlashCommandBuilder().setName("serverinfo").setDescription("Information about this server."),
-  new SlashCommandBuilder().setName("announce").setDescription("Post an announcement (owner only).").addStringOption(o => o.setName("message").setDescription("Announcement").setRequired(true)),
-  new SlashCommandBuilder().setName("authorupdate").setDescription("Post an author update (owner only).").addStringOption(o => o.setName("message").setDescription("Update").setRequired(true)),
-  new SlashCommandBuilder().setName("giveaway").setDescription("Announce a giveaway (owner only).").addStringOption(o => o.setName("prize").setDescription("Prize").setRequired(true)).addStringOption(o => o.setName("details").setDescription("Entry instructions and closing time").setRequired(true)),
-  new SlashCommandBuilder().setName("promotion").setDescription("Post a book promotion (owner only).").addStringOption(o => o.setName("details").setDescription("Promotion details").setRequired(true)),
-  new SlashCommandBuilder().setName("publishingupdate").setDescription("Post a publishing update (owner only).").addStringOption(o => o.setName("message").setDescription("Update").setRequired(true)),
+  new SlashCommandBuilder().setName("announce").setDescription("Post an announcement (Management/Administrator).").addStringOption(o => o.setName("message").setDescription("Announcement").setRequired(true)),
+  new SlashCommandBuilder().setName("authorupdate").setDescription("Post an author update (Management/Administrator).").addStringOption(o => o.setName("message").setDescription("Update").setRequired(true)),
+  new SlashCommandBuilder().setName("giveaway").setDescription("Announce a giveaway (Management/Administrator).").addStringOption(o => o.setName("prize").setDescription("Prize").setRequired(true)).addStringOption(o => o.setName("details").setDescription("Entry instructions and closing time").setRequired(true)),
+  new SlashCommandBuilder().setName("promotion").setDescription("Post a book promotion (Management/Administrator).").addStringOption(o => o.setName("details").setDescription("Promotion details").setRequired(true)),
+  new SlashCommandBuilder().setName("publishingupdate").setDescription("Post a publishing update (Management/Administrator).").addStringOption(o => o.setName("message").setDescription("Update").setRequired(true)),
   new SlashCommandBuilder().setName("readerprompt").setDescription("Post a reader discussion prompt (staff only).").addStringOption(o => o.setName("question").setDescription("Question").setRequired(true)),
   new SlashCommandBuilder().setName("readerroles").setDescription("Choose your reader interests."),
   new SlashCommandBuilder().setName("vipgrant").setDescription("Award VIP Reader status (staff only).").addUserOption(o => o.setName("member").setDescription("Member to recognize").setRequired(true)),
-  new SlashCommandBuilder().setName("event").setDescription("Announce a reader community event (owner only).").addStringOption(o => o.setName("title").setDescription("Event title").setRequired(true)).addStringOption(o => o.setName("details").setDescription("Event details").setRequired(true)).addStringOption(o => o.setName("date").setDescription("Optional date or time").setRequired(false)),
+  new SlashCommandBuilder().setName("event").setDescription("Announce a reader community event (Management/Administrator).").addStringOption(o => o.setName("title").setDescription("Event title").setRequired(true)).addStringOption(o => o.setName("details").setDescription("Event details").setRequired(true)).addStringOption(o => o.setName("date").setDescription("Optional date or time").setRequired(false)),
   new SlashCommandBuilder().setName("staff").setDescription("Refresh the private staff dashboard."),
   new SlashCommandBuilder().setName("apply").setDescription("Start a private community application."),
   new SlashCommandBuilder().setName("review").setDescription("Submit a reader review."),
   new SlashCommandBuilder().setName("feedback").setDescription("Send private feedback to staff."),
-  new SlashCommandBuilder().setName("amazonreview").setDescription("Post a verified Amazon review alert (owner only).").addStringOption(o => o.setName("book").setDescription("Book title").setRequired(true)).addIntegerOption(o => o.setName("rating").setDescription("Rating 1 to 5").setRequired(true).setMinValue(1).setMaxValue(5)).addStringOption(o => o.setName("url").setDescription("Public HTTPS URL").setRequired(true)).addStringOption(o => o.setName("details").setDescription("Optional details").setRequired(false))
+  new SlashCommandBuilder().setName("amazonreview").setDescription("Post a verified Amazon review alert (Management/Administrator).").addStringOption(o => o.setName("book").setDescription("Book title").setRequired(true)).addIntegerOption(o => o.setName("rating").setDescription("Rating 1 to 5").setRequired(true).setMinValue(1).setMaxValue(5)).addStringOption(o => o.setName("url").setDescription("Public HTTPS URL").setRequired(true)).addStringOption(o => o.setName("details").setDescription("Optional details").setRequired(false))
 ].map(c => c.toJSON()).concat(readerCommunityCommands);
 
-function isOwner(i) {
-  return Boolean(OWNER_ID && i.user.id === OWNER_ID) || Boolean(i.guild && i.guild.ownerId === i.user.id);
+function isManagement(i) {
+  if (Boolean(OWNER_ID && i.user.id === OWNER_ID) || Boolean(i.guild && i.guild.ownerId === i.user.id)) return true;
+  return Boolean(i.member?.roles?.cache?.some(r => ["👑 Owner", "📋 Management", "🛠️ Administrator"].includes(r.name)));
 }
 function isStaff(i) {
-  if (isOwner(i)) return true;
-  return Boolean(i.member?.roles?.cache?.some(r => ["👑 Owner", "🛠️ Administrator", "🛡️ Moderator", "✍️ Author Team"].includes(r.name)));
+  if (isManagement(i)) return true;
+  return Boolean(i.member?.roles?.cache?.some(r => ["🛡️ Moderator", "✍️ Author Team"].includes(r.name)));
 }
 function isHttpsUrl(value) { try { return new URL(value).protocol === "https:"; } catch { return false; } }
 function embed(title, description) {
@@ -168,7 +169,7 @@ client.on("interactionCreate", async i => {
     if (n === "website") return i.reply({content:"📖 Brandon Books & Stories: "+WEBSITE_URL});
     if (n === "serverinfo") return i.reply({embeds:[embed("ℹ️ Server Information","**Server:** "+i.guild.name+"\n**Members:** "+i.guild.memberCount+"\n**Created:** <t:"+Math.floor(i.guild.createdTimestamp/1000)+":D>")]});
     if (["announce","authorupdate","publishingupdate"].includes(n)) {
-      if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
+      if (!isManagement(i)) return i.reply({content:"🔒 Management or Administrator access required.",flags:MessageFlags.Ephemeral});
       const titles={announce:"📢 Official Announcement",authorupdate:"✍️ Author Update",publishingupdate:"📚 Publishing Update"};
       const source=n==="publishingupdate"?"book":"website";
       const result=await postSocialUpdate(i.guild,{source,id:"slash-"+i.id,title:titles[n],description:i.options.getString("message",true),announcement:true,author:i.user.tag});
@@ -177,7 +178,7 @@ client.on("interactionCreate", async i => {
       return i.reply({content:"✅ "+titles[n]+" posted to the official announcements and social update feeds.",flags:MessageFlags.Ephemeral});
     }
     if (n === "giveaway" || n === "promotion") {
-      if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
+      if (!isManagement(i)) return i.reply({content:"🔒 Management or Administrator access required.",flags:MessageFlags.Ephemeral});
       const body=n==="giveaway" ? "🎁 Prize: "+i.options.getString("prize",true)+"\n\n"+i.options.getString("details",true)+"\n\nReact with 🎉 to enter. Winner selection is manual." : i.options.getString("details",true)+"\n\n"+WEBSITE_URL;
       if(n==="giveaway") {
         const target=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name==="🎊・events-and-giveaways")||i.channel;
@@ -189,7 +190,7 @@ client.on("interactionCreate", async i => {
       return postInCurrentChannel(i,"📣 Book Promotion",body);
     }
     if (n === "event") {
-      if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
+      if (!isManagement(i)) return i.reply({content:"🔒 Management or Administrator access required.",flags:MessageFlags.Ephemeral});
       const title=i.options.getString("title",true), details=i.options.getString("details",true), date=i.options.getString("date");
       const ch=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name==="🎊・events-and-giveaways")||i.channel;
       const e=embed("🎊 "+title,details+(date?"\n\n**When:** "+date:"")).setTimestamp();
@@ -210,7 +211,7 @@ client.on("interactionCreate", async i => {
     if (n === "review") return i.reply({content:"Choose the book you want to review:",components:[reviewMenu()],flags:MessageFlags.Ephemeral});
     if (n === "feedback") return i.showModal(feedbackModal());
     if (n === "amazonreview") {
-      if (!isOwner(i)) return i.reply({content:"🔒 Owner only.",flags:MessageFlags.Ephemeral});
+      if (!isManagement(i)) return i.reply({content:"🔒 Management or Administrator access required.",flags:MessageFlags.Ephemeral});
       const book=i.options.getString("book",true), rating=i.options.getInteger("rating",true), url=i.options.getString("url",true);
       if (!isHttpsUrl(url)) return i.reply({content:"Please provide a public HTTPS URL.",flags:MessageFlags.Ephemeral});
       const ch=i.guild.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name==="⭐・amazon-reviews");
