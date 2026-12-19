@@ -15,7 +15,7 @@ const BOOKS = [
 ];
 
 function isManagement(i) {
-  if (Boolean(process.env.OWNER_ID && i.user.id === process.env.OWNER_ID) || Boolean(i.guild && i.guild.ownerId === i.user.id)) return true;
+  if (Boolean(process.env.OWNER_ID && i.user.id === process.env.OWNER_ID) || Boolean(i.guild && i.guild.ownerId === i.user.id) || i.memberPermissions?.has("Administrator")) return true;
   return Boolean(i.member?.roles?.cache?.some(r => ["👑 Owner", "📋 Management", "🛠️ Administrator"].includes(r.name)));
 }
 
