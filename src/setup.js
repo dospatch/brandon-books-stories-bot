@@ -26,11 +26,34 @@ const role=(g,n)=>g.roles.cache.find(r=>r.name===n);
 const channel=(g,n)=>g.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name===n);
 const embed=(title,description,color=0xD4A84B)=>new EmbedBuilder().setColor(color).setTitle(title).setDescription(description).setFooter({text:"Brandon Books & Stories • 📖 Real Stories • Bigger Purpose"}).setTimestamp();
 async function ensurePanel(g,name,marker,title,description,components=[]){const c=channel(g,name);if(!c)return;const messages=await c.messages.fetch({limit:50}).catch(()=>null);if(messages?.some(m=>m.author.id===g.client.user.id&&m.embeds.some(e=>e.footer?.text===marker)))return;const e=embed(title,description);e.setFooter({text:marker});await c.send({embeds:[e],components});}
+function describeDiscordError(e){
+ const code=e?.code||e?.rawError?.code||"unknown";
+ const status=e?.status||e?.httpStatus||e?.rawError?.status||"unknown";
+ const message=e?.rawError?.message||e?.message||"Unknown Discord error";
+ return "Discord API code "+code+" (HTTP "+status+"): "+message;
+}
 async function setup(g){
- const r={rolesCreated:0,rolesSkipped:0,categoriesCreated:0,categoriesSkipped:0,channelsCreated:0,channelsSkipped:0,errors:[]};
+ const r={rolesCreated:0,rolesSkipped:0,categoriesCreated:0,categoriesSkipped:0,channelsCreated:0,channelsSkipped:0,errors:[],warnings:[]};
+ // Always refresh before checking for existing objects. Cached collections can be
+ // incomplete after startup, which previously caused duplicate categories.
+ await Promise.all([g.roles.fetch(),g.channels.fetch()]);
  const me=g.members.me||await g.members.fetchMe();
+ await me.fetch();
  if(!me.permissions.has(PermissionFlagsBits.ManageRoles)||!me.permissions.has(PermissionFlagsBits.ManageChannels))throw new Error("NestMate needs Manage Roles and Manage Channels permissions.");
- for(const spec of ROLES){try{if(role(g,spec.name)){r.rolesSkipped++;continue;}await g.roles.create({name:spec.name,color:spec.color,permissions:spec.permissions||[],reason:"Brandon Books & Stories setup"});r.rolesCreated++;}catch(e){r.errors.push("Role "+spec.name+": "+e.message);}}
+ for(const spec of ROLES){
+  try{
+   if(role(g,spec.name)){r.rolesSkipped++;continue;}
+   // Discord does not let a bot grant permissions it does not itself possess.
+   // Create each staff role with the safe subset the bot can grant, rather than
+   // failing the entire role creation with a generic Missing Permissions error.
+   const requested=spec.permissions||[];
+   const grantable=requested.filter(permission=>me.permissions.has(permission));
+   const withheld=requested.filter(permission=>!me.permissions.has(permission));
+   if(withheld.length)r.warnings.push("Role "+spec.name+" created with limited permissions; bot cannot grant "+withheld.map(String).join(", ")+".");
+   await g.roles.create({name:spec.name,color:spec.color,permissions:grantable,reason:"Brandon Books & Stories setup"});
+   r.rolesCreated++;
+  }catch(e){r.errors.push("Role "+spec.name+": "+describeDiscordError(e));}
+ }
  for(const spec of CATEGORIES){
   let parent=g.channels.cache.find(c=>c.type===ChannelType.GuildCategory&&c.name===spec.name);
   try{if(parent)r.categoriesSkipped++;else{const ow=[];if(spec.private){ow.push({id:g.roles.everyone.id,deny:[PermissionFlagsBits.ViewChannel]});for(const n of STAFF){const x=role(g,n);if(x)ow.push({id:x.id,allow:[PermissionFlagsBits.ViewChannel,PermissionFlagsBits.SendMessages,PermissionFlagsBits.ReadMessageHistory]});}ow.push({id:g.client.user.id,allow:[PermissionFlagsBits.ViewChannel,PermissionFlagsBits.SendMessages,PermissionFlagsBits.ReadMessageHistory,PermissionFlagsBits.ManageChannels]});}parent=await g.channels.create({name:spec.name,type:ChannelType.GuildCategory,permissionOverwrites:ow,reason:"Brandon Books & Stories setup"});r.categoriesCreated++;}}catch(e){r.errors.push("Category "+spec.name+": "+e.message);continue;}
@@ -45,7 +68,7 @@ async function setup(g){
  try{await logServerEvent(g,"✅ Complete Server Setup","NestMate completed the Brandon Books & Stories setup pass.",0x57F287);}catch(e){r.errors.push("Server log: "+e.message);}
  return r;
 }
-function format(r){return "**Roles:** "+r.rolesCreated+" created · "+r.rolesSkipped+" existing\n**Categories:** "+r.categoriesCreated+" created · "+r.categoriesSkipped+" existing\n**Channels:** "+r.channelsCreated+" created · "+r.channelsSkipped+" preserved\n**Errors:** "+r.errors.length+(r.errors.length?"\n\n"+r.errors.slice(0,8).map(x=>"• "+x).join("\n"):"");}
+function format(r){return "**Roles:** "+r.rolesCreated+" created · "+r.rolesSkipped+" existing\n**Categories:** "+r.categoriesCreated+" created · "+r.categoriesSkipped+" existing\n**Channels:** "+r.channelsCreated+" created · "+r.channelsSkipped+" preserved\n**Errors:** "+r.errors.length+(r.errors.length?"\n"+r.errors.slice(0,8).map(x=>"• "+x).join("\n"):"")+"\n**Warnings:** "+(r.warnings?.length||0)+(r.warnings?.length?"\n"+r.warnings.slice(0,5).map(x=>"• "+x).join("\n"):"");}
 async function handleSetupCommand(i){
  if(!i.isChatInputCommand()||!["setup","setup-author-server"].includes(i.commandName))return false;
  if(!isManagement(i)){await i.reply({content:"🔒 Management or Administrator access required to run setup.",flags:MessageFlags.Ephemeral});return true;}
