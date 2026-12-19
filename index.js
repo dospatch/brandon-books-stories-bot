@@ -72,6 +72,7 @@ client.on("debug",m=>{
 
 const commands=[
  new SlashCommandBuilder().setName("setup-author-server").setDescription("Create or repair the Books & Stories server structure."),
+ new SlashCommandBuilder().setName("reset-books-server").setDescription("Owner-only: remove server channels and custom roles for a fresh rebuild.").addStringOption(o=>o.setName("confirmation").setDescription("Type exactly: RESET BRANDON BOOKS & STORIES").setRequired(true).setMaxLength(40)),
  new SlashCommandBuilder().setName("help").setDescription("Show bot commands."),
  new SlashCommandBuilder().setName("books").setDescription("Show Brandon's books and reading information."),
  new SlashCommandBuilder().setName("about").setDescription("Learn about Brandon and Books & Stories."),
@@ -398,6 +399,34 @@ client.on("interactionCreate",async i=>{
     content:"📋 **Brandon Books & Stories Applications**\n\nChoose the type of application you want to submit below. Your application will be sent to a private staff review channel.",
     components:[applicationMenu()]
    });
+  }
+  if(i.commandName==="reset-books-server"){
+   await i.deferReply({flags:MessageFlags.Ephemeral});
+   if(!allowed(i))return i.editReply("⛔ Only the server owner can reset this server.");
+   const confirmation=i.options.getString("confirmation",true);
+   if(confirmation!=="RESET BRANDON BOOKS & STORIES")return i.editReply("❌ Confirmation did not match. Nothing was changed. Type exactly: `RESET BRANDON BOOKS & STORIES`.");
+   const me=i.guild.members.me||await i.guild.members.fetchMe();
+   if(!me.permissions.has(PermissionFlagsBits.ManageChannels)||!me.permissions.has(PermissionFlagsBits.ManageRoles))return i.editReply("❌ BrandonBooksBot needs Manage Channels and Manage Roles. Nothing was deleted.");
+   const failed=[];let deletedChannels=0,deletedRoles=0,skippedUnmanageable=0;
+   const channels=[...i.guild.channels.cache.values()];
+   const ordinary=channels.filter(c=>c.type!==ChannelType.GuildCategory);
+   const categories=channels.filter(c=>c.type===ChannelType.GuildCategory);
+   for(const channel of [...ordinary,...categories]){
+    if(!channel.deletable){skippedUnmanageable++;failed.push("Channel: "+channel.name+" (not manageable)");continue;}
+    try{await channel.delete("Owner-approved Brandon Books & Stories full server reset");deletedChannels++;}
+    catch(e){failed.push("Channel "+channel.name+": "+(e.message||String(e)));}
+   }
+   const roles=[...i.guild.roles.cache.values()].filter(r=>r.id!==i.guild.id&&!r.managed&&r.name!=="@everyone").sort((a,b)=>b.position-a.position);
+   for(const role of roles){
+    if(!role.editable){skippedUnmanageable++;failed.push("Role: "+role.name+" (not manageable)");continue;}
+    try{await role.delete("Owner-approved Brandon Books & Stories full server reset");deletedRoles++;}
+    catch(e){failed.push("Role "+role.name+": "+(e.message||String(e)));}
+   }
+   const managed=[...i.guild.roles.cache.values()].filter(r=>r.managed).length;
+   const summary=["🧹 **Brandon Books & Stories reset finished.**","Channels deleted: **"+deletedChannels+"**","Custom roles deleted: **"+deletedRoles+"**","Managed integration/bot roles retained: **"+managed+"**","Items skipped or failed: **"+skippedUnmanageable+"**"];
+   if(failed.length)summary.push("\n**Items needing manual review:**\n"+failed.slice(0,15).map(x=>"• "+x).join("\n"));
+   summary.push("\nNext, run `/setup-author-server` to create the fresh structure.");
+   return i.editReply(summary.join("\n"));
   }
   if(i.commandName==="setup-author-server"){
    // Acknowledge the interaction before any permission checks or setup work.
