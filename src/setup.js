@@ -25,7 +25,7 @@ const staff=i=>isManagement(i)||Boolean(i.member?.roles?.cache?.some(r=>["🛡�
 const role=(g,n)=>g.roles.cache.find(r=>r.name===n);
 const channel=(g,n)=>g.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name===n);
 const embed=(title,description,color=0xD4A84B)=>new EmbedBuilder().setColor(color).setTitle(title).setDescription(description).setFooter({text:"Brandon Books & Stories • 📖 Real Stories • Bigger Purpose"}).setTimestamp();
-async function ensurePanel(g,name,marker,title,description,components=[]){const c=channel(g,name);if(!c)return;const messages=await c.messages.fetch({limit:50}).catch(()=>null);if(messages?.some(m=>m.author.id===g.client.user.id&&m.embeds.some(e=>e.footer?.text===marker)))return;const e=embed(title,description);e.setFooter({text:marker});await c.send({embeds:[e],components});}
+async function ensurePanel(g,name,marker,title,description,components=[]){const c=channel(g,name);if(!c)return;const messages=await c.messages.fetch({limit:50}).catch(()=>null);if(!messages)return;const existing=messages.find(m=>m.author.id===g.client.user.id&&m.embeds.some(e=>e.footer?.text===marker));const e=embed(title,description);e.setFooter({text:marker});if(existing){await existing.edit({embeds:[e],components});return;}await c.send({embeds:[e],components});}
 function describeDiscordError(e){
  const code=e?.code||e?.rawError?.code||"unknown";
  const status=e?.status||e?.httpStatus||e?.rawError?.status||"unknown";
