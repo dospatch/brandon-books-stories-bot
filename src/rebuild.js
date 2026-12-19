@@ -229,7 +229,116 @@ async function executeRebuild(guild) {
   }
   return report;
 }
+
+async function repairStaffAccess(guild) {
+  const report = { rolesCreated: [], rolesExisting: [], roleErrors: [], categoriesUpdated: [], categoryErrors: [], channelsChecked: 0, accessFailures: [] };
+  await guild.roles.fetch();
+  await guild.channels.fetch();
+  const missing = [
+    { name: "👑 Owner", color: 0xF1C40F },
+    { name: "🛠️ Administrator", color: 0xE74C3C },
+    { name: "🛡️ Moderator", color: 0x3498DB }
+  ];
+  const roles = new Map();
+  for (const spec of missing) {
+    let role = guild.roles.cache.find(r => r.name === spec.name);
+    if (role) report.rolesExisting.push(spec.name);
+    else {
+      try {
+        role = await guild.roles.create({
+          name: spec.name,
+          color: spec.color,
+          permissions: [],
+          reason: "Restore missing Brandon Books & Stories staff access roles"
+        });
+        report.rolesCreated.push(spec.name);
+      } catch (e) {
+        report.roleErrors.push(spec.name + ": " + e.message);
+      }
+    }
+    if (role) roles.set(spec.name, role);
+  }
+  for (const name of STAFF) {
+    const role = roles.get(name) || guild.roles.cache.find(r => r.name === name);
+    if (role) roles.set(name, role);
+    else report.roleErrors.push(name + ": role is unavailable");
+  }
+  const privateCategories = ["[🔒 STAFF HEADQUARTERS]", "[📊 SERVER LOGS]"];
+  for (const categoryName of privateCategories) {
+    const category = guild.channels.cache.find(c => c.type === ChannelType.GuildCategory && c.name === categoryName);
+    if (!category) {
+      report.categoryErrors.push(categoryName + ": category not found");
+      continue;
+    }
+    try {
+      await category.permissionOverwrites.edit(guild.roles.everyone, {
+        ViewChannel: false,
+        SendMessages: false,
+        ReadMessageHistory: false
+      }, { reason: "Keep staff-only categories private" });
+      for (const name of STAFF) {
+        const role = roles.get(name);
+        if (!role) continue;
+        await category.permissionOverwrites.edit(role, {
+          ViewChannel: true,
+          SendMessages: true,
+          ReadMessageHistory: true
+        }, { reason: "Grant authorized staff access to private category" });
+      }
+      await category.permissionOverwrites.edit(guild.client.user.id, {
+        ViewChannel: true,
+        SendMessages: true,
+        ReadMessageHistory: true,
+        ManageChannels: true
+      }, { reason: "Keep bot access to staff operations categories" });
+      report.categoriesUpdated.push(categoryName);
+      for (const channel of guild.channels.cache.filter(c => c.parentId === category.id && c.isTextBased()).values()) {
+        report.channelsChecked++;
+        for (const name of STAFF) {
+          const role = roles.get(name);
+          if (role && !channel.permissionsFor(role)?.has(PermissionFlagsBits.ViewChannel)) {
+            report.accessFailures.push(channel.name + " — " + name);
+          }
+        }
+      }
+    } catch (e) {
+      report.categoryErrors.push(categoryName + ": " + e.message);
+    }
+  }
+  return report;
+}
+
 async function handleRebuildInteraction(i) {
+
+  if (i.isChatInputCommand() && i.commandName === "repair-staff-access") {
+    if (!owner(i)) {
+      await i.reply({ content: "🔒 Only the server owner can run this repair.", flags: MessageFlags.Ephemeral });
+      return true;
+    }
+    if (!i.guild) {
+      await i.reply({ content: "Run this command inside the Brandon Books & Stories server.", flags: MessageFlags.Ephemeral });
+      return true;
+    }
+    await i.deferReply({ flags: MessageFlags.Ephemeral });
+    try {
+      const r = await repairStaffAccess(i.guild);
+      const lines = [
+        "**Staff roles created:** " + (r.rolesCreated.join(", ") || "None"),
+        "**Staff roles already present:** " + (r.rolesExisting.join(", ") || "None"),
+        "**Private categories updated:** " + (r.categoriesUpdated.join(", ") || "None"),
+        "**Private channels checked:** " + r.channelsChecked,
+        "**Access verification issues:** " + r.accessFailures.length,
+        r.accessFailures.length ? r.accessFailures.slice(0, 10).map(x => "• " + x).join("\n") : "",
+        "**Role/category errors:** " + (r.roleErrors.length + r.categoryErrors.length),
+        [...r.roleErrors, ...r.categoryErrors].slice(0, 10).map(x => "• " + x).join("\n")
+      ].filter(Boolean).join("\n");
+      await i.editReply({ embeds: [makeEmbed("🔐 Staff Access Repair & Check", lines, (r.roleErrors.length + r.categoryErrors.length + r.accessFailures.length) ? 0xF1C40F : 0x57F287)] });
+    } catch (e) {
+      await i.editReply({ content: "❌ Staff access repair stopped: " + e.message });
+    }
+    return true;
+  }
+
   if (i.isChatInputCommand() && i.commandName === "rebuild-server") {
     if (!owner(i)) { await i.reply({ content: "🔒 Only the server owner or configured bot owner can run this command.", flags: MessageFlags.Ephemeral }); return true; }
     if (!i.guild) { await i.reply({ content: "Run this command inside the Brandon Books & Stories server.", flags: MessageFlags.Ephemeral }); return true; }
