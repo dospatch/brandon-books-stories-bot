@@ -9,7 +9,7 @@ const { startMetricoolBridge } = require("./metricoolBridge");
 const { startCommunityAutomation } = require("./communityAutomation");
 const { startBotStatus } = require("./botStatus");
 const { logStaffEvent, logServerEvent, upsertStaffDashboard } = require("./staff");
-const { handleSetupCommand, handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin } = require("./setup");
+const { handleSetupCommand, handleSetupInteraction, handleReaderRolesCommand, handleVipGrantCommand, onMemberJoin, publishWelcomeGuide } = require("./setup");
 const { handleServerGuideCommand } = require("./serverGuide");
 const { handleServerListCommand } = require("./serverList");
 const { handleBooksSetupCommand } = require("./bookSetup");
@@ -113,6 +113,7 @@ client.once("ready", async () => {
     console.log("Registered " + commandList.length + " slash commands.");
   } catch (e) { console.error("Command registration failed:",e); }
   for (const g of client.guilds.cache.values()) await logServerEvent(g,"🤖 Bot Online","Brandon Books & Stories bot is online.",0x57F287);
+  for (const g of client.guilds.cache.values()) { try { const result = await publishWelcomeGuide(g); console.log("[WELCOME GUIDE]", g.id, result); } catch (e) { console.error("[WELCOME GUIDE FAILED]", g.id, e.message || e); } }
   startMetricoolBridge(client);
   startCommunityAutomation(client);
   startBotStatus(client);
