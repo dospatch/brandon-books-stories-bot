@@ -14,9 +14,9 @@ const BOOKS = [
   "8. The Next Good Step — Keep Going… God’s Plan is Worth It"
 ];
 
-function isOwner(i) {
-  return Boolean(process.env.OWNER_ID && i.user.id === process.env.OWNER_ID) ||
-    Boolean(i.guild && i.guild.ownerId === i.user.id);
+function isManagement(i) {
+  if (Boolean(process.env.OWNER_ID && i.user.id === process.env.OWNER_ID) || Boolean(i.guild && i.guild.ownerId === i.user.id)) return true;
+  return Boolean(i.member?.roles?.cache?.some(r => ["👑 Owner", "📋 Management", "🛠️ Administrator"].includes(r.name)));
 }
 
 function guidePayload() {
@@ -66,8 +66,8 @@ function guidePayload() {
 
 async function handleServerGuideCommand(i) {
   if (!i.isChatInputCommand() || !["server-guide", "server-guide-update"].includes(i.commandName)) return false;
-  if (!isOwner(i)) {
-    await i.reply({ content: "🔒 This command is available to the server owner only.", flags: MessageFlags.Ephemeral });
+  if (!isManagement(i)) {
+    await i.reply({ content: "🔒 Management or Administrator access required.", flags: MessageFlags.Ephemeral });
     return true;
   }
   await i.deferReply({ flags: MessageFlags.Ephemeral });
