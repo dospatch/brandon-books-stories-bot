@@ -1,8 +1,8 @@
 const { AttachmentBuilder, ChannelType, MessageFlags } = require("discord.js");
 
-function isOwner(i) {
-  return Boolean(process.env.OWNER_ID && i.user.id === process.env.OWNER_ID) ||
-    Boolean(i.guild && i.guild.ownerId === i.user.id);
+function isManagement(i) {
+  if (Boolean(process.env.OWNER_ID && i.user.id === process.env.OWNER_ID) || Boolean(i.guild && i.guild.ownerId === i.user.id)) return true;
+  return Boolean(i.member?.roles?.cache?.some(r => ["👑 Owner", "📋 Management", "🛠️ Administrator"].includes(r.name)));
 }
 function normalize(value) {
   return String(value || "").normalize("NFKC").toLowerCase().replace(/[\\s_・•·|]+/g, "").replace(/[^\\p{L}\\p{N}-]/gu, "");
@@ -57,7 +57,7 @@ function buildInventory(guild) {
 }
 async function handleServerListCommand(i) {
   if(!i.isChatInputCommand()||i.commandName!=="server-list") return false;
-  if(!isOwner(i)){await i.reply({content:"🔒 This command is available to the server owner only.",flags:MessageFlags.Ephemeral});return true;}
+  if(!isManagement(i)){await i.reply({content:"🔒 Management or Administrator access required.",flags:MessageFlags.Ephemeral});return true;}
   if(!i.guild){await i.reply({content:"Use this command inside your Discord server.",flags:MessageFlags.Ephemeral});return true;}
   await i.deferReply();
   await i.guild.channels.fetch();
