@@ -138,8 +138,12 @@ async function publishWelcomeGuide(g){
  const lines=["Welcome to **Brandon Books & Stories** — a community built around books, family memories, creativity, and meaningful conversations.","","**Start here**","1. Read "+(rules?"<#"+rules.id+">":"#rules")+" and help keep the community respectful.","2. Visit "+(library?"<#"+library.id+">":"#book-library")+" to explore the *My Life Story With Grandma* collection.","3. Run **/readerroles** to choose the updates and reader interests you want.","4. Say hello in "+(intros?"<#"+intros.id+">":"#introductions")+".","5. Need assistance? Open a private ticket in "+(support?"<#"+support.id+">":"#open-a-ticket")+".","","Please respect other readers, avoid spam, and never share passwords or private payment information.","","**Real Stories. Bigger Purpose.**"];
  const e=embed("👋 Welcome to Brandon Books & Stories",lines.join("\n"));
  e.setFooter({text:marker});
- if(existing){await existing.edit({embeds:[e]});return {ok:true,updated:true};}
- await c.send({embeds:[e]});return {ok:true,created:true};
+ if(existing)await existing.edit({embeds:[e]});else await c.send({embeds:[e]});
+ const roleRow=new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId("bbs-reader-roles").setPlaceholder("Choose up to five reader interests").setMinValues(0).setMaxValues(5).addOptions({label:"Book Lover",value:"book-lover",description:"I enjoy books and reader discussions.",emoji:"📚"},{label:"New Releases",value:"new-releases",description:"Notify me about new book releases.",emoji:"🆕"},{label:"Behind the Pages",value:"behind-pages",description:"I want writing and publishing updates.",emoji:"✍️"},{label:"Events",value:"events",description:"I am interested in reader events and giveaways.",emoji:"🎉"},{label:"Creative Projects",value:"creative-projects",description:"I want updates about creative projects.",emoji:"🎨"}));
+ await ensurePanel(g,"🎭・choose-your-roles","BBS:AUTO:ROLE-GUIDE","🎭 Choose Your Reader Interests","Choose up to five interests below. You can update them any time with `/readerroles`. **VIP Reader** and **Customer** are assigned by staff when appropriate.",[roleRow]);
+ const ticketRow=new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId("bbs-ticket:open").setLabel("Open a Support Ticket").setEmoji("🎫").setStyle(ButtonStyle.Primary));
+ await ensurePanel(g,"🎫・open-a-ticket","BBS:AUTO:TICKET","🎫 Need a hand?","Select **Open a Support Ticket** to speak privately with the support team. Never share passwords or full payment details.",[ticketRow]);
+ return {ok:true,updated:!!existing,readerRolesPanel:true,supportPanel:true};
 }
 async function onMemberJoin(m){
  const roleName=m.user.bot?"🤖 Bots":"👤 Member";
