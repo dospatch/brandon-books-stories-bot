@@ -213,541 +213,75 @@ async function cleanupDuplicateStructure(guild,me){
 }
 
 async function setup(guild){
+ // SAFE SETUP: create missing objects only. Never edit, move, reorder, or delete
+ // existing roles, categories, channels, permission overwrites, or messages.
  const me=guild.members.me || await guild.members.fetchMe();
  const needed=[
   [PermissionFlagsBits.ViewChannel,"View Channel"],
   [PermissionFlagsBits.ManageChannels,"Manage Channels"],
-  [PermissionFlagsBits.ManageRoles,"Manage Roles"],
-  [PermissionFlagsBits.SendMessages,"Send Messages"],
-  [PermissionFlagsBits.EmbedLinks,"Embed Links"],
-  [PermissionFlagsBits.ReadMessageHistory,"Read Message History"]
+  [PermissionFlagsBits.ManageRoles,"Manage Roles"]
  ];
  const missing=needed.filter(x=>!me.permissions.has(x[0])).map(x=>x[1]);
  if(missing.length)throw new Error("Missing bot server permissions: "+missing.join(", "));
 
- const roleMap={};
- const rolePermissions={
-  "👑 Owner":[PermissionFlagsBits.Administrator],
-  "🛠️ Administrator":[
-   PermissionFlagsBits.ManageGuild,
-   PermissionFlagsBits.ManageChannels,
-   PermissionFlagsBits.ManageRoles,
-   PermissionFlagsBits.ManageMessages,
-   PermissionFlagsBits.ViewAuditLog,
-   PermissionFlagsBits.KickMembers,
-   PermissionFlagsBits.BanMembers,
-   PermissionFlagsBits.ManageWebhooks
-  ],
-  "🛡️ Moderator":[
-   PermissionFlagsBits.ManageMessages,
-   PermissionFlagsBits.KickMembers,
-   PermissionFlagsBits.ModerateMembers,
-   PermissionFlagsBits.ViewAuditLog
-  ],
-  "✍️ Author Team":[],
-  "⭐ VIP Customer":[],
-  "📚 Reader":[],
-  "⭐ VIP Reader":[],
-  "🤖 Bot":[]
- };
-
+ const created={roles:[],categories:[],channels:[],preserved:[]};
  for(const name of roles){
-  let r=guild.roles.cache.find(x=>x.name===name);
-  if(!r){
-   try{r=await guild.roles.create({name,permissions:rolePermissions[name]||[],reason:"Books & Stories bot setup"});}
-   catch(e){throw new Error(explainDiscordError(e,"creating role "+name));}
-  }
-  if(r.managed)throw new Error("Cannot use managed role "+name+".");
-  roleMap[name]=r;
+  const existing=guild.roles.cache.find(x=>x.name===name);
+  if(existing){created.preserved.push("role "+name);continue;}
   try{
-   const desired=rolePermissions[name]||[];
-   if(!r.permissions.equals(desired) && r.editable){
-    await r.setPermissions(desired,"Books & Stories role configuration");
-   }
-   const desiredColor=roleColors[name];
-   if(desiredColor && r.editable && r.hexColor.toUpperCase()!==desiredColor.toUpperCase()){
-    await r.setColor(desiredColor,"Books & Stories role color configuration");
-   }
-  }catch(e){
-   console.warn("ROLE CONFIGURATION WARNING:",explainDiscordError(e,"configuring role "+name));
-  }
+   await guild.roles.create({name,permissions:[],reason:"Brandon Books & Stories safe setup — create missing role only"});
+   created.roles.push(name);
+  }catch(e){throw new Error(explainDiscordError(e,"creating missing role "+name));}
  }
-
- // Keep the Books & Stories roles below the bot's highest manageable role.
- // Discord will not allow a bot to manage roles at/above its own highest role.
- const hierarchy=["👑 Owner","🛠️ Administrator","🛡️ Moderator","✍️ Author Team","⭐ VIP Customer","⭐ VIP Reader","📚 Reader","🤖 Bot"];
- for(const name of hierarchy){
-  const role=roleMap[name];
-  if(!role || role.managed || !role.editable)continue;
-  const target=Math.max(1,me.roles.highest.position-1);
-  if(role.position>target){
-   try{await role.setPosition(target,"Books & Stories role hierarchy repair");}
-   catch(e){console.warn("ROLE HIERARCHY WARNING:",explainDiscordError(e,"moving role "+name));}
-  }
- }
- await me.fetch();
- if(roleMap["🤖 Bot"] && roleMap["🤖 Bot"].editable && !me.roles.cache.has(roleMap["🤖 Bot"].id)){
-  try{await me.roles.add(roleMap["🤖 Bot"],"Books & Stories bot role");}
-  catch(e){console.warn("BOT ROLE ASSIGNMENT WARNING:",explainDiscordError(e,"assigning 🤖 Bot role"));}
- }
-
- const staffRoleNames=["👑 Owner","🛠️ Administrator","🛡️ Moderator","✍️ Author Team"];
- const readOnlyChannels=new Set([
-  "👋・welcome","📜・rules","📢・announcements","📰・latest-updates",
-  "📖・my-life-story-with-grandma","📕・part-2","📘・book-3","📙・book-4","📔・book-5","🛒・where-to-buy",
-  "👤・about-brandon","✍️・writing-journey","🌅・family-and-memories","📸・behind-the-books",
-  "📖・about-media","▶️・youtube","📸・instagram","📘・facebook","🎵・music-projects",
-  "📋・bot-updates"
- ]);
-
- const publicAllow={
-  ViewChannel:true,
-  ReadMessageHistory:true,
-  SendMessages:true,
-  EmbedLinks:true
- };
- const publicReadOnly={
-  ViewChannel:true,
-  ReadMessageHistory:true,
-  SendMessages:false,
-  EmbedLinks:true
- };
- const botAllow={
-  ViewChannel:true,
-  ReadMessageHistory:true,
-  SendMessages:true,
-  EmbedLinks:true
- };
- const roleAccess={
-  owner:roleMap["👑 Owner"],
-  admin:roleMap["🛠️ Administrator"],
-  moderator:roleMap["🛡️ Moderator"],
-  author:roleMap["✍️ Author Team"],
-  vipCustomer:roleMap["⭐ VIP Customer"],
-  reader:roleMap["📚 Reader"],
-  vipReader:roleMap["⭐ VIP Reader"],
-  customBot:roleMap["🤖 Bot"]
- };
- const staffAccessRoles=[
-  roleAccess.owner,
-  roleAccess.admin,
-  roleAccess.moderator,
-  roleAccess.author
- ].filter(Boolean);
-
- // Category/channel permission plan:
- // START HERE, BOOKS, AUTHOR, COMMUNITY and MEDIA are public.
- // BOT is visible to members but bot-updates is read-only.
- // STAFF is private to Owner/Admin/Moderator/Author Team plus the bot.
- const categoryPublicReadOnly=new Set(["📌 START HERE","📚 BOOKS","✍️ THE AUTHOR","📺 MEDIA"]);
- const categoryPublicInteractive=new Set(["💬 COMMUNITY"]);
 
  const categoryMap={};
  for(const [catName,names] of Object.entries(structure)){
-  // Reuse an existing category when possible. Setup is non-destructive:
-  // it does not delete or consolidate existing categories or channels.
-  const matchingCategories=guild.channels.cache.filter(x=>x.type===ChannelType.GuildCategory&&x.name===catName);
-  let cat=matchingCategories.find(x=>x.permissionsFor(me)?.has(PermissionFlagsBits.ViewChannel))||matchingCategories.first();
+  let cat=guild.channels.cache.find(x=>x.type===ChannelType.GuildCategory&&x.name===catName);
   if(!cat){
    try{
+    const permissionOverwrites=catName==="🔒 STAFF"
+     ? [
+        {id:guild.roles.everyone.id,deny:[PermissionFlagsBits.ViewChannel]},
+        {id:me.id,allow:[PermissionFlagsBits.ViewChannel,PermissionFlagsBits.SendMessages,PermissionFlagsBits.ReadMessageHistory,PermissionFlagsBits.ManageChannels]}
+       ]
+     : [];
     cat=await guild.channels.create({
      name:catName,
      type:ChannelType.GuildCategory,
-     reason:"Books & Stories bot setup"
+     permissionOverwrites,
+     reason:"Brandon Books & Stories safe setup — create missing category only"
     });
-   }catch(e){
-    throw new Error(explainDiscordError(e,"creating category "+catName));
-   }
+    created.categories.push(catName);
+   }catch(e){throw new Error(explainDiscordError(e,"creating missing category "+catName));}
+  }else{
+   created.preserved.push("category "+catName);
   }
   categoryMap[catName]=cat;
 
-
-  // Reconcile category visibility and staff access every time setup runs.
-  if(catName==="🔒 STAFF"){
-   // If an existing Staff category is inaccessible to the bot, create a fresh
-   // managed Staff category so setup can recover without manual permission repair.
-   if(!cat.permissionsFor(me)?.has(PermissionFlagsBits.ViewChannel)){
-    try{
-     cat=await guild.channels.create({name:"🔒 STAFF",type:ChannelType.GuildCategory,reason:"Books & Stories staff access recovery"});
-     categoryMap[catName]=cat;
-    }catch(e){throw new Error(explainDiscordError(e,"recovering inaccessible staff category"));}
-   }
-   try{
-    // Restore bot access FIRST. If Discord still reports 50001, create a
-    // replacement Staff category and continue the setup there.
-    await cat.permissionOverwrites.edit(me.id,{
-     ViewChannel:true,SendMessages:true,ReadMessageHistory:true,ManageChannels:true
-    });
-    await cat.permissionOverwrites.edit(guild.roles.everyone.id,{ViewChannel:false});
-   }catch(e){
-    const code=e?.code||e?.rawError?.code;
-    if(String(code)==="50001"){
-     console.warn("STAFF CATEGORY INACCESSIBLE; CREATING RECOVERY CATEGORY.");
-     try{
-      const recovery=await guild.channels.create({
-       name:"🔒 STAFF",
-       type:ChannelType.GuildCategory,
-       reason:"Books & Stories automatic Staff access recovery"
-      });
-      cat=recovery;
-      categoryMap[catName]=cat;
-      await cat.permissionOverwrites.edit(me.id,{
-       ViewChannel:true,SendMessages:true,ReadMessageHistory:true,ManageChannels:true
-      });
-      await cat.permissionOverwrites.edit(guild.roles.everyone.id,{ViewChannel:false});
-     }catch(recoveryError){
-      throw new Error(explainDiscordError(recoveryError,"recovering staff category after 50001"));
-     }
-    }else{
-     throw new Error(explainDiscordError(e,"securing staff category"));
-    }
-   }
-   for(const rn of staffRoleNames){
-    const role=roleMap[rn];
-    if(!role || role.position>=me.roles.highest.position)continue;
-    try{
-     await cat.permissionOverwrites.edit(role.id,{
-      ViewChannel:true,SendMessages:true,ReadMessageHistory:true
-     });
-    }catch(e){
-     console.warn("STAFF CATEGORY ROLE WARNING:",explainDiscordError(e,"granting staff access to "+rn));
-    }
-   }
-  }else{
-   try{
-    const categoryPermissions=categoryPublicInteractive.has(catName)?publicAllow:publicReadOnly;
-    await cat.permissionOverwrites.edit(guild.roles.everyone.id,categoryPermissions);
-    await cat.permissionOverwrites.edit(me.id,botAllow);
-
-    // Explicitly keep the staff roles able to manage their community areas.
-    for(const role of staffAccessRoles){
-     if(!role || role.position>=me.roles.highest.position)continue;
-     await cat.permissionOverwrites.edit(role.id,{
-      ViewChannel:true,
-      ReadMessageHistory:true,
-      SendMessages:true,
-      EmbedLinks:true,
-      ManageMessages:role===roleAccess.owner||role===roleAccess.admin||role===roleAccess.moderator,
-      ManageChannels:role===roleAccess.owner||role===roleAccess.admin
-     });
-    }
-   }catch(e){
-    console.warn("PUBLIC CATEGORY WARNING:",explainDiscordError(e,"configuring category "+catName));
-   }
-  }
-
   for(const name of names){
-   // Prefer the intended category. If a duplicate channel exists elsewhere,
-   // move it into the intended category instead of creating another copy.
-   let ch=guild.channels.cache.find(x=>x.type===ChannelType.GuildText&&x.name===name&&x.parentId===cat.id);
-   if(!ch){
-    const elsewhere=guild.channels.cache.find(x=>x.type===ChannelType.GuildText&&x.name===name&&x.parentId!==cat.id);
-    if(elsewhere){
-     try{
-      await elsewhere.setParent(cat.id,{lockPermissions:false,reason:"Books & Stories duplicate channel repair"});
-      ch=elsewhere;
-     }catch(e){
-      console.warn("CHANNEL MOVE WARNING:",explainDiscordError(e,"moving duplicate channel "+name));
-     }
-    }
+   const existing=guild.channels.cache.find(x=>x.type===ChannelType.GuildText&&x.name===name);
+   if(existing){
+    created.preserved.push("channel "+name);
+    continue;
    }
-   if(!ch){
-    try{
-     ch=await guild.channels.create({
-      name,
-      type:ChannelType.GuildText,
-      parent:cat.id,
-      reason:"Books & Stories bot setup"
-     });
-    }catch(e){
-     throw new Error(explainDiscordError(e,"creating channel "+name));
-    }
-   }
-
    try{
-    if(catName==="🔒 STAFF"){
-     // Restore bot access before denying @everyone for the same reason as
-     // the category: never lock the bot out during the repair operation.
-     await ch.permissionOverwrites.edit(me.id,{
-      ViewChannel:true,SendMessages:true,ReadMessageHistory:true,ManageChannels:true
-     });
-     await ch.permissionOverwrites.edit(guild.roles.everyone.id,{ViewChannel:false});
-     for(const rn of staffRoleNames){
-      const role=roleMap[rn];
-      if(!role || role.position>=me.roles.highest.position)continue;
-      await ch.permissionOverwrites.edit(role.id,{
-       ViewChannel:true,SendMessages:true,ReadMessageHistory:true
-      });
-     }
-    }else{
-     const memberPermissions=readOnlyChannels.has(name)?publicReadOnly:publicAllow;
-     await ch.permissionOverwrites.edit(guild.roles.everyone.id,memberPermissions);
-     await ch.permissionOverwrites.edit(me.id,botAllow);
-
-     // Staff can moderate public channels without exposing the private Staff category.
-     for(const role of staffAccessRoles){
-      if(!role || role.position>=me.roles.highest.position)continue;
-      await ch.permissionOverwrites.edit(role.id,{
-       ViewChannel:true,
-       ReadMessageHistory:true,
-       SendMessages:true,
-       EmbedLinks:true,
-       ManageMessages:role===roleAccess.owner||role===roleAccess.admin||role===roleAccess.moderator,
-       ManageChannels:role===roleAccess.owner||role===roleAccess.admin
-      });
-     }
-    }
-   }catch(e){
-    console.warn("CHANNEL PERMISSION WARNING:",explainDiscordError(e,"configuring channel "+name));
-   }
+    await guild.channels.create({
+     name,
+     type:ChannelType.GuildText,
+     parent:cat.id,
+     reason:"Brandon Books & Stories safe setup — create missing channel only"
+    });
+    created.channels.push(name);
+   }catch(e){throw new Error(explainDiscordError(e,"creating missing channel "+name));}
   }
  }
-
-
- // Publish/update starter posts in the book channels. Markers allow setup to edit
- // its own previous post instead of sending duplicates each time.
- const bookWebsite=(process.env.WEBSITE_URL||"https://brandon-books-stories-bot-website.vercel.app").replace(/\/$/,"");
- const bookPosts={
-  "📖・my-life-story-with-grandma":{
-   marker:"BBS_BOOK_1_STARTER",
-   title:"📖 Book 1 — Foundations",
-   description:"**My Life Story With Grandma**\n\nWelcome to the beginning of the series. This book lays the foundation for the family memories and the special bond at the heart of the journey. Start here, then continue with Parts 2–5.",
-   fields:[{name:"🛒 Read / Buy",value:"Kindle eBook: https://www.amazon.com/dp/B0HJL27HKR\nPaperback: https://www.amazon.com/dp/B0HL794K8Z\nHardcover and other editions: "+bookWebsite}]
-  },
-  "📕・part-2":{
-   marker:"BBS_BOOK_2_STARTER",
-   title:"📕 Part 2 — Continuing the Journey",
-   description:"**Continuing the Journey, Memories, and the Road Ahead**\n\nWelcome to Part 2. Continue the series with more memories, reflections, and thoughts about the road ahead. Read after Book 1.",
-   fields:[{name:"🛒 Read / Buy",value:process.env.PART_2_URL||("Current editions and purchase links: "+bookWebsite)}]
-  },
-  "📘・book-3":{
-   marker:"BBS_BOOK_3_STARTER",
-   title:"📘 Book 3 — The Journey Continues",
-   description:"**Growing, Building, Remembering, and Looking Ahead**\n\nWelcome to Book 3. This part continues the journey through growth, building, remembering, and looking ahead. Read after Part 2.",
-   fields:[{name:"🛒 Read / Buy",value:process.env.BOOK_3_URL||("Current editions and purchase links: "+bookWebsite)}]
-  },
-  "📙・book-4":{
-   marker:"BBS_BOOK_4_STARTER",
-   title:"📙 Part 4 — The Memories We Carry Forward",
-   description:"**A Continuing Journey of Love, Family, Memories, and the Road Ahead**\n\nWelcome to Part 4. This part focuses on love, family, memories, and the lessons carried forward. Read after Book 3.",
-   fields:[{name:"🛒 Read / Buy",value:process.env.BOOK_4_URL||("Current editions and purchase links: "+bookWebsite)}]
-  },
-  "📔・book-5":{
-   marker:"BBS_BOOK_5_STARTER",
-   title:"📔 Part 5 — The Journey Continues",
-   description:"**More Memories, More Lessons, and the Story Still Being Written**\n\nWelcome to Part 5. Continue in order after Part 4 and follow the story as more memories and lessons are shared.",
-   fields:[{name:"🛒 Read / Buy",value:process.env.BOOK_5_URL||("Current editions and purchase links: "+bookWebsite)}]
-  },
-  "🛒・where-to-buy":{
-   marker:"BBS_WHERE_TO_BUY_STARTER",
-   title:"🛒 Where to Buy — My Life Story With Grandma",
-   description:"Welcome! Use the links below to find the series and current editions. Read the books in order, from Book 1 through Part 5.",
-   fields:[
-    {name:"📖 Book 1 — Foundations",value:"Kindle: https://www.amazon.com/dp/B0HJL27HKR\nPaperback: https://www.amazon.com/dp/B0HL794K8Z\nOther editions: "+bookWebsite},
-    {name:"📕 Part 2 — Continuing the Journey",value:process.env.PART_2_URL||bookWebsite},
-    {name:"📘 Book 3 — The Journey Continues",value:process.env.BOOK_3_URL||bookWebsite},
-    {name:"📙 Part 4 — The Memories We Carry Forward",value:process.env.BOOK_4_URL||bookWebsite},
-    {name:"📔 Part 5 — The Journey Continues",value:process.env.BOOK_5_URL||bookWebsite}
-   ]
-  },
-  "⭐・reader-reviews":{
-   marker:"BBS_READER_REVIEWS_STARTER",
-   title:"⭐ Reader Reviews",
-   description:"Have you read one of Brandon's books? We'd love to hear what stood out to you. Share an honest, respectful review and tell us which part you read. Please do not post private or sensitive information.",
-   fields:[{name:"📝 Share your review",value:"Use the **/review** command if available, or post your review in this channel. Thank you for supporting Brandon D. Coleman Jr. and *My Life Story With Grandma*! ❤️"}]
-  }
- };
- for(const [channelName,post] of Object.entries(bookPosts)){
-  const channel=guild.channels.cache.find(x=>x.type===ChannelType.GuildText&&x.name===channelName);
-  if(!channel||!channel.isTextBased())continue;
-  const embed=new EmbedBuilder().setTitle(post.title).setDescription(post.description).addFields(post.fields).setColor(0x5865F2).setFooter({text:post.marker});
-  try{
-   const messages=await channel.messages.fetch({limit:50});
-   const existing=messages.find(m=>m.author.id===me.id&&m.embeds.some(e=>e.footer?.text===post.marker));
-   if(existing)await existing.edit({embeds:[embed]});
-   else await channel.send({embeds:[embed]});
-  }catch(e){console.warn("BOOK CHANNEL STARTER POST WARNING:",explainDiscordError(e,"posting to "+channelName));}
- }
- // Duplicate-channel deletion is intentionally disabled. Existing server channels are preserved.
-
- // Keep the intended category order.
- const categoryOrder=Object.keys(structure);
- for(let index=categoryOrder.length-1;index>=0;index--){
-  const cat=categoryMap[categoryOrder[index]];
-  if(!cat)continue;
-  try{await cat.setPosition(index,"Books & Stories category order");}
-  catch(e){console.warn("CATEGORY ORDER WARNING:",explainDiscordError(e,"ordering "+cat.name));}
- }
-
- const welcome=guild.channels.cache.find(x=>x.name==="👋・welcome");
- if(welcome){
-  const welcomeEmbed=new EmbedBuilder()
-   .setTitle("📚 Welcome to Brandon Books & Stories! ❤️")
-   .setDescription(
-    "I’m truly glad you’re here.\n\n"+
-    "This community is a place where I can share the books, stories, memories, ideas, and creative projects that mean something to me — and where I hope we can build a community around them together.\n\n"+
-    "📚 Books\n✍️ Stories & Writing\n❤️ Memories & Personal Moments\n🎨 Creative Projects\n📝 Writing & Publishing Updates\n📢 News & Announcements\n💬 Community Conversations\n\n"+
-    "Some of the stories shared here may be personal, some may be creative, and others may simply be little updates from along the journey. My goal is to make this a place where people can read, connect, share, encourage, and enjoy.\n\n"+
-    "Whether you've been following my work for a while or you’re just discovering it for the first time, you’re welcome here. ❤️\n\n"+
-    "🌟 **What You Can Expect**\n\n"+
-    "You'll find updates about my books and writing, new projects, behind-the-scenes moments, memories, announcements, and other creative things I’m working on.\n\n"+
-    "I also want this to be more than just a place where I post updates. Your support, conversations, and participation are what help make a community feel like a community.\n\n"+
-    "Feel free to join the conversation, share your thoughts, and support fellow members — while always remembering that everyone here deserves to be treated with kindness and respect.\n\n"+
-    "📌 **Before You Get Started**\n\n"+
-    "Please take a moment to read the community rules before posting or participating.\n\n"+
-    "The rules are here to help keep this a positive, respectful, welcoming, and enjoyable space for everyone.\n\n"+
-    "Thank you for taking the time to be here and for supporting my books, stories, and creative journey.\n\n"+
-    "I’m excited to have you along for the journey. 📚❤️\n\n— Brandon"
-   )
-   .setFooter({text:"BBS:AUTO:WELCOME"});
-  await upsertEmbedMessage(welcome,"BBS:AUTO:WELCOME",welcomeEmbed).catch(e=>console.warn("WELCOME MESSAGE FAILED:",e.message));
- }
-
- const rules=guild.channels.cache.find(x=>x.name==="📜・rules");
- if(rules){
-  const rulesEmbed=new EmbedBuilder()
-   .setTitle("📜 Brandon Books & Stories — Community Rules")
-   .setDescription(
-    "Welcome! ❤️ These simple rules help keep our community friendly, respectful, and enjoyable for everyone.\n\n"+
-    "**1. 🤝 Be Respectful**\nTreat everyone with kindness. Disagreements are okay; harassment, insults, bullying, and personal attacks are not.\n\n"+
-    "**2. ❤️ Keep It Welcoming**\nHelp create a positive environment where everyone feels comfortable participating.\n\n"+
-    "**3. 🚫 No Harassment or Spam**\nNo harassment, threats, excessive tagging, spam, scams, or unwanted promotional messages.\n\n"+
-    "**4. 💬 Keep Discussions Constructive**\nShare your opinions and feedback respectfully. Keep conversations relevant and avoid unnecessary arguments.\n\n"+
-    "**5. 🔒 Respect Privacy**\nNever share someone else's private or personal information without permission.\n\n"+
-    "**6. 📢 No Unapproved Promotion**\nDon't advertise, promote, or post unrelated links without permission.\n\n"+
-    "**7. 🛡️ Follow Discord's Rules**\nYou must follow the Discord Terms of Service and Community Guidelines as well as these community rules.\n\n"+
-    "📩 **Need Help?**\nIf you have a question, concern, or need to report a problem, contact the community staff through the designated support/contact method rather than starting an argument publicly.\n\n"+
-    "⚖️ **Appeals**\nIf you believe you received a warning, restriction, or removal unfairly, you may contact community staff privately to request an appeal.\n\n"+
-    "Please include:\n• Your Discord username\n• What happened\n• Any relevant details or screenshots\n• Why you believe the action should be reconsidered\n\n"+
-    "Appeals will be reviewed based on the information available. Please do not repeatedly submit the same appeal or harass staff about a decision.\n\n"+
-    "❤️ **Our Goal**\nThese rules aren't here to make the community feel strict. They're here to help protect the people, conversations, stories, and memories that make this community special.\n\n"+
-    "Thank you for being part of Brandon Books & Stories! 📚❤️"
-   )
-   .setFooter({text:"BBS:AUTO:RULES"});
-  await upsertEmbedMessage(rules,"BBS:AUTO:RULES",rulesEmbed).catch(e=>console.warn("RULES MESSAGE FAILED:",e.message));
- }
-
- // Populate the public Books & Stories channels with their core content.
- const channelContent={
-  "📢・announcements":{
-   title:"📢 Brandon Books & Stories — Official Announcements",
-   description:"Welcome to the official announcements channel.\n\nThis is where Brandon D. Coleman Jr. shares major book news, publishing updates, community announcements, and important project updates.\n\n📚 Follow this channel for the latest official news."
-  },
-  "📰・latest-updates":{
-   title:"📰 Latest Updates",
-   description:"Stay up to date with Brandon Books & Stories.\n\n📚 New books and editions\n✍️ Writing and publishing progress\n🎵 Creative projects\n📺 Media and video updates\n❤️ Memories and special projects\n\nMore books. More memories. More of the story. 🔥"
-  },
-  "✍️・writing-journey":{
-   title:"✍️ Brandon's Writing Journey",
-   description:"Writing is a continuing journey. Brandon D. Coleman Jr. uses storytelling to preserve memories, express ideas, honor family, and connect with readers.\n\n📖 From the first pages to future books, the journey continues one chapter at a time."
-  },
-  "🌅・family-and-memories":{
-   title:"🌅 Family & Memories",
-   description:"❤️ This space is dedicated to family, memories, meaningful moments, and the people who help shape our lives.\n\nBrandon's books and creative projects are part of a larger effort to remember, honor, and carry meaningful stories forward.\n\nPlease share respectfully and protect everyone's privacy."
-  },
-  "📸・behind-the-books":{
-   title:"📸 Behind the Books",
-   description:"Go behind the scenes of Brandon Books & Stories.\n\n📚 Book development\n✍️ Writing and editing\n📝 Publishing progress\n🎨 Creative projects\n📖 Cover and edition updates\n\nThis channel will grow as new behind-the-scenes content is created."
-  },
-  "💬・general":{
-   title:"💬 General Community",
-   description:"Welcome to the general conversation area for Brandon Books & Stories. ❤️\n\nTalk about books, writing, creativity, life experiences, and other community-friendly topics.\n\nPlease keep conversations respectful and follow 📜・rules."
-  },
-  "📚・book-discussion":{
-   title:"📚 Book Discussion",
-   description:"Talk about Brandon D. Coleman Jr.'s books, stories, themes, memories, and the journey behind the writing.\n\n📖 My Life Story With Grandma\n📕 Part 2: Continuing the Journey, Memories, and the Road Ahead\n\nKeep discussions respectful and avoid sharing private information about real people."
-  },
-  "❤️・memories":{
-   title:"❤️ Memories",
-   description:"A place to share meaningful memories and stories in a respectful community environment.\n\n❤️ Some memories deserve to be remembered.\n\nPlease only share personal information that you are comfortable sharing publicly and respect the privacy of others."
-  },
-  "💡・reader-ideas":{
-   title:"💡 Reader Ideas",
-   description:"Have an idea for the community, books, content, or future projects? Share constructive suggestions here.\n\nYour feedback can help shape the Brandon Books & Stories community."
-  },
-  "🎉・community":{
-   title:"🎉 Community",
-   description:"This is a place to celebrate the Brandon Books & Stories community.\n\n📚 Books\n❤️ Memories\n✍️ Writing\n🎵 Creative projects\n📺 Media\n🤝 Community support\n\nThank you for being part of the journey!"
-  },
-  "📱・social-media":{
-   title:"📱 Social Media Updates",
-   description:"Follow Brandon D. Coleman Jr. — Books & Stories across the official media platforms.\n\n📸 Instagram: https://www.instagram.com/brandonbooksandstories/\n📘 Facebook: https://www.facebook.com/brandon.d.coleman.books\n▶️ YouTube: https://youtube.com/@chieifthebcfamily-dispatcher\n🌐 Website: https://brandon-books-stories-bot-website.vercel.app/\n\n📚 Book updates, cover reveals, publishing progress, videos, memories, music, and new creative projects will be shared here.\n\n🤖 When the social bridge is active, supported updates can also be routed automatically."
-  },
-  "▶️・youtube":{
-   title:"▶️ YouTube — Books, Stories & Creative Media",
-   description:"🎥 **The existing YouTube channel will remain the official video home for Brandon Books & Stories.**\n\n▶️ https://youtube.com/@chieifthebcfamily-dispatcher\n\n📚 Planned book-focused content includes:\n• My Life Story With Grandma — Books 1–5\n• Book and cover updates\n• Publishing progress\n• Reading and storytelling videos\n• Grandma and family memories\n• Writing journey updates\n• I Miss You Grandma music\n• Real Talk with Brandon\n\n📌 The goal is to keep one strong YouTube audience instead of splitting the community across multiple channels."
-  },
-  "📸・instagram":{
-   title:"📸 Instagram — Brandon Books & Stories",
-   description:"Follow **Brandon D. Coleman Jr. — Books & Stories** on Instagram.\n\n📸 https://www.instagram.com/brandonbooksandstories/\n\n📚 Expect book covers, new edition updates, publishing milestones, behind-the-books content, memories, writing updates, and creative projects.\n\n❤️ **Real Stories • Bigger Purpose**"
-  },
-  "📘・facebook":{
-   title:"📘 Facebook — My Books & Stories",
-   description:"Follow the official **Brandon D. Coleman Jr. — My Books & Stories** Facebook Page.\n\n📘 https://www.facebook.com/brandon.d.coleman.books\n\n📚 This channel will highlight the five-book series, new editions, book covers, publishing updates, stories, memories, announcements, and community news."
-  },
-  "🎵・music-projects":{
-   title:"🎵 Music & Creative Projects",
-   description:"Brandon's creativity extends beyond books into music, videos, tributes, photography, storytelling, and future projects.\n\n🎵 **I Miss You Grandma** remains an ongoing music project created as a heartfelt way of remembering and honoring Grandma.\n\n🎥 Music videos, tribute videos, book-related media, writing updates, and future creative projects will also be shared here as they develop."
-  },
-  "🤖・bot-commands":{
-   title:"🤖 Bot Commands",
-   description:"Use the Brandon Books & Stories bot to explore the community.\n\n🏓 /ping — Check bot response\n📚 /books — View book information\n📖 /about — Learn about Brandon Books & Stories\n📖 /aboutmedia — View official media links\n💬 /community — View community information\n⭐ /review — Submit a reader review\n🌐 Website reviews automatically post to ⭐・reader-reviews\n💡 /feedback — Send private feedback\n📋 /apply — Submit an application\n🔒 /staff — Open the private staff dashboard (staff only)\n❓ /help — View all available commands\n\nOwner/setup commands are restricted."
-  },
-  "📋・bot-updates":{
-   title:"📋 Bot Updates",
-   description:"This channel contains automated updates about the Brandon Books & Stories Discord bot, deployments, and system changes.\n\n🔄 Source: GitHub → FadeHost\n🤖 Bot: Brandon Books & Stories"
-  },
-   "🔒・staff":{title:"🔒 Staff Hub — Private Team Space",description:"Use this private channel for internal coordination, moderation questions, and community planning. Keep member information confidential."},
-   "🛠️・staff-logs":{title:"🛠️ Staff Logs",description:"Reserved for factual staff and moderation records. Never share passwords, bot tokens, or unnecessary personal information."},
-   "📊・server-logs":{title:"📊 Server Logs",description:"Use this channel for operational events, maintenance notes, and bot status troubleshooting. Never post bot tokens or secrets."}
- };
- for(const [channelName,data] of Object.entries(channelContent)){
-  const channel=guild.channels.cache.find(x=>x.type===ChannelType.GuildText&&x.name===channelName);
-  if(!channel||!channel.isTextBased())continue;
-  const embed=new EmbedBuilder()
-   .setTitle(data.title)
-   .setDescription(data.description)
-   .setFooter({text:"BBS:AUTO:CONTENT:"+channelName});
-  await upsertEmbedMessage(channel,"BBS:AUTO:CONTENT:"+channelName,embed).catch(e=>console.warn("CHANNEL CONTENT FAILED:",channelName,e.message||e));
- }
- 
- // Keep the dedicated About Brandon and About Media channels updated.
- const aboutBrandonChannel=await guild.channels.fetch(ABOUT_BRANDON_CHANNEL_ID).catch(()=>null);
- if(aboutBrandonChannel && aboutBrandonChannel.isTextBased()){
-  const whereToBuy=guild.channels.cache.find(x=>x.type===ChannelType.GuildText&&x.name==="🛒・where-to-buy");
-  const aboutBrandonEmbed=new EmbedBuilder()
-   .setTitle("👤 About Brandon D. Coleman Jr.")
-   .setDescription("**Stories. Memories. Creativity. A Journey Worth Sharing.**\\n\\nWelcome to the official Brandon Books & Stories community. I’m Brandon D. Coleman Jr. — an independent author, storyteller, and creator.")
-   .addFields(
-    {name:"✍️ The Author",value:"Writing gives me a way to remember, creating gives me a way to express myself, and sharing my work gives me a way to connect with readers."},
-    {name:"📚 My Books",value:"Explore **My Life Story With Grandma** and the continuing journey through the series, including **Part 2: Continuing the Journey, Memories, and the Road Ahead**."},
-    {name:"❤️ Why I Create",value:"My work is built around memories, family, life experiences, faith, growth, creativity, and honoring the people and moments that helped shape my journey."},
-    {name:"🛒 Where to Buy",value:(whereToBuy?"Visit <#"+whereToBuy.id+"> for book purchase information.\\n":"")+"📖 Book 1: https://www.amazon.com/dp/B0HL794K8Z"},
-    {name:"🌐 Stay Connected",value:"🌐 https://brandon-books-stories-bot-website.vercel.app/\\n📸 https://www.instagram.com/brandonbooksandstories/\\n📘 https://www.facebook.com/brandon.d.coleman.books"}
-   )
-   .setFooter({text:"📖 Real Stories • Bigger Purpose"});
-  await upsertEmbedMessage(aboutBrandonChannel,"BBS:AUTO:ABOUT:BRANDON",aboutBrandonEmbed).catch(e=>console.warn("ABOUT BRANDON MESSAGE FAILED:",e.message));
- }
-
- const aboutMediaChannel=await guild.channels.fetch(ABOUT_MEDIA_CHANNEL_ID).catch(()=>null);
- if(aboutMediaChannel && aboutMediaChannel.isTextBased()){
-  const whereToBuy=guild.channels.cache.find(x=>x.type===ChannelType.GuildText&&x.name==="🛒・where-to-buy");
-  const aboutMediaEmbed=new EmbedBuilder()
-   .setTitle("📖 About Media — Brandon Books & Stories")
-   .setDescription("Follow Brandon D. Coleman Jr. across the five-book **My Life Story With Grandma** series, social media, videos, music, tributes, and creative projects.\\n\\n**📖 Real Stories • Bigger Purpose**")
-   .addFields(
-    {name:"🌐 Official Website",value:"https://brandon-books-stories-bot-website.vercel.app/"},
-    {name:"📚 Book Series",value:"Books 1–5 are now part of the current series lineup. The website and media channels are being updated to feature the latest covers and publishing status."},
-    {name:"📸 Instagram",value:"https://www.instagram.com/brandonbooksandstories/"},
-    {name:"📘 Facebook",value:"https://www.facebook.com/brandon.d.coleman.books"},
-    {name:"▶️ YouTube",value:"https://youtube.com/@chieifthebcfamily-dispatcher"},
-    {name:"🎵 Creative Projects",value:"I Miss You Grandma, videos, tributes, memories, photography, writing updates, and future projects."},
-    {name:"🛒 Where to Buy",value:(whereToBuy?"Book purchase information is available in <#"+whereToBuy.id+">.\\n":"")+"📖 Book 1: https://www.amazon.com/dp/B0HL794K8Z"},
-    {name:"📱 Automatic Updates",value:"Supported social updates are automatically shared in the appropriate media channels when the social bridge is active."}
-   )
-   .setFooter({text:"Brandon D. Coleman Jr. — Books & Stories"});
-  await upsertEmbedMessage(aboutMediaChannel,"BBS:AUTO:ABOUT:MEDIA",aboutMediaEmbed).catch(e=>console.warn("ABOUT MEDIA MESSAGE FAILED:",e.message));
- }
+ console.log("SAFE SETUP COMPLETE:",JSON.stringify({
+  rolesCreated:created.roles,
+  categoriesCreated:created.categories,
+  channelsCreated:created.channels,
+  existingObjectsPreserved:created.preserved.length
+ }));
+ return created;
 }
 
 client.on("guildMemberAdd",async member=>{
