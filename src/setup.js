@@ -20,8 +20,8 @@ const CATEGORIES=[
 {name:"🤖 BOT CENTER",channels:[["🤖・bot-commands","Bot commands and help."],["📊・bot-status","Bot status."],["📋・bot-updates","Bot and website updates."],["📱・social-media","Social and website updates."],["📸・instagram","Instagram updates."],["📘・facebook","Facebook updates."],["▶️・youtube","YouTube updates."],["⭐・amazon-reviews","Amazon review alerts."],["🎵・music-projects","Music and creative projects."]]},
 {name:"🔒 STAFF HEADQUARTERS",private:true,channels:[["🔒・staff-chat","Private staff coordination."],["📢・staff-announcements","Staff notices."],["📋・applications","Community applications."],["🛡️・moderation-logs","Moderation records."],["🔐・ticket-transcripts-private","Closed ticket records."]]},
 {name:"📊 SERVER LOGS",private:true,channels:[["🔐・staff-activity-log","Private staff and community logs."],["🔐・server-activity-log","Private server and system events."]]}];
-const owner=i=>Boolean(i.guild&&(i.guild.ownerId===i.user.id||(process.env.OWNER_ID&&process.env.OWNER_ID===i.user.id)));
-const staff=i=>owner(i)||Boolean(i.member?.roles?.cache?.some(r=>STAFF.includes(r.name)));
+const isManagement=i=>Boolean(i.guild&&(i.guild.ownerId===i.user.id||(process.env.OWNER_ID&&process.env.OWNER_ID===i.user.id)))||Boolean(i.memberPermissions?.has("Administrator"))||Boolean(i.member?.roles?.cache?.some(r=>["👑 Owner","📋 Management","🛠️ Administrator"].includes(r.name)));
+const staff=i=>isManagement(i)||Boolean(i.member?.roles?.cache?.some(r=>["🛡️ Moderator","✍️ Author Team"].includes(r.name)));
 const role=(g,n)=>g.roles.cache.find(r=>r.name===n);
 const channel=(g,n)=>g.channels.cache.find(c=>c.type===ChannelType.GuildText&&c.name===n);
 const embed=(title,description,color=0xD4A84B)=>new EmbedBuilder().setColor(color).setTitle(title).setDescription(description).setFooter({text:"Brandon Books & Stories • 📖 Real Stories • Bigger Purpose"}).setTimestamp();
