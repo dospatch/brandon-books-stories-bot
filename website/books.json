@@ -11,7 +11,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-20T17:19:01.733Z",
+        "checkedAt": "2026-12-20T21:34:26.470Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -24,7 +24,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-20T17:19:01.733Z",
+        "checkedAt": "2026-12-20T21:34:26.470Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -37,7 +37,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-20T17:19:01.733Z",
+        "checkedAt": "2026-12-20T21:34:26.470Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -50,7 +50,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-20T17:19:01.733Z",
+        "checkedAt": "2026-12-20T21:34:26.470Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -63,7 +63,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-20T17:19:01.733Z",
+        "checkedAt": "2026-12-20T21:34:26.470Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -76,7 +76,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-20T17:19:01.733Z",
+        "checkedAt": "2026-12-20T21:34:26.470Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -89,7 +89,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-20T17:19:01.733Z",
+        "checkedAt": "2026-12-20T21:34:26.470Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -102,7 +102,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-20T17:19:01.733Z",
+        "checkedAt": "2026-12-20T21:34:26.470Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -114,7 +114,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-20T17:19:01.733Z",
+        "checkedAt": "2026-12-20T21:34:26.470Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -126,12 +126,12 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-20T17:19:01.733Z",
+        "checkedAt": "2026-12-20T21:34:26.470Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     }
   ],
-  "lastChecked": "2026-12-20T17:19:01.733Z",
+  "lastChecked": "2026-12-20T21:34:26.470Z",
   "monitor": {
     "enabled": true,
     "interval": "Every 30 minutes",
