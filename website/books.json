@@ -10,12 +10,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-21T05:59:16.457Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HKTK3GKM",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not configured",
+        "checkedAt": "2026-12-21T15:12:14.109Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -26,12 +23,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-21T05:59:16.457Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HJL27HKR",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not configured",
+        "checkedAt": "2026-12-21T15:12:14.109Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -42,12 +36,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-21T05:59:16.457Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HLB7P2ZS",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not configured",
+        "checkedAt": "2026-12-21T15:12:14.109Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -58,12 +49,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-21T05:59:16.457Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HM5DTQ3K",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not configured",
+        "checkedAt": "2026-12-21T15:12:14.109Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -74,12 +62,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-21T05:59:16.457Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HM6LY91G",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not configured",
+        "checkedAt": "2026-12-21T15:12:14.109Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -90,12 +75,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-21T05:59:16.457Z",
-        "httpStatus": 500,
-        "finalUrl": "https://www.amazon.com/dp/B0HP58N7QX?tag=brandonstorie-20",
-        "title": "503 - Service Unavailable Error",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not configured",
+        "checkedAt": "2026-12-21T15:12:14.109Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -106,12 +88,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-21T05:59:16.457Z",
-        "httpStatus": 503,
-        "finalUrl": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+7+The+Legacy+of+Her+Love+Brandon+D.+Coleman+Jr.",
-        "title": "Sorry! Something went wrong!",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not configured",
+        "checkedAt": "2026-12-21T15:12:14.109Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -122,12 +101,9 @@
         "listingDetected": false
       },
       "amazonCheck": {
-        "checkedAt": "2026-12-21T05:59:16.457Z",
-        "httpStatus": 503,
-        "finalUrl": "https://www.amazon.com/s?k=My+Life+Story+With+Grandma+Book+8+The+Next+Good+Step+Brandon+D.+Coleman+Jr.",
-        "title": "Sorry! Something went wrong!",
-        "price": null,
-        "availability": "unknown"
+        "availability": "not configured",
+        "checkedAt": "2026-12-21T15:12:14.109Z",
+        "note": "No Amazon ASIN has been configured yet."
       }
     },
     {
@@ -138,7 +114,7 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-21T05:35:58.331Z",
+        "checkedAt": "2026-12-21T15:12:14.109Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     },
@@ -150,12 +126,12 @@
       },
       "amazonCheck": {
         "availability": "not configured",
-        "checkedAt": "2026-12-21T05:35:58.331Z",
+        "checkedAt": "2026-12-21T15:12:14.109Z",
         "note": "No Amazon ASIN has been configured yet."
       }
     }
   ],
-  "lastChecked": "2026-12-21T05:59:16.457Z",
+  "lastChecked": "2026-12-21T15:12:14.108Z",
   "monitor": {
     "enabled": true,
     "interval": "Every 30 minutes",
